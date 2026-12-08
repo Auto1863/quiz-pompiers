@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 28</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 29</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -129,6 +129,14 @@ main{padding:18px 0 48px}
 .duelc small{display:block;font-size:12px;line-height:1.3;color:#d6e6f5}
 .duelc small.tag2{display:inline-block;background:var(--vis);color:var(--night);font-weight:700;font-size:11px;border-radius:4px;padding:2px 7px}
 .duelc .go{flex:none;background:#fff;color:#0b4f8a;border-radius:8px;padding:10px 16px;font-size:15px;font-weight:700}
+.dboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;background:linear-gradient(135deg,#0b2a4a,#0b4f8a);color:#fff;border-radius:12px;padding:10px 12px;margin:6px 0 10px}
+.dboard .dpl{text-align:center;min-width:0}.dboard .dpl span{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d6e6f5}
+.dboard .dpl b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:46px;line-height:1;font-weight:700}
+.dboard .dpl.dme b{color:var(--vis)}
+.dboard .mid{text-align:center;font-family:"Barlow Condensed",sans-serif}.dboard .mid i{display:block;font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#d6e6f5}
+.dboard .mid b{display:block;font-size:24px;font-weight:700;white-space:nowrap}
+.dsc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;color:var(--ink)}.dsc span{font-size:14px;font-weight:700;max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dsc b{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
+.dready{display:block;width:100%;margin-top:12px;font-size:20px;padding:14px}
 .dcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .dcard h3{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-bottom:4px}
 .dcard p{color:var(--mut);font-size:14px;margin:0 0 10px;line-height:1.4}
@@ -352,6 +360,7 @@ html,body{overscroll-behavior-y:contain}
 </style>
 <section class="view" id="v-quiz">
 <div class="qtop"><button class="quit" id="quit">✕ Quitter</button><span class="combo" id="combo"></span><span id="qScore">0 pts</span></div>
+<div class="dboard" id="dBoard" hidden></div>
 <div class="prog"><i id="prog"></i></div>
 <div class="tbox" id="timerBox"><div class="timer"><i id="tim"></i></div><b id="timN">20</b></div>
 <div class="qc" id="qc"></div>
@@ -553,7 +562,7 @@ function start(mode,id,l){
 }
 function ask(){try{document.activeElement&&document.activeElement.blur()}catch(_){}
  const q=S.qs[S.i];S.order=shuffle([0,1,2,3]);S.done=false;
- $("prog").style.width=(S.mode==="surv"?0:S.mode==="duel"?(S.i%10)*10:S.i/S.qs.length*100)+"%";if(S.mode==="duel")setTimeout(duelScore,0);$("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";
+ $("prog").style.width=(S.mode==="surv"?0:S.mode==="duel"?(S.i%10)*10:S.i/S.qs.length*100)+"%";$("dBoard").hidden=S.mode!=="duel";if(S.mode==="duel")setTimeout(duelScore,0);$("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";
  const tag=S.mode==="bonus"?`Série bonus · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="man"?"Manœuvres incendie":S.mode==="conc"?`Défi Chrono · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="defi"?`Défi de la semaine · ${TH[q.t]}`:S.mode==="surv"?`Mort subite · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="duel"?`Duel · Manche ${Math.floor(S.i/10)+1}`:`${TH[q.t]} · Niveau ${q.l}`;
  $("qc").innerHTML=`<span class="tag">${tag} · ${S.mode==="surv"?"Série "+S.good:S.mode==="duel"?"Question "+(S.i%10+1)+"/10":(S.i+1)+"/"+S.qs.length}</span><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>${q.img?`<img class="qimg" src="img/${q.img}" alt="">`:""}<h2>${q.q}</h2>${q.m>1?`<span class="mhint">Coche toutes les bonnes réponses puis valide</span>`:""}<div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div>${q.m>1?`<button class="btn" id="val" style="display:block">Valider ma réponse</button>`:""}<div class="exp" id="exp"></div><div class="sch" id="sch"></div>`;
  S.t0=Date.now();clearInterval(timerId);
@@ -564,7 +573,7 @@ function answer(o){
  if(S.done)return;S.done=true;clearInterval(timerId);if($("timN"))$("timN").classList.remove("low");
  const q=S.qs[S.i],m=q.m||1,sel=Array.isArray(o)?o:(o>=0?[o]:[]),ok=sel.length===m&&sel.every(v=>v<m),secs=(Date.now()-S.t0)/1000;
  if(ok){S.good++;S.streak++;const bonus=Math.max(0,Math.round((12-secs)*4))+(S.streak>=3?20:0);const g=100+bonus;S.score+=g;const f=$("ptsFx");f.textContent="+"+g;f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}else{S.streak=0;S.miss.push([q,sel])}
- const c=$("combo");if(S.streak>=3){c.textContent="Série × "+S.streak;c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}else c.classList.remove("on");
+ const c=$("combo");if(S.streak>=3&&S.mode!=="duel"){c.textContent="Série × "+S.streak;c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}else c.classList.remove("on");
  if($("val"))$("val").style.display="none";for(const b of document.querySelectorAll(".opt")){const v=+b.dataset.o;b.disabled=true;b.classList.remove("sel");if(v<m){b.classList.add("ok");if(m>1&&!sel.includes(v))b.classList.add("miss")}else if(sel.includes(v))b.classList.add("ko")}
  const e=$("exp");e.innerHTML=`<strong>${ok?"Bonne réponse !":o===-1?"Temps écoulé.":m>1?"Pas tout à fait : il fallait cocher les "+m+" bonnes réponses.":"Raté."}</strong>${q.e}`;e.style.display="block";
  if(q.s){const sc=$("sch");sc.style.display="flex";sc.innerHTML=(q.s!=="none"?`<button data-schema="${q.s}">Voir le schéma</button>`:"")+`<a href="https://www.ressourcesdupompier.com/doctrine/etablissements-et-techniques-dextinction/" target="_blank" rel="noopener">GTO Établissements</a>`}
@@ -631,7 +640,8 @@ function duelStart(room,seed,meN,opp){
 const oppName=()=>DU&&DU.opp?esc(DU.opp):"Adversaire";
 function duelPts(m){let a=0,b=0,ta=0,tb=0;for(let k=m*10;k<m*10+10;k++){const w=duelWin(k);if(w===1)a++;else if(w===2)b++;const x=DU.a[k],y=DU.b[k];if(x&&x[0])ta+=x[1];if(y&&y[0])tb+=y[1]}return{a,b,ta,tb}}
 function duelWin(k){const x=DU.a[k],y=DU.b[k];if(!x)return 0;const xo=x[0]===1,yo=!!(y&&y[0]===1);if(xo&&(!yo||x[1]<y[1]))return 1;if(yo&&(!xo||y[1]<x[1]))return 2;return 0}
-function duelScore(){if(!DU)return;const m=Math.floor(S.i/10),p=duelPts(m);$("qScore").innerHTML=`Toi <b>${p.a}</b> – <b>${p.b}</b> ${oppName()}<br><small>Manches ${DU.manches[0]}-${DU.manches[1]}</small>`}
+function duelScore(){if(!DU)return;const m=Math.floor(S.i/10),p=duelPts(m);$("qScore").textContent="";$("dBoard").innerHTML=`<div class="dpl dme"><span>Toi</span><b>${p.a}</b></div><div class="mid"><i>Manche ${m+1}</i><b>${DU.manches[0]} – ${DU.manches[1]}</b><i>manches</i></div><div class="dpl"><span>${oppName()}</span><b>${p.b}</b></div>`}
+function duelReady(box,label){return new Promise(res=>{const b=document.createElement("button");b.className="btn dready";b.textContent=label||"Prêt";b.onclick=()=>{b.disabled=true;res()};box.appendChild(b);setTimeout(()=>b.scrollIntoView({behavior:"smooth",block:"end"}),50)})}
 async function duelAnswered(ok,secs){
  const tok=DU;if(!tok)return;const k=S.i,ms=Math.min(20000,Math.round(secs*1000));
  tok.a[k]=[ok?1:0,ms];
@@ -649,10 +659,11 @@ async function duelAnswered(ok,secs){
  const det=`Toi : ${ok?"bonne réponse en "+(ms/1000).toFixed(2)+" s":"raté"} · ${oppName()} : ${y?(y[0]?"bonne réponse en "+(y[1]/1000).toFixed(2)+" s":"raté"):"pas de réponse"}`;
  const r=document.createElement("div");r.className="dres "+(w===1?"w":w===2?"l":"n");r.innerHTML=(w===1?"Point pour toi !":w===2?"Point pour "+oppName():"Personne ne marque")+`<small>${det}</small>`;e.prepend(r);e.style.display="block";
  duelScore();
- await sleep(2600);if(tok.stop||DU!==tok)return;
+ {const pp=duelPts(Math.floor(k/10)),sc=document.createElement("div");sc.className="dsc";sc.innerHTML=`<span>Toi</span><b>${pp.a} – ${pp.b}</b><span>${oppName()}</span>`;r.appendChild(sc)}
+ if(k%10!==9){await duelReady(r,"Prêt");if(tok.stop||DU!==tok)return}
  if(k%10===9){const m=Math.floor(k/10),p=duelPts(m);let mw=p.a>p.b?1:p.b>p.a?2:(p.ta&&p.tb?(p.ta<p.tb?1:p.tb<p.ta?2:0):p.ta?1:p.tb?2:0);if(mw)tok.manches[mw-1]++;
-  if(tok.manches[0]>=2||tok.manches[1]>=2||k>=S.qs.length-1)return duelEnd();
-  r.innerHTML=`Fin de la manche ${m+1} : ${mw===1?"gagnée !":mw===2?"perdue":"égalité"}<small>Manches : toi ${tok.manches[0]} – ${tok.manches[1]} ${oppName()}. Manche suivante dans 3 s…</small>`;await sleep(3000);if(tok.stop||DU!==tok)return}
+  if(tok.manches[0]>=2||tok.manches[1]>=2||k>=S.qs.length-1){await duelReady(r,"Voir le résultat");if(tok.stop||DU!==tok)return;return duelEnd()}
+  duelScore();const fin=document.createElement("div");fin.className="dres "+(mw===1?"w":mw===2?"l":"n");fin.innerHTML=`Fin de la manche ${m+1} : ${mw===1?"gagnée !":mw===2?"perdue":"égalité"}<small>Manches : toi ${tok.manches[0]} – ${tok.manches[1]} ${oppName()}</small>`;r.after(fin);await duelReady(fin,"Prêt pour la manche "+(m+2));if(tok.stop||DU!==tok)return}
  S.i++;ask();
 }
 function duelEnd(){
