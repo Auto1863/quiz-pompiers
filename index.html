@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 43</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 44</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -897,6 +897,24 @@ else if(STANDALONE){
 
 fetch("questions.json").then(r=>r.json()).then(d=>{D=d;renderHome()}).catch(()=>{$("themes").innerHTML=`<p class="load">Impossible de charger les questions. Recharge la page.</p>`});
 }
+
+/* ---------- Mise à jour automatique à chaque ouverture ---------- */
+(function(){
+ const VNUM=()=>+((document.querySelector('.lt small')||{}).textContent||'').replace(/.*Version (\d+).*/,'$1')||0;
+ let derniere=0,enAttente=false;
+ const occupe=()=>["v-quiz","v-duel"].some(id=>{const e=document.getElementById(id);return e&&e.classList.contains("on")});
+ async function verifier(){
+  if(Date.now()-derniere<20000)return;derniere=Date.now();
+  try{const t=await fetch("index.html?maj="+Date.now(),{cache:"no-store"}).then(r=>r.text());
+   const m=t.match(/Version (\d+)/);if(m&&+m[1]>VNUM()){
+    if(navigator.serviceWorker){const r=await navigator.serviceWorker.getRegistration();if(r)await r.update().catch(()=>{})}
+    if(occupe()){enAttente=true;return}location.reload()}}catch(_){}
+ }
+ window.addEventListener("load",()=>setTimeout(verifier,1500));
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verifier()});
+ window.addEventListener("pageshow",()=>verifier());
+ setInterval(()=>{if(enAttente&&!occupe())location.reload()},3000);
+})();
 </script>
 </body>
 </html>
