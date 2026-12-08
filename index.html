@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 26</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 27</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -602,16 +602,16 @@ function endDefi(){
 const SCRIPT_URL="https://script.google.com/macros/s/AKfycbwXzh-Vvey2-w5QoeyuyOE6sqs9yBa-rrG7CFDRzIeTtN22QWCfulrj59sfG9nP4QFN/exec";
 /* ===================================================================================== */
 let UID=store.get("qp3_uid",null);if(!UID){UID=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));store.set("qp3_uid",UID)}
-let rows=[],rankState=SCRIPT_URL?"loading":"off",rankTimer=null;
+let SAISON=null,rows=[],rankState=SCRIPT_URL?"loading":"off",rankTimer=null;
 function pushScore(){
  if(!SCRIPT_URL||!me)return;
  const t=totals();
- const body={code:CODE,id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat"),surv:prog.surv?.best||0,survT:prog.surv?.t||0};
+ const body={code:CODE,saison:SAISON,id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat"),surv:prog.surv?.best||0,survT:prog.surv?.t||0};
  fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)}).then(()=>loadRank()).catch(()=>{});
 }
 function loadRank(){
  if(!SCRIPT_URL)return;
-return fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";updTop();if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
+return fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{if(d.saison!=null&&String(d.saison)!==String(store.get("qp3_saison",""))){const premier=store.get("qp3_saison","")==="";store.set("qp3_saison",String(d.saison));if(!premier||Object.keys(prog).length){prog={};store.set("qp3_prog",prog);renderHome()}}SAISON=d.saison??SAISON;rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";updTop();if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
 const RF=[["all","Général"],["cas","Casernes"],["conc","Défi Chrono"],["surv","Mort subite"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"],["mat","Matériel"]];
@@ -650,7 +650,7 @@ function renderRank(){
  fillCasList();
 }
 function fillCasList(){const dl=$("casList");if(!dl)return;dl.innerHTML=casernes().map(g=>`<option value="${esc(g.name)}"></option>`).join("")}
-function initDB(){loadRank();if(me)pushScore()}
+function initDB(){const p=loadRank();if(me){if(p&&p.then)p.then(()=>pushScore());else pushScore()}}
 
 /* ---------- Événements ---------- */
 document.addEventListener("click",e=>{
