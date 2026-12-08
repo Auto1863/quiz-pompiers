@@ -558,6 +558,7 @@ document.addEventListener("keydown",e=>{
  const pos=v=>{P.style.transform=`translate(-50%,${Math.min(v,SEUIL+30)-70}px)`};
  window.addEventListener("touchstart",e=>{y0=(window.scrollY<=0&&!bloque()&&e.touches.length===1)?e.touches[0].clientY:null;dy=0},{passive:true});
  window.addEventListener("touchmove",e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0){pos(0);return}
+  if(!P.classList.contains("drag")&&dy<25)return;
   if(window.scrollY>0){y0=null;pos(0);return}
   if(e.cancelable)e.preventDefault();P.classList.add("drag");pos(dy*.6);const ok=dy*.6>=SEUIL;P.classList.toggle("ready",ok);TX.textContent=ok?"Relâche pour actualiser":"Tire pour actualiser"},{passive:false});
  window.addEventListener("touchend",async()=>{if(y0===null)return;y0=null;P.classList.remove("drag");
