@@ -128,6 +128,7 @@ html,body{overscroll-behavior-y:contain}
 #ptr.ready .ptr-ic{transform:rotate(180deg)}
 #ptr.load .ptr-ic{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.credit{text-align:center;font-size:11px;color:var(--mut);opacity:.75;margin:28px 0 0}
 .how{background:var(--night);color:#e9ebee;border-radius:12px;margin-bottom:14px;border-left:6px solid var(--vis);overflow:hidden}
 .how summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px}
 .how summary::-webkit-details-marker{display:none}
@@ -181,6 +182,7 @@ html,body{overscroll-behavior-y:contain}
 <div class="grid" id="themes"><p class="load">Chargement des questions…</p></div>
 <button class="conc" id="concBtn"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg><div><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes, 20 s par question</small><small id="bestConc"></small></div></button>
 <div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
+<p class="credit">Fait par Auto</p>
 </section>
 
 <style>
