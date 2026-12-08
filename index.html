@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 34</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 35</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -625,7 +625,7 @@ function renderDuel(){
  duelStop();
  if(!SCRIPT_URL){$("duelBody").innerHTML=`<p class="empty">Le duel a besoin du classement en ligne.</p>`;return}
  const sv=duelSaved();
- $("duelBody").innerHTML=(sv?`<div class="dcard" style="border:2px solid var(--red)"><h3>Duel en cours</h3><p>Contre ${esc(sv.opp||"ton adversaire")}. Reprends exactement là où tu t'étais arrêté.</p><button class="btn" id="dRes">Reprendre le duel</button><button class="btn sec" id="dAb" style="margin-top:8px">Abandonner ce duel</button><p class="derr" id="dResErr"></p></div>`:"")+`<div class="dcard"><h3>Créer un duel</h3><p>Tu reçois un code à 4 chiffres à donner à ton adversaire.</p><button class="btn" id="dNew">Créer un duel</button></div><div class="dcard"><h3>Rejoindre un duel</h3><p>Tape le code donné par ton adversaire.</p><input id="dCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000"><button class="btn" id="dJoin">Rejoindre</button><p class="derr" id="dErr"></p></div><div class="dcard"><h3>Règles</h3><p>Les mêmes questions arrivent sur les deux téléphones, 20 secondes chacune. Le point va à celui qui donne la bonne réponse le plus vite (temps mesuré sur chaque téléphone, le réseau ne compte pas). Une manche = 10 questions. Le premier à gagner 2 manches remporte le duel.</p></div>`;
+ $("duelBody").innerHTML=(sv?`<div class="dcard" style="border:2px solid var(--red)"><h3>Duel en cours</h3><p>Contre ${esc(sv.opp||"ton adversaire")}. Reprends là où tu t'étais arrêté. Attention : au bout de 2 minutes d'absence, le duel est annulé.</p><button class="btn" id="dRes">Reprendre le duel</button><button class="btn sec" id="dAb" style="margin-top:8px">Abandonner ce duel</button><p class="derr" id="dResErr"></p></div>`:"")+`<div class="dcard"><h3>Créer un duel</h3><p>Tu reçois un code à 4 chiffres à donner à ton adversaire.</p><button class="btn" id="dNew">Créer un duel</button></div><div class="dcard"><h3>Rejoindre un duel</h3><p>Tape le code donné par ton adversaire.</p><input id="dCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000"><button class="btn" id="dJoin">Rejoindre</button><p class="derr" id="dErr"></p></div><div class="dcard"><h3>Règles</h3><p>Les mêmes questions arrivent sur les deux téléphones, 20 secondes chacune. Le point va à celui qui donne la bonne réponse le plus vite (temps mesuré sur chaque téléphone, le réseau ne compte pas). Une manche = 10 questions. Le premier à gagner 2 manches remporte le duel.</p></div>`;
  if(sv){$("dRes").onclick=async()=>{const b=$("dRes");b.disabled=true;b.textContent="Reprise…";try{if(!await duelResume()){renderDuel()}}catch(_){b.disabled=false;b.textContent="Reprendre le duel";$("dResErr").textContent="Connexion impossible. Réessaie."}};$("dAb").onclick=()=>{store.set("qp3_duel",null);renderDuel()}}
  $("dNew").onclick=async()=>{const b=$("dNew");b.disabled=true;b.textContent="Création…";
   try{const d=await duelApi({action:"duel_new"});if(!d.ok)throw 0;duelLobby(d.room,d.seed)}catch(_){b.disabled=false;b.textContent="Créer un duel";$("dErr").textContent="Impossible de créer le duel. Vérifie ta connexion."}};
@@ -645,7 +645,9 @@ async function duelLobby(room,seed){
  if(!tok.stop)$("duelBody").innerHTML=`<p class="empty">Personne n'a rejoint le duel. Recommence quand tu veux.</p>`;
 }
 function duelMW(m){const p=duelPts(m);return p.a>p.b?1:p.b>p.a?2:(p.ta&&p.tb?(p.ta<p.tb?1:p.tb<p.ta?2:0):p.ta?1:p.tb?2:0)}
-const duelSaved=()=>{const v=store.get("qp3_duel",null);return v&&Date.now()-(v.t||0)<3*3600e3?v:null};
+const DUEL_RETOUR=120e3;
+const duelSaved=()=>{const v=store.get("qp3_duel",null);if(v&&Date.now()-(v.seen||v.t||0)<DUEL_RETOUR)return v;if(v)store.set("qp3_duel",null);return null};
+setInterval(()=>{if(DU&&S&&S.mode==="duel"&&$("v-quiz").classList.contains("on")){const v=store.get("qp3_duel",null);if(v){v.seen=Date.now();store.set("qp3_duel",v)}}},3000);
 async function duelResume(){const sv=duelSaved();if(!sv)return false;
  const d=await duelApi({action:"duel_state",room:sv.room});
  if(!d.ok||!d.me){store.set("qp3_duel",null);return false}
@@ -655,7 +657,7 @@ function duelStart(room,seed,meN,opp,st,t0){
  pool.sort((a,b)=>a.q<b.q?-1:a.q>b.q?1:0);
  const qs=seededShuffle(pool,"duel-"+seed).slice(0,50);
  DU={room,seed,me:meN,opp:opp||"Adversaire",a:{},b:{},manches:[0,0],stop:false};
- store.set("qp3_duel",{room,seed,me:meN,opp:DU.opp,t:t0||Date.now()});
+ store.set("qp3_duel",{room,seed,me:meN,opp:DU.opp,t:t0||Date.now(),seen:Date.now()});
  let n=0;
  if(st){for(const x of (meN===1?st.a1:st.a2)||[])DU.a[x[0]]=[x[1],x[2]];for(const x of (meN===1?st.a2:st.a1)||[])DU.b[x[0]]=[x[1],x[2]];
   while(DU.a[n])n++;
@@ -680,10 +682,11 @@ async function duelAnswered(ok,secs){
  while(!tok.stop){
   try{const d=await duelApi({action:"duel_state",room:tok.room});if(d.ok){const opp=tok.me===1?d.a2:d.a1;for(const x of opp||[])tok.b[x[0]]=[x[1],x[2]]}}catch(_){}
   if(tok.b[k])break;
-  if(Date.now()-t0>15000)waitEl.textContent="En attente de "+(tok.opp||"l'adversaire")+"… (il a peut-être quitté, il peut reprendre le duel)";if(Date.now()-t0>180000){gone=true;break}
+  if(Date.now()-t0>15000){const r=Math.max(0,Math.ceil((DUEL_RETOUR-(Date.now()-t0))/1000));waitEl.textContent=(tok.opp||"L'adversaire")+" a peut-être quitté. Duel annulé dans "+Math.floor(r/60)+" min "+String(r%60).padStart(2,"0")+" s s'il ne revient pas."}if(Date.now()-t0>DUEL_RETOUR){gone=true;break}
   await sleep(1500)}
  if(tok.stop||DU!==tok)return;
  waitEl.remove();
+ if(gone){clearInterval(timerId);store.set("qp3_duel",null);DU=null;renderDuel();$("duelBody").insertAdjacentHTML("afterbegin",`<div class="dcard" style="border:2px solid var(--red);text-align:center"><h3>Duel annulé</h3><p>${esc(tok.opp||"Ton adversaire")} n'est pas revenu dans les 2 minutes. La partie est remise à zéro : tu peux lancer un nouveau duel.</p></div>`);show("duel");return}
  const w=duelWin(k),y=tok.b[k];
  const tx=(o,t)=>o?(t/1000).toFixed(2).replace(".",",")+" s":"raté";
  duelScore({w,a:tx(ok,ms),b:y?tx(y[0],y[1]):"pas de réponse"});
