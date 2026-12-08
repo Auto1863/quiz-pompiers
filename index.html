@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 44</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 45</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -749,8 +749,11 @@ return fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURICompon
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
 const RF=[["conc","Défi Chrono"],["surv","Mort subite"],["cas","Casernes"],["moi","Ma progression"]];
-const ckey=c=>String(c||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
-function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);const g=m.get(kk)||{name:c,pts:0,n:0,me:false};g.pts+=+r.pts||0;g.n++;if(r.mine)g.me=true;m.set(kk,g)}return[...m.values()]}
+const ckey=c=>{let k=String(c||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+ const pre=["c i s","c s p","c p i","c s","centre d incendie et de secours","centre de secours principal","centre de premiere intervention","centre de secours","caserne","sdis","cis","csp","cpi","cs","de","du","des","d"];
+ let ok=true;while(ok){ok=false;for(const x of pre){if(k.startsWith(x+" ")&&k.length>x.length+1){k=k.slice(x.length+1).trim();ok=true}}}
+ return k};
+function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);if(!kk)continue;const g=m.get(kk)||{name:c,pts:0,n:0,me:false,v:{}};g.pts+=+r.pts||0;g.n++;if(r.mine)g.me=true;g.v[c]=(g.v[c]||0)+1;m.set(kk,g)}return[...m.values()].map(g=>{g.name=Object.entries(g.v).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0][0];return g})}
 function renderRank(){
  $("rkFilter").innerHTML=RF.map(([v,n])=>`<button data-rf="${v}" aria-pressed="${v===rankFilter}">${n}</button>`).join("");
  if(rankState==="off"){$("rkBody").innerHTML=`<p class="empty">Le classement n'est pas encore configuré. Ta progression reste enregistrée sur cet appareil.</p>`;return}
