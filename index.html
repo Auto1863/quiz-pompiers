@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 40</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 41</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -367,7 +367,8 @@ html,body{overscroll-behavior-y:contain}
 .exp strong{display:block}
 .sch{margin-top:12px;display:none;gap:10px;flex-wrap:wrap}
 .sch button,.sch a{min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:15px;border:2px solid var(--ink);display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
-.next{margin:2px 0 12px;width:100%;display:none}
+.next{display:none;position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(680px,calc(100% - 28px));margin:0;padding:15px;font-size:18px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#v-quiz{padding-bottom:90px}
 .pts{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:40px;color:var(--ok);pointer-events:none;opacity:0;z-index:40}
 .pts.go{animation:float .8s ease-out}
 @keyframes float{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-60px)}}
@@ -431,7 +432,7 @@ html,body{overscroll-behavior-y:contain}
 <div class="rk-h"><h2>Classement des jeux</h2><span id="rkInfo" style="color:var(--mut);font-size:14px"></span></div>
 <div class="rk-f" id="rkFilter"></div>
 <div id="rkBody"><p class="empty">Connexion au classement…</p></div>
-<p class="foot">Seuls le Défi Chrono et la Mort subite ont un classement entre joueurs. Pour les thèmes, chacun suit sa propre progression dans « Ma progression ». Les joueurs anonymes apparaissent sans leur nom.</p>
+<p class="foot">Le Défi Chrono et la Mort subite ont un classement entre joueurs, et le classement des casernes additionne les points de leurs joueurs. Pour les thèmes, chacun suit sa propre progression dans « Ma progression ». Les joueurs anonymes apparaissent sans leur nom.</p>
 </section>
 </main>
 
@@ -596,7 +597,7 @@ function answer(o){
  if(q.s){const sc=$("sch");sc.style.display="flex";sc.innerHTML=(q.s!=="none"?`<button data-schema="${q.s}">Voir le schéma</button>`:"")+`<a href="https://www.ressourcesdupompier.com/doctrine/etablissements-et-techniques-dextinction/" target="_blank" rel="noopener">GTO Établissements</a>`}
  S.tt+=Math.min(secs,20);if(S.mode==="surv"&&!ok){S.dead=true;$("next").textContent="Voir mon résultat"}
  if(S.mode==="surv"){const iq=S.i;setTimeout(()=>{if(S&&S.mode==="surv"&&S.i===iq&&$("v-quiz").classList.contains("on"))next()},ok?700:1800)}
- $("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";$("next").style.display=(S.mode==="surv"||S.mode==="duel")?"none":"block";if(S.mode!=="surv")window.scrollTo({top:0,behavior:"smooth"});
+ $("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";$("next").style.display=(S.mode==="surv"||S.mode==="duel")?"none":"block";
  if(S.mode==="duel")duelAnswered(ok,secs);
 }
 function next(){if(S.dead)return end();S.i++;S.i<S.qs.length?ask():end()}
@@ -747,7 +748,7 @@ function loadRank(){
 return fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{if(d.saison!=null&&String(d.saison)!==String(store.get("qp3_saison",""))){const premier=store.get("qp3_saison","")==="";store.set("qp3_saison",String(d.saison));if(!premier||Object.keys(prog).length){prog={};store.set("qp3_prog",prog);renderHome()}}SAISON=d.saison??SAISON;rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";updTop();if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
-const RF=[["conc","Défi Chrono"],["surv","Mort subite"],["moi","Ma progression"]];
+const RF=[["conc","Défi Chrono"],["surv","Mort subite"],["cas","Casernes"],["moi","Ma progression"]];
 const ckey=c=>String(c||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
 function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);const g=m.get(kk)||{name:c,pts:0,n:0,me:false};g.pts+=+r.pts||0;g.n++;if(r.mine)g.me=true;m.set(kk,g)}return[...m.values()]}
 function renderRank(){
