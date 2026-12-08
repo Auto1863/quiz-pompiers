@@ -61,6 +61,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <p class="gmsg" id="gMsg" hidden></p>
 <p class="gnote">Le lien est ouvert depuis Facebook, Messenger ou WhatsApp ? Ouvre-le d'abord dans Chrome (Android) ou Safari (iPhone).</p>
 </div></div>
+<div id="lock" hidden><div class="gbox">
+<img src="icon-512.png" alt="Casque de sapeur-pompier" class="gico">
+<h1>Code d'accès</h1>
+<p class="glead" id="lkMsg">Saisis le code fourni par ton responsable pour accéder au quiz.</p>
+<form id="lkForm"><input type="text" id="lkIn" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Code d'accès"><button class="btn y" type="submit" id="lkBtn">Valider</button></form>
+<p class="lkerr" id="lkErr" hidden></p>
+</div></div>
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <header class="top"><div class="wrap">
 <div class="tb">
@@ -107,6 +114,12 @@ main{padding:18px 0 48px}
 .gstep h2{font-size:20px;font-weight:700;margin-bottom:6px}
 .gstep ol{margin:0;padding-left:20px;color:#e9ebee}.gstep li{margin:4px 0}
 .gnote{font-size:13px;color:#9ea4ad;margin-top:14px}
+#lock{position:fixed;inset:0;z-index:150;background:var(--night);color:#fff;overflow:auto;padding:24px max(5vw,16px) 40px}
+#lock[hidden]{display:none}
+#lkForm{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+#lkIn{min-height:56px;border-radius:12px;border:2px solid #3a3f46;background:#22252a;color:#fff;font-size:24px;font-weight:700;text-align:center;letter-spacing:2px;padding:8px 12px}
+#lkIn:focus{border-color:var(--vis);outline:none}
+.lkerr{color:#ff8a8a;font-weight:600;margin-top:12px}
 .how{background:var(--night);color:#e9ebee;border-radius:12px;margin-bottom:14px;border-left:6px solid var(--vis);overflow:hidden}
 .how summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px}
 .how summary::-webkit-details-marker{display:none}
@@ -156,7 +169,7 @@ main{padding:18px 0 48px}
 <li><b>Classement :</b> avec ton pseudo (ou en anonyme) et ta caserne. Touche ton nom en haut à droite pour les modifier.</li>
 </ul></details>
 <div class="xp"><div><b id="xpPts">0</b><small>points</small></div><div class="bar"><i id="xpBar" style="width:0"></i></div><div style="text-align:right"><b id="xpStars" style="color:var(--ink)">0</b><small>étoiles / 60</small></div></div>
-<button class="defi" id="defiBtn"><span class="dl"><small>Défi de la semaine</small><h3>20 questions, les mêmes pour tous</h3><small id="defiWk"></small></span><span class="dr"><b>Jouer</b><small id="defiSt"></small></span></button>
+<button class="defi" id="defiBtn"><span class="dl"><small>Défi de la semaine</small><h3>20 questions, les mêmes pour tous</h3><small id="defiWk"></small><small class="cdl">Nouveau défi dans <b data-cd="defi"></b></small></span><span class="dr"><b>Jouer</b><small id="defiSt"></small></span></button>
 <div class="grid" id="themes"><p class="load">Chargement des questions…</p></div>
 <button class="conc" id="concBtn"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg><div><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes, 20 s par question</small><small id="bestConc"></small></div></button>
 <div class="foot"><label><input type="checkbox" id="unlockAll"> Mode formateur : débloquer tous les niveaux</label>
@@ -182,6 +195,8 @@ Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GT
 .bonus{display:flex;flex-direction:column;gap:2px;text-align:left;margin:-4px 0 0 66px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--vis) 30%,var(--card));border:1px solid var(--vis);min-height:44px}
 .bonus b{font-size:15px}.bonus span{font-size:13px;color:var(--mut)}
 .rot{margin:10px 2px 0;font-size:14px;color:var(--mut)}
+.cdl{display:block;margin-top:8px;font-size:13px;color:var(--mut)}.cdl b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cdbox{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink)}.cdbox b{color:var(--red);font-size:18px;font-variant-numeric:tabular-nums}.cdbox span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .man{margin-top:16px;width:100%;display:flex;gap:14px;align-items:center;text-align:left;border-radius:12px;padding:14px;background:var(--night);color:#fff;border-left:6px solid var(--vis);min-height:84px}
 .man svg{width:64px;height:48px;flex:none}
 .man h3{font-size:24px;color:#fff}
@@ -362,6 +377,10 @@ const fnStart=new Date(EPOCH);fnStart.setDate(fnStart.getDate()+FN*14);
 const fnNext=new Date(fnStart);fnNext.setDate(fnNext.getDate()+14);
 function seededShuffle(a,seed){const r=rng(seed);a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function levelQs(t,l){const pool=D[t].filter(q=>q[0]===l);const n=pool.length;if(n<=20)return pool;const per=Math.max(1,Math.floor(n/20));const cyc=Math.floor(FN/per),slot=FN%per;return seededShuffle(pool,`lvl-${t}-${l}-${cyc}`).slice(slot*20,slot*20+20)}
+const cdTxt=t=>{let ms=Math.max(0,t-Date.now());const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4);return (d?d+" j ":"")+String(h).padStart(2,"0")+" h "+String(m).padStart(2,"0")+" min"};
+const defiEnd=()=>{const e=new Date(WS);e.setDate(e.getDate()+7);return e.getTime()};
+function tickCd(){for(const el of document.querySelectorAll("[data-cd]")){const t=el.dataset.cd==="defi"?defiEnd():fnNext.getTime();el.textContent=cdTxt(t)}}
+setInterval(tickCd,30000);
 const rotLabel=()=>"Questions des niveaux renouvelées le "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
 function weekLabel(){const e=new Date(WS);e.setDate(e.getDate()+6);const f={day:"numeric",month:"long"};const left=Math.ceil((e.getTime()+864e5-Date.now())/864e5);return `Du ${WS.toLocaleDateString("fr-FR",f)} au ${e.toLocaleDateString("fr-FR",f)} · nouveau défi ${left<=1?"demain":"dans "+left+" jours"}`}
 function bonusQs(t,l){const cur=new Set(levelQs(t,l).map(q=>q[1]));return D[t].filter(q=>q[0]===l&&!cur.has(q[1]))}
@@ -376,19 +395,19 @@ function renderHome(){
  if(!D)return;
  const t=totals();$("xpPts").textContent=t.p.toLocaleString("fr-FR");$("xpStars").textContent=t.s;$("xpBar").style.width=(t.s/60*100)+"%";
  $("themes").innerHTML=Object.keys(TH).map(id=>{let s=0;for(let l=1;l<=5;l++)s+=prog[k(id,l)]?.stars||0;
-  return `<button class="tc" data-theme="${id}" style="--tc:${TC[id]}"><span class="band"><span><h3>${TH[id]}</h3><small>${TS[id]}</small></span>${ICO(id,46)}</span><span class="inf"><span class="kp"><span><b>${s}</b>/15 étoiles</span><span><b>${[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length}</b>/5 niveaux</span>${id==="inc"?"<span>+ manœuvres</span>":""}</span><span class="pb"><i style="width:${s/15*100}%"></i></span></span></button>`}).join("");
+  return `<button class="tc" data-theme="${id}" style="--tc:${TC[id]}"><span class="band"><span><h3>${TH[id]}</h3><small>${TS[id]}</small></span>${ICO(id,46)}</span><span class="inf"><span class="kp"><span><b>${s}</b>/15 étoiles</span><span><b>${[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length}</b>/5 niveaux</span>${id==="inc"?"<span>+ manœuvres</span>":""}</span><span class="pb"><i style="width:${s/15*100}%"></i></span><span class="cdl">Nouvelles questions dans <b data-cd="fn"></b></span></span></button>`}).join("");
  $("defiWk").textContent=weekLabel();$("howRot").textContent="Prochain renouvellement : "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".";$("defiSt").textContent=defiDone()?`Ton score : ${prog.defi.good}/20 · ${prog.defi.best.toLocaleString("fr-FR")} pts`:"Pas encore joué cette semaine";$("defiBtn").classList.toggle("done",!!defiDone());
  const c=prog.conc?.best;$("bestConc").textContent=c?"Record : "+c.toLocaleString("fr-FR")+" pts":"";
- $("unlockAll").checked=unlockAll;
+ $("unlockAll").checked=unlockAll;tickCd();
 }
 function renderTheme(id){
- let h=`<button class="back" data-go="home">← Thèmes</button><div class="hero" style="--tc:${TC[id]}"><div><h2>${TH[id]}</h2><p>${TS[id]}</p></div>${ICO(id,64)}</div><div class="path" style="--tc:${TC[id]}">`;
+ let h=`<button class="back" data-go="home">← Thèmes</button><div class="hero" style="--tc:${TC[id]}"><div><h2>${TH[id]}</h2><p>${TS[id]}</p></div>${ICO(id,64)}</div><p class="rot cdbox" style="margin:0 0 14px">Nouvelles questions dans <b data-cd="fn"></b><span>${rotLabel()}</span></p><div class="path" style="--tc:${TC[id]}">`;
  for(let l=1;l<=5;l++){const p=prog[k(id,l)],u=isUnlocked(id,l);
   h+=`<button class="lvl${p?.stars?" done":""}" data-lvl="${l}" data-t="${id}" ${u?"":"disabled"}><span class="n">${u?l:'<svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>'}</span><span><small style="font-weight:700;color:var(--red)">Niveau ${l}</small><h3>${LVN[l]}</h3><small>${LVD[l]}</small><small>${p?`Meilleur : ${p.good}/20 · ${p.best.toLocaleString("fr-FR")} pts`:u?"20 questions":"Obtiens 1 étoile au niveau "+(l-1)+" pour débloquer"}</small></span><span class="stars">${STAR((p?.stars||0)>=1)}${STAR((p?.stars||0)>=2)}${STAR((p?.stars||0)>=3)}</span></button>`;
   if(hasBonus(id,l)){const b=prog["bonus-"+id+"-"+l];h+=`<button class="bonus" data-bonus="${l}" data-t="${id}"><b>Série bonus débloquée</b><span>${bonusQs(id,l).length} autres questions du niveau ${l}${b?` · meilleur : ${b.good}/${b.n||20}`:""}</span></button>`}}
- h+=`</div><p class="rot">${rotLabel()}</p>`;
+ h+="</div>";
  if(id==="inc"){const p=prog["inc-man"];h+=`<button class="man" data-man="1"><svg viewBox="0 0 64 48" fill="none" stroke-width="2.2"><rect x="2" y="24" width="22" height="14" rx="1" stroke="#fff"/><path d="M24 31h12" stroke="#60a5fa" stroke-width="3.5"/><rect x="36" y="27" width="8" height="8" stroke="#fff"/><path d="M44 29c8-4 10-14 16-22M44 33c8 0 12 2 18 2" stroke="#ef4444"/></svg><span><h3>Manœuvres incendie</h3><small>${D.man.length} questions sur les établissements, avec schémas</small>${p?`<small>Meilleur : ${p.good}/${D.man.length}</small>`:""}</span></button>`}
- $("v-theme").innerHTML=h;show("theme");
+ $("v-theme").innerHTML=h;tickCd();show("theme");
 }
 
 /* ---------- Quiz ---------- */
@@ -460,12 +479,12 @@ let rows=[],rankState=SCRIPT_URL?"loading":"off",rankTimer=null;
 function pushScore(){
  if(!SCRIPT_URL||!me)return;
  const t=totals();
- const body={id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org")};
+ const body={code:CODE,id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org")};
  fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)}).then(()=>loadRank()).catch(()=>{});
 }
 function loadRank(){
  if(!SCRIPT_URL)return;
- fetch(SCRIPT_URL+"?me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
+ fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
 const RF=[["all","Général"],["defi","Défi semaine"],["cas","Casernes"],["conc","Concours blanc"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"]];
@@ -548,10 +567,22 @@ if(!STANDALONE){
   st.addEventListener("click",go);st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
 }
-if(STANDALONE){renderMe();if(!me)$("mName").classList.add("on")}
+let CODE=store.get("qp3_code","");
+function startApp(){renderMe();if(!me)$("mName").classList.add("on");initDB()}
+function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textContent=msg;setTimeout(()=>$("lkIn").focus(),200)}
+async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
+$("lkForm").onsubmit=async e=>{e.preventDefault();const c=$("lkIn").value.trim();const er=$("lkErr");if(!c){$("lkIn").focus();return}
+ $("lkBtn").disabled=true;$("lkBtn").textContent="Vérification…";er.hidden=true;
+ try{if(await checkCode(c)){CODE=c;store.set("qp3_code",c);$("lock").hidden=true;startApp()}else{er.textContent="Code incorrect. Vérifie-le auprès de ton responsable.";er.hidden=false}}
+ catch(_){er.textContent="Pas de connexion : il faut internet pour valider le code.";er.hidden=false}
+ $("lkBtn").disabled=false;$("lkBtn").textContent="Valider"};
+if(STANDALONE){
+ if(!SCRIPT_URL)startApp();
+ else if(!CODE)askCode();
+ else checkCode(CODE).then(ok=>{if(ok)startApp();else{CODE="";store.set("qp3_code","");askCode("Le code d'accès a changé. Saisis le nouveau code fourni par ton responsable.")}}).catch(()=>startApp());
+}
 
 fetch("questions.json").then(r=>r.json()).then(d=>{D=d;renderHome()}).catch(()=>{$("themes").innerHTML=`<p class="load">Impossible de charger les questions. Recharge la page.</p>`});
-if(STANDALONE)initDB();
 }
 </script>
 </body>
