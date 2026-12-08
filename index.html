@@ -172,8 +172,7 @@ main{padding:18px 0 48px}
 <button class="defi" id="defiBtn"><span class="dl"><small>Défi de la semaine</small><h3>20 questions, les mêmes pour tous</h3><small id="defiWk"></small><small class="cdl">Nouveau défi dans <b data-cd="defi"></b></small></span><span class="dr"><b>Jouer</b><small id="defiSt"></small></span></button>
 <div class="grid" id="themes"><p class="load">Chargement des questions…</p></div>
 <button class="conc" id="concBtn"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg><div><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes, 20 s par question</small><small id="bestConc"></small></div></button>
-<div class="foot"><label><input type="checkbox" id="unlockAll"> Mode formateur : débloquer tous les niveaux</label>
-Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
+<div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
 </section>
 
 <style>
@@ -361,7 +360,7 @@ asp:["Aspiration dans un point d'eau",S_BASE(`<path d="M0 200c80-10 160 0 260 10
 let D=null,S=null,timerId=null,rankFilter="all";
 let me=store.get("qp3_me",null); // {name, anon}
 let prog=store.get("qp3_prog",{}); // {"inc-1":{best,stars,good}, "conc":{best}}
-let unlockAll=store.get("qp3_unlock",false);
+const unlockAll=false;
 const k=(t,l)=>t+"-"+l;
 const stars=(g,n)=>g>=n*.95?3:g>=n*.8?2:g>=n*.6?1:0;
 const isUnlocked=(t,l)=>unlockAll||l===1||(prog[k(t,l-1)]?.stars||0)>=1;
@@ -398,7 +397,7 @@ function renderHome(){
   return `<button class="tc" data-theme="${id}" style="--tc:${TC[id]}"><span class="band"><span><h3>${TH[id]}</h3><small>${TS[id]}</small></span>${ICO(id,46)}</span><span class="inf"><span class="kp"><span><b>${s}</b>/15 étoiles</span><span><b>${[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length}</b>/5 niveaux</span>${id==="inc"?"<span>+ manœuvres</span>":""}</span><span class="pb"><i style="width:${s/15*100}%"></i></span><span class="cdl">Nouvelles questions dans <b data-cd="fn"></b></span></span></button>`}).join("");
  $("defiWk").textContent=weekLabel();$("howRot").textContent="Prochain renouvellement : "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".";$("defiSt").textContent=defiDone()?`Ton score : ${prog.defi.good}/20 · ${prog.defi.best.toLocaleString("fr-FR")} pts`:"Pas encore joué cette semaine";$("defiBtn").classList.toggle("done",!!defiDone());
  const c=prog.conc?.best;$("bestConc").textContent=c?"Record : "+c.toLocaleString("fr-FR")+" pts":"";
- $("unlockAll").checked=unlockAll;tickCd();
+ tickCd();
 }
 function renderTheme(id){
  let h=`<button class="back" data-go="home">← Thèmes</button><div class="hero" style="--tc:${TC[id]}"><div><h2>${TH[id]}</h2><p>${TS[id]}</p></div>${ICO(id,64)}</div><p class="rot cdbox" style="margin:0 0 14px">Nouvelles questions dans <b data-cd="fn"></b><span>${rotLabel()}</span></p><div class="path" style="--tc:${TC[id]}">`;
@@ -534,7 +533,6 @@ $("mSchema").onclick=e=>{if(e.target.id==="mSchema")$("mSchema").classList.remov
 $("quit").onclick=()=>{clearInterval(timerId);(S.mode==="conc"||S.mode==="defi")?(renderHome(),show("home")):renderTheme(S.id)};
 $("concBtn").onclick=()=>{if(D)start("conc")};
 $("defiBtn").onclick=()=>{if(D)start("defi")};
-$("unlockAll").onchange=e=>{unlockAll=e.target.checked;store.set("qp3_unlock",unlockAll)};
 $("meBtn").onclick=()=>{$("nameIn").value=me&&!me.anon?me.name:"";$("casIn").value=me?.cas||"";fillCasList();$("mName").classList.add("on");$("nameIn").focus()};
 $("nameForm").onsubmit=e=>{e.preventDefault();const v=$("nameIn").value.trim().slice(0,20);if(!v){$("nameIn").focus();return}me={name:v,anon:false,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
 $("anonBtn").onclick=()=>{me={name:"",anon:true,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
