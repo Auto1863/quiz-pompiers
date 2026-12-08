@@ -1,4 +1,4 @@
-const C = 'quiz-pompiers-v2';
+const C = 'quiz-pompiers-v3';
 const FICHIERS = ['./', 'index.html', 'questions.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FICHIERS))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
