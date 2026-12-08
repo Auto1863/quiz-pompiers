@@ -568,7 +568,9 @@ document.addEventListener("keydown",e=>{
 }
 const STANDALONE=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-if(!STANDALONE){
+(()=>{const m=location.hash.match(/^#admin=([A-Za-z0-9-]{4,40})$/);if(m){store.set("qp3_admin",m[1]);history.replaceState(null,"",location.pathname+location.search)}})();
+const ADMIN=store.get("qp3_admin","");
+if(!STANDALONE&&!ADMIN){
  const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"pc";
  const g=$("gate");g.hidden=false;document.body.style.overflow="hidden";
  const first=g.querySelector(`[data-os="${os}"]`);first.classList.add("first");first.parentNode.insertBefore(first,g.querySelector(".gstep"));
@@ -597,7 +599,11 @@ $("lkForm").onsubmit=async e=>{e.preventDefault();const c=$("lkIn").value.trim()
  try{if(await checkCode(c)){CODE=c;store.set("qp3_code",c);$("lock").hidden=true;startApp()}else{er.textContent="Code incorrect. Vérifie-le auprès de ton responsable.";er.hidden=false}}
  catch(_){er.textContent="Pas de connexion : il faut internet pour valider le code.";er.hidden=false}
  $("lkBtn").disabled=false;$("lkBtn").textContent="Valider"};
-if(STANDALONE){
+if(ADMIN&&!STANDALONE){
+ fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(ADMIN)).then(r=>r.json()).then(d=>{if(d.ok&&d.admin){CODE=ADMIN;startApp()}else{store.set("qp3_admin","");location.reload()}}).catch(()=>{CODE=ADMIN;startApp()});
+}
+else if(STANDALONE&&ADMIN){CODE=ADMIN;startApp()}
+else if(STANDALONE){
  if(!SCRIPT_URL)startApp();
  else if(!CODE)askCode();
  else checkCode(CODE).then(ok=>{if(ok)startApp();else{CODE="";store.set("qp3_code","");askCode("Le code d'accès a changé. Saisis le nouveau code fourni par ton responsable.")}}).catch(()=>startApp());
