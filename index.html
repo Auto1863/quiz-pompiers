@@ -51,7 +51,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 </style>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="34" height="34" style="border-radius:8px;flex:none">Quiz Pompiers</div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none">Quiz Pompiers</div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -67,6 +67,10 @@ main{padding:18px 0 48px}
 .xp small{display:block;color:var(--mut);font-size:13px}
 .xp .bar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .xp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff6a00,var(--vis));border-radius:6px;transition:width .5s}
+.hh{display:flex;align-items:center;gap:18px;margin:4px 0 16px}
+.hh img{width:clamp(110px,30vw,150px);height:auto;aspect-ratio:1;border-radius:24%;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.hh h1{font-size:clamp(30px,8vw,44px);font-weight:700}
+.hh p{margin:6px 0 0;color:var(--mut);font-size:16px}
 .how{background:var(--night);color:#e9ebee;border-radius:12px;margin-bottom:14px;border-left:6px solid var(--vis);overflow:hidden}
 .how summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px}
 .how summary::-webkit-details-marker{display:none}
@@ -105,11 +109,13 @@ main{padding:18px 0 48px}
 </style>
 <main class="wrap">
 <section class="view on" id="v-home">
+<div class="hh"><img src="icon-512.png" alt="Casque de sapeur-pompier"><div><h1>Quiz Pompiers</h1><p>Entraîne-toi, progresse et grimpe au classement de ta caserne.</p></div></div>
 <details class="how" id="how" open><summary>Comment ça marche ?</summary>
 <ul>
 <li><b>Défi de la semaine :</b> 20 questions, les mêmes pour tout le monde, qui changent automatiquement chaque lundi. Chrono de 20 secondes par question. Seul ton premier essai compte pour le classement de la semaine.</li>
 <li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 12 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (3 étoiles à partir de 19/20).</li>
 <li><b>Questions renouvelées :</b> toutes les deux semaines, chaque niveau propose 20 nouvelles questions, tirées d'une réserve de 800. Tes étoiles et tes niveaux débloqués sont conservés. <span id="howRot"></span></li>
+<li><b>Série bonus :</b> un 20/20 à un niveau débloque 20 autres questions de ce niveau, pour aller plus loin (entraînement, hors classement).</li>
 <li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
 <li><b>Classement :</b> avec ton pseudo (ou en anonyme) et ta caserne. Touche ton nom en haut à droite pour les modifier.</li>
 </ul></details>
@@ -137,6 +143,8 @@ Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GT
 .lvl small{display:block;color:var(--mut);font-size:14px}
 .lvl .stars{margin-left:auto;display:flex;gap:2px;flex:none}
 .stars svg{width:22px;height:22px}
+.bonus{display:flex;flex-direction:column;gap:2px;text-align:left;margin:-4px 0 0 66px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--vis) 30%,var(--card));border:1px solid var(--vis);min-height:44px}
+.bonus b{font-size:15px}.bonus span{font-size:13px;color:var(--mut)}
 .rot{margin:10px 2px 0;font-size:14px;color:var(--mut)}
 .man{margin-top:16px;width:100%;display:flex;gap:14px;align-items:center;text-align:left;border-radius:12px;padding:14px;background:var(--night);color:#fff;border-left:6px solid var(--vis);min-height:84px}
 .man svg{width:64px;height:48px;flex:none}
@@ -320,7 +328,9 @@ function seededShuffle(a,seed){const r=rng(seed);a=a.slice();for(let i=a.length-
 function levelQs(t,l){const pool=D[t].filter(q=>q[0]===l);const n=pool.length;if(n<=20)return pool;const per=Math.max(1,Math.floor(n/20));const cyc=Math.floor(FN/per),slot=FN%per;return seededShuffle(pool,`lvl-${t}-${l}-${cyc}`).slice(slot*20,slot*20+20)}
 const rotLabel=()=>"Questions des niveaux renouvelées le "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
 function weekLabel(){const e=new Date(WS);e.setDate(e.getDate()+6);const f={day:"numeric",month:"long"};const left=Math.ceil((e.getTime()+864e5-Date.now())/864e5);return `Du ${WS.toLocaleDateString("fr-FR",f)} au ${e.toLocaleDateString("fr-FR",f)} · nouveau défi ${left<=1?"demain":"dans "+left+" jours"}`}
-function totals(){let p=0,s=0;for(const[x,v]of Object.entries(prog)){if(x==="defi")continue;p+=v.best||0;if(x!=="conc"&&x!=="inc-man")s+=v.stars||0}return{p,s}}
+function bonusQs(t,l){const cur=new Set(levelQs(t,l).map(q=>q[1]));return D[t].filter(q=>q[0]===l&&!cur.has(q[1]))}
+const hasBonus=(t,l)=>(prog[k(t,l)]?.good||0)>=20;
+function totals(){let p=0,s=0;for(const[x,v]of Object.entries(prog)){if(x==="defi"||x.startsWith("bonus-"))continue;p+=v.best||0;if(x!=="conc"&&x!=="inc-man")s+=v.stars||0}return{p,s}}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function show(v){for(const s of document.querySelectorAll(".view"))s.classList.toggle("on",s.id==="v-"+v);const tab=v==="rank"?"rank":"play";for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-selected",b.dataset.tab===tab);window.scrollTo(0,0)}
 function renderMe(){const n=me?(me.anon?"Anonyme":me.name):"Joueur";$("meName").textContent=n;$("meAv").textContent=me&&!me.anon?n.trim()[0].toUpperCase():"?"}
@@ -338,7 +348,8 @@ function renderHome(){
 function renderTheme(id){
  let h=`<button class="back" data-go="home">← Thèmes</button><div class="hero" style="--tc:${TC[id]}"><div><h2>${TH[id]}</h2><p>${TS[id]}</p></div>${ICO(id,64)}</div><div class="path" style="--tc:${TC[id]}">`;
  for(let l=1;l<=5;l++){const p=prog[k(id,l)],u=isUnlocked(id,l);
-  h+=`<button class="lvl${p?.stars?" done":""}" data-lvl="${l}" data-t="${id}" ${u?"":"disabled"}><span class="n">${u?l:'<svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>'}</span><span><small style="font-weight:700;color:var(--red)">Niveau ${l}</small><h3>${LVN[l]}</h3><small>${LVD[l]}</small><small>${p?`Meilleur : ${p.good}/20 · ${p.best.toLocaleString("fr-FR")} pts`:u?"20 questions":"Obtiens 1 étoile au niveau "+(l-1)+" pour débloquer"}</small></span><span class="stars">${STAR((p?.stars||0)>=1)}${STAR((p?.stars||0)>=2)}${STAR((p?.stars||0)>=3)}</span></button>`}
+  h+=`<button class="lvl${p?.stars?" done":""}" data-lvl="${l}" data-t="${id}" ${u?"":"disabled"}><span class="n">${u?l:'<svg viewBox="0 0 24 24" width="24" height="24"><rect x="5" y="10" width="14" height="11" rx="2" fill="#fff"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#fff" stroke-width="2.5" fill="none"/></svg>'}</span><span><small style="font-weight:700;color:var(--red)">Niveau ${l}</small><h3>${LVN[l]}</h3><small>${LVD[l]}</small><small>${p?`Meilleur : ${p.good}/20 · ${p.best.toLocaleString("fr-FR")} pts`:u?"20 questions":"Obtiens 1 étoile au niveau "+(l-1)+" pour débloquer"}</small></span><span class="stars">${STAR((p?.stars||0)>=1)}${STAR((p?.stars||0)>=2)}${STAR((p?.stars||0)>=3)}</span></button>`;
+  if(hasBonus(id,l)){const b=prog["bonus-"+id+"-"+l];h+=`<button class="bonus" data-bonus="${l}" data-t="${id}"><b>Série bonus débloquée</b><span>${bonusQs(id,l).length} autres questions du niveau ${l}${b?` · meilleur : ${b.good}/${b.n||20}`:""}</span></button>`}}
  h+=`</div><p class="rot">${rotLabel()}</p>`;
  if(id==="inc"){const p=prog["inc-man"];h+=`<button class="man" data-man="1"><svg viewBox="0 0 64 48" fill="none" stroke-width="2.2"><rect x="2" y="24" width="22" height="14" rx="1" stroke="#fff"/><path d="M24 31h12" stroke="#60a5fa" stroke-width="3.5"/><rect x="36" y="27" width="8" height="8" stroke="#fff"/><path d="M44 29c8-4 10-14 16-22M44 33c8 0 12 2 18 2" stroke="#ef4444"/></svg><span><h3>Manœuvres incendie</h3><small>${D.man.length} questions sur les établissements, avec schémas</small>${p?`<small>Meilleur : ${p.good}/${D.man.length}</small>`:""}</span></button>`}
  $("v-theme").innerHTML=h;show("theme");
@@ -347,7 +358,8 @@ function renderTheme(id){
 /* ---------- Quiz ---------- */
 function start(mode,id,l){
  let qs;
- if(mode==="lvl")qs=shuffle(levelQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],t:id,l}));
+ if(mode==="bonus")qs=shuffle(bonusQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],t:id,l}));
+ else if(mode==="lvl")qs=shuffle(levelQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],t:id,l}));
  else if(mode==="man")qs=shuffle(D.man).map(q=>({q:q[0],o:q[1],e:q[2],s:q[3],t:"inc",l:"M"}));
  else if(mode==="defi")qs=defiQs();
  else{let all=[];for(const t of Object.keys(TH))for(const q of D[t])if(q[0]>=3)all.push({q:q[1],o:q[2],e:q[3],t,l:q[0]});qs=shuffle(all).slice(0,20)}
@@ -356,7 +368,7 @@ function start(mode,id,l){
 function ask(){
  const q=S.qs[S.i];S.order=shuffle([0,1,2,3]);S.done=false;
  $("prog").style.width=(S.i/S.qs.length*100)+"%";$("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";
- const tag=S.mode==="man"?"Manœuvres incendie":S.mode==="defi"?`Défi de la semaine · ${TH[q.t]}`:`${TH[q.t]} · Niveau ${q.l}`;
+ const tag=S.mode==="bonus"?`Série bonus · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="man"?"Manœuvres incendie":S.mode==="defi"?`Défi de la semaine · ${TH[q.t]}`:`${TH[q.t]} · Niveau ${q.l}`;
  $("qc").innerHTML=`<span class="tag">${tag} · ${S.i+1}/${S.qs.length}</span><h2>${q.q}</h2><div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div><div class="exp" id="exp"></div><div class="sch" id="sch"></div><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>`;
  S.t0=Date.now();clearInterval(timerId);
  const timed=S.mode==="conc"||S.mode==="defi";$("timerBox").style.display=timed?"block":"none";$("tim").style.width="100%";
@@ -375,19 +387,20 @@ function answer(o){
 function next(){S.i++;S.i<S.qs.length?ask():end()}
 function end(){
  if(S.mode==="defi")return endDefi();
- const n=S.qs.length,key=S.mode==="lvl"?k(S.id,S.l):S.mode==="man"?"inc-man":"conc";
+ const n=S.qs.length,key=S.mode==="bonus"?"bonus-"+S.id+"-"+S.l:S.mode==="lvl"?k(S.id,S.l):S.mode==="man"?"inc-man":"conc";
  const st=stars(S.good,n),prev=prog[key],rec=!prev||S.score>prev.best;
  const wasLocked=S.mode==="lvl"&&S.l<5&&!isUnlocked(S.id,S.l+1);
- prog[key]={best:Math.max(S.score,prev?.best||0),stars:Math.max(st,prev?.stars||0),good:Math.max(S.good,prev?.good||0)};
+ prog[key]={best:Math.max(S.score,prev?.best||0),stars:Math.max(st,prev?.stars||0),good:Math.max(S.good,prev?.good||0),n};
  store.set("qp3_prog",prog);pushScore();
  const unl=wasLocked&&isUnlocked(S.id,S.l+1);
  const msg=S.good===n?"Sans faute, chapeau !":st>=2?"Excellent travail !":st===1?"Niveau validé !":"Encore un effort !";
- const name=S.mode==="lvl"?`${TH[S.id]} · Niveau ${S.l}`:S.mode==="man"?"Manœuvres incendie":"Concours blanc";
- $("v-end").innerHTML=`<div class="res"><p>${name}</p><div class="bigst">${STAR(st>=1)}${STAR(st>=2)}${STAR(st>=3)}</div><div class="sc">${S.good}/${n}</div><h2>${msg}</h2><p>${S.score.toLocaleString("fr-FR")} points${rec&&prev?" · nouveau record !":""}</p>${unl?`<div class="unl">Niveau ${S.l+1} débloqué !</div>`:""}${S.mode==="lvl"&&st===0?`<p style="margin-top:8px">Il faut 12 bonnes réponses sur 20 pour gagner une étoile.</p>`:""}<div class="acts"><button class="btn" id="again">Rejouer</button>${unl||(S.mode==="lvl"&&S.l<5&&isUnlocked(S.id,S.l+1))?`<button class="btn y" id="nextLvl">Niveau ${S.l+1} →</button>`:""}<button class="btn sec" id="backT">${S.mode==="conc"?"Accueil":"Retour au thème"}</button></div></div>`+
+ const name=S.mode==="bonus"?`Série bonus · ${TH[S.id]} · Niveau ${S.l}`:S.mode==="lvl"?`${TH[S.id]} · Niveau ${S.l}`:S.mode==="man"?"Manœuvres incendie":"Concours blanc";
+ $("v-end").innerHTML=`<div class="res"><p>${name}</p><div class="bigst">${STAR(st>=1)}${STAR(st>=2)}${STAR(st>=3)}</div><div class="sc">${S.good}/${n}</div><h2>${msg}</h2><p>${S.score.toLocaleString("fr-FR")} points${rec&&prev?" · nouveau record !":""}</p>${unl?`<div class="unl">Niveau ${S.l+1} débloqué !</div>`:""}${S.mode==="lvl"&&st===0?`<p style="margin-top:8px">Il faut 12 bonnes réponses sur 20 pour gagner une étoile.</p>`:""}${S.mode==="lvl"&&S.good===n?`<div class="unl">Série bonus débloquée : 20 questions de plus !</div>`:""}${S.mode==="bonus"?`<p style="margin-top:8px">Série d'entraînement : elle ne compte pas dans le classement.</p>`:""}<div class="acts">${S.mode==="lvl"&&hasBonus(S.id,S.l)?`<button class="btn y" id="goBonus">Série bonus →</button>`:""}<button class="btn" id="again">Rejouer</button>${unl||(S.mode==="lvl"&&S.l<5&&isUnlocked(S.id,S.l+1))?`<button class="btn y" id="nextLvl">Niveau ${S.l+1} →</button>`:""}<button class="btn sec" id="backT">${S.mode==="conc"?"Accueil":"Retour au thème"}</button></div></div>`+
  (S.miss.length?`<div class="rev"><h3>À revoir</h3>${S.miss.map(([q,o])=>`<div class="rv">${q.q}<br>${o>=0?`<b>Ta réponse : ${q.o[o]}</b><br>`:"<b>Pas de réponse</b><br>"}<span>Bonne réponse : ${q.o[0]}</span></div>`).join("")}</div>`:"");
  show("end");
  $("again").onclick=()=>start(S.mode,S.id,S.l);
  if($("nextLvl"))$("nextLvl").onclick=()=>start("lvl",S.id,S.l+1);
+ if($("goBonus"))$("goBonus").onclick=()=>start("bonus",S.id,S.l);
  $("backT").onclick=()=>{if(S.mode==="conc"){renderHome();show("home")}else renderTheme(S.id)};
 }
 
@@ -452,6 +465,7 @@ function initDB(){loadRank();if(me)pushScore()}
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-tab]");if(t){if(t.dataset.tab==="rank"){clearInterval(timerId);renderRank();show("rank");loadRank();clearInterval(rankTimer);rankTimer=setInterval(()=>{if($("v-rank").classList.contains("on"))loadRank();else clearInterval(rankTimer)},30000)}else{renderHome();show("home")}return}
  const th=e.target.closest("[data-theme]");if(th){renderTheme(th.dataset.theme);return}
+ const bo=e.target.closest("[data-bonus]");if(bo){start("bonus",bo.dataset.t,+bo.dataset.bonus);return}
  const lv=e.target.closest("[data-lvl]");if(lv&&!lv.disabled){start("lvl",lv.dataset.t,+lv.dataset.lvl);return}
  if(e.target.closest("[data-man]")){start("man","inc","M");return}
  if(e.target.closest("[data-go=home]")){renderHome();show("home");return}
