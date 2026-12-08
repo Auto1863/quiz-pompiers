@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 38</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 39</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -414,6 +414,7 @@ html,body{overscroll-behavior-y:contain}
 .pd .pt{color:var(--mut);font-size:13px}
 .pd.p1{padding-top:22px;border-color:var(--vis)}.pd.p1 .md{background:var(--vis)}
 .pd.p2 .md{background:#cfd4da}.pd.p3 .md{background:#e0a46b}
+.t5h{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;margin:16px 0 6px}.t5h:first-child{margin-top:4px}
 .rk{background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden}
 .row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
@@ -744,7 +745,7 @@ function loadRank(){
 return fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{if(d.saison!=null&&String(d.saison)!==String(store.get("qp3_saison",""))){const premier=store.get("qp3_saison","")==="";store.set("qp3_saison",String(d.saison));if(!premier||Object.keys(prog).length){prog={};store.set("qp3_prog",prog);renderHome()}}SAISON=d.saison??SAISON;rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";updTop();if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
-const RF=[["all","Général"],["cas","Casernes"],["conc","Défi Chrono"],["surv","Mort subite"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"],["mat","Matériel"]];
+const RF=[["top5","Top 5"],["all","Général"],["cas","Casernes"],["conc","Défi Chrono"],["surv","Mort subite"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"],["mat","Matériel"]];
 const ckey=c=>String(c||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
 function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);const g=m.get(kk)||{name:c,pts:0,n:0,me:false};g.pts+=+r.pts||0;g.n++;if(r.mine)g.me=true;m.set(kk,g)}return[...m.values()]}
 function renderRank(){
@@ -768,6 +769,13 @@ function renderRank(){
   let h=`<div class="podium">${o.map((r,i)=>r?`<div class="pd p${[2,1,3][i]}"><div class="md">${[2,1,3][i]}</div><div class="nm">${nm(r)}</div><div class="pt">${r.surv} d'affilée</div></div>`:"<div></div>").join("")}</div><div class="rk">`;
   h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${+r.survT||0} s</small></span><span class="pt">${r.surv}</span></div>`).join("");
   $("rkBody").innerHTML=h+"</div>";fillCasList();return}
+ if(rankFilter==="top5"){
+  const nm=r=>r.anon||!r.name?"Pompier anonyme":esc(r.name);
+  const cats=[["pts","Général"],["conc","Défi Chrono"],["surv","Mort subite"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"],["mat","Matériel"]];
+  $("rkInfo").textContent="par catégorie";
+  $("rkBody").innerHTML=cats.map(([f,t])=>{const l=rows.filter(r=>(+r[f]||0)>0).sort((a,b)=>(+b[f]||0)-(+a[f]||0)||(f==="surv"?(+a.survT||0)-(+b.survT||0):0)).slice(0,5);
+   return `<h3 class="t5h">${t}</h3><div class="rk">`+(l.length?l.map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}${r.cas?`<small>${esc(r.cas)}</small>`:""}</span><span class="pt">${f==="surv"?r.surv+" <small style=\"font-size:12px\">d'affilée</small>":(+r[f]||0).toLocaleString("fr-FR")}</span></div>`).join(""):`<p class="empty" style="margin:0;padding:12px">Personne pour l'instant</p>`)+`</div>`}).join("");
+  fillCasList();return}
  const f=rankFilter==="all"?"pts":rankFilter;
  const list=rows.filter(r=>(+r[f]||0)>0&&(f!=="defi"||r.defiW===WK)).sort((a,b)=>(+b[f]||0)-(+a[f]||0));
  $("rkInfo").textContent=list.length+" joueur"+(list.length>1?"s":"");
