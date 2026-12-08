@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 45</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 46</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -547,7 +547,7 @@ function renderHome(){
  if(!D)return;
  const t=totals();$("xpPts").textContent=t.p.toLocaleString("fr-FR");$("xpStars").textContent=t.s;$("xpBar").style.width=(t.s/75*100)+"%";
  $("themes").innerHTML=Object.keys(TH).map(id=>{let s=0;for(let l=1;l<=5;l++)s+=prog[k(id,l)]?.stars||0;
-  const nv=[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length;return `<button class="tc2" data-thm="${id}" style="--tc:${TC[id]}"><span class="ti">${ICO(id,28)}</span><span class="tn">${TH[id]}</span><span class="ts">${s}/15 étoiles · ${nv}/5 niveaux</span><span class="pb"><i style="width:${s/15*100}%"></i></span>`}).join("");
+  const nv=[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length;return `<button class="tc2" data-thm="${id}" style="--tc:${TC[id]}"><span class="ti">${ICO(id,28)}</span><span class="tn">${TH[id]}</span><span class="ts">${s}/15 étoiles · ${nv}/5 niveaux</span><span class="pb"><i style="width:${s/15*100}%"></i></span>`}).join("")+(()=>{const pm=prog["inc-man"];const st=pm?.stars||0;return `<button class="tc2" data-man="1" style="--tc:#0b4f8a"><span class="ti" style="background:#0b4f8a"><svg viewBox="0 0 64 48" width="34" height="26" fill="none" stroke-width="2.2"><rect x="2" y="24" width="22" height="14" rx="1" stroke="#fff"/><path d="M24 31h12" stroke="#60a5fa" stroke-width="3.5"/><rect x="36" y="27" width="8" height="8" stroke="#fff"/><path d="M44 29c8-4 10-14 16-22M44 33c8 0 12 2 18 2" stroke="#ef4444"/></svg></span><span class="tn">Manœuvres incendie</span><span class="ts">${st}/3 étoiles · ${D.man?D.man.length:0} questions</span><span class="pb"><i style="width:${st/3*100}%"></i></span></button>`})();
  $("howRot").textContent="Prochain renouvellement : "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".";
  $("survRec").textContent=prog.surv?`Ton record : ${prog.surv.best} d'affilée (${prog.surv.t} s)`:"Pas encore de record";
  updTop();
