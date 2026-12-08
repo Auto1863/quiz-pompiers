@@ -146,7 +146,7 @@ main{padding:18px 0 48px}
 <main class="wrap">
 <section class="view on" id="v-home">
 <div class="hh"><img src="icon-512.png" alt="Casque de sapeur-pompier"><div><h1>Quiz Pompiers</h1><p>Entraîne-toi, progresse et grimpe au classement de ta caserne.</p></div></div>
-<details class="how" id="how" open><summary>Comment ça marche ?</summary>
+<details class="how" id="how"><summary>Comment ça marche ?</summary>
 <ul>
 <li><b>Défi de la semaine :</b> 20 questions, les mêmes pour tout le monde, qui changent automatiquement chaque lundi. Chrono de 20 secondes par question. Seul ton premier essai compte pour le classement de la semaine.</li>
 <li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 12 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (3 étoiles à partir de 19/20).</li>
@@ -549,8 +549,7 @@ if(!STANDALONE){
  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
 }
 if(STANDALONE){renderMe();if(!me)$("mName").classList.add("on")}
-if(store.get("qp3_howClosed",false))$("how").open=false;
-$("how").addEventListener("toggle",()=>store.set("qp3_howClosed",!$("how").open));
+
 fetch("questions.json").then(r=>r.json()).then(d=>{D=d;renderHome()}).catch(()=>{$("themes").innerHTML=`<p class="load">Impossible de charger les questions. Recharge la page.</p>`});
 if(STANDALONE)initDB();
 }
