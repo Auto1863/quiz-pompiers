@@ -69,6 +69,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <p class="lkerr" id="lkErr" hidden></p>
 </div></div>
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
+<div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
 <div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none">Quiz Pompiers</div>
@@ -120,6 +121,13 @@ main{padding:18px 0 48px}
 #lkIn{min-height:56px;border-radius:12px;border:2px solid #3a3f46;background:#22252a;color:#fff;font-size:24px;font-weight:700;text-align:center;letter-spacing:2px;padding:8px 12px}
 #lkIn:focus{border-color:var(--vis);outline:none}
 .lkerr{color:#ff8a8a;font-weight:600;margin-top:12px}
+html,body{overscroll-behavior-y:contain}
+#ptr{position:fixed;left:50%;top:0;z-index:90;display:flex;white-space:nowrap;align-items:center;gap:8px;background:var(--night);color:#fff;border:2px solid var(--vis);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;transform:translate(-50%,-70px);transition:transform .2s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#ptr.drag{transition:none}
+.ptr-ic{display:inline-block;font-size:20px;color:var(--vis);line-height:1}
+#ptr.ready .ptr-ic{transform:rotate(180deg)}
+#ptr.load .ptr-ic{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .how{background:var(--night);color:#e9ebee;border-radius:12px;margin-bottom:14px;border-left:6px solid var(--vis);overflow:hidden}
 .how summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px}
 .how summary::-webkit-details-marker{display:none}
@@ -162,7 +170,7 @@ main{padding:18px 0 48px}
 <details class="how" id="how"><summary>Comment ça marche ?</summary>
 <ul>
 <li><b>Défi de la semaine :</b> 20 questions, les mêmes pour tout le monde, qui changent automatiquement chaque lundi. Chrono de 20 secondes par question. Seul ton premier essai compte pour le classement de la semaine.</li>
-<li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 12 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (3 étoiles à partir de 19/20).</li>
+<li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 15 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (2 étoiles à partir de 17/20, 3 étoiles à partir de 19/20).</li>
 <li><b>Questions renouvelées :</b> toutes les deux semaines, chaque niveau propose 20 nouvelles questions, tirées d'une réserve de 800. Tes étoiles et tes niveaux débloqués sont conservés. <span id="howRot"></span></li>
 <li><b>Série bonus :</b> un 20/20 à un niveau débloque 20 autres questions de ce niveau, pour aller plus loin (entraînement, hors classement).</li>
 <li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
@@ -362,7 +370,7 @@ let me=store.get("qp3_me",null); // {name, anon}
 let prog=store.get("qp3_prog",{}); // {"inc-1":{best,stars,good}, "conc":{best}}
 const unlockAll=false;
 const k=(t,l)=>t+"-"+l;
-const stars=(g,n)=>g>=n*.95?3:g>=n*.8?2:g>=n*.6?1:0;
+const stars=(g,n)=>g>=n*.95?3:g>=n*.85?2:g>=n*.75?1:0;
 const isUnlocked=(t,l)=>unlockAll||l===1||(prog[k(t,l-1)]?.stars||0)>=1;
 const pad=n=>String(n).padStart(2,"0");
 function weekStart(d=new Date()){const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
@@ -449,7 +457,7 @@ function end(){
  const unl=wasLocked&&isUnlocked(S.id,S.l+1);
  const msg=S.good===n?"Sans faute, chapeau !":st>=2?"Excellent travail !":st===1?"Niveau validé !":"Encore un effort !";
  const name=S.mode==="bonus"?`Série bonus · ${TH[S.id]} · Niveau ${S.l}`:S.mode==="lvl"?`${TH[S.id]} · Niveau ${S.l}`:S.mode==="man"?"Manœuvres incendie":"Concours blanc";
- $("v-end").innerHTML=`<div class="res"><p>${name}</p><div class="bigst">${STAR(st>=1)}${STAR(st>=2)}${STAR(st>=3)}</div><div class="sc">${S.good}/${n}</div><h2>${msg}</h2><p>${S.score.toLocaleString("fr-FR")} points${rec&&prev?" · nouveau record !":""}</p>${unl?`<div class="unl">Niveau ${S.l+1} débloqué !</div>`:""}${S.mode==="lvl"&&st===0?`<p style="margin-top:8px">Il faut 12 bonnes réponses sur 20 pour gagner une étoile.</p>`:""}${S.mode==="lvl"&&S.good===n?`<div class="unl">Série bonus débloquée : 20 questions de plus !</div>`:""}${S.mode==="bonus"?`<p style="margin-top:8px">Série d'entraînement : elle ne compte pas dans le classement.</p>`:""}<div class="acts">${S.mode==="lvl"&&hasBonus(S.id,S.l)?`<button class="btn y" id="goBonus">Série bonus →</button>`:""}<button class="btn" id="again">Rejouer</button>${unl||(S.mode==="lvl"&&S.l<5&&isUnlocked(S.id,S.l+1))?`<button class="btn y" id="nextLvl">Niveau ${S.l+1} →</button>`:""}<button class="btn sec" id="backT">${S.mode==="conc"?"Accueil":"Retour au thème"}</button></div></div>`+
+ $("v-end").innerHTML=`<div class="res"><p>${name}</p><div class="bigst">${STAR(st>=1)}${STAR(st>=2)}${STAR(st>=3)}</div><div class="sc">${S.good}/${n}</div><h2>${msg}</h2><p>${S.score.toLocaleString("fr-FR")} points${rec&&prev?" · nouveau record !":""}</p>${unl?`<div class="unl">Niveau ${S.l+1} débloqué !</div>`:""}${S.mode==="lvl"&&st===0?`<p style="margin-top:8px">Il faut 15 bonnes réponses sur 20 pour gagner une étoile et débloquer le niveau suivant.</p>`:""}${S.mode==="lvl"&&S.good===n?`<div class="unl">Série bonus débloquée : 20 questions de plus !</div>`:""}${S.mode==="bonus"?`<p style="margin-top:8px">Série d'entraînement : elle ne compte pas dans le classement.</p>`:""}<div class="acts">${S.mode==="lvl"&&hasBonus(S.id,S.l)?`<button class="btn y" id="goBonus">Série bonus →</button>`:""}<button class="btn" id="again">Rejouer</button>${unl||(S.mode==="lvl"&&S.l<5&&isUnlocked(S.id,S.l+1))?`<button class="btn y" id="nextLvl">Niveau ${S.l+1} →</button>`:""}<button class="btn sec" id="backT">${S.mode==="conc"?"Accueil":"Retour au thème"}</button></div></div>`+
  (S.miss.length?`<div class="rev"><h3>À revoir</h3>${S.miss.map(([q,o])=>`<div class="rv">${q.q}<br>${o>=0?`<b>Ta réponse : ${q.o[o]}</b><br>`:"<b>Pas de réponse</b><br>"}<span>Bonne réponse : ${q.o[0]}</span></div>`).join("")}</div>`:"");
  show("end");
  $("again").onclick=()=>start(S.mode,S.id,S.l);
@@ -543,6 +551,21 @@ document.addEventListener("keydown",e=>{
  else if(e.key==="Enter"&&S.done)next();
 });
 
+/* ---------- Tirer pour actualiser ---------- */
+{
+ const P=$("ptr"),TX=$("ptrTx"),SEUIL=80;let y0=null,dy=0;
+ const bloque=()=>$("v-quiz").classList.contains("on")||!$("lock").hidden||!$("gate").hidden||$("mName").classList.contains("on")||$("mSchema").classList.contains("on");
+ const pos=v=>{P.style.transform=`translate(-50%,${Math.min(v,SEUIL+30)-70}px)`};
+ window.addEventListener("touchstart",e=>{y0=(window.scrollY<=0&&!bloque()&&e.touches.length===1)?e.touches[0].clientY:null;dy=0},{passive:true});
+ window.addEventListener("touchmove",e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy<=0){pos(0);return}
+  if(window.scrollY>0){y0=null;pos(0);return}
+  if(e.cancelable)e.preventDefault();P.classList.add("drag");pos(dy*.6);const ok=dy*.6>=SEUIL;P.classList.toggle("ready",ok);TX.textContent=ok?"Relâche pour actualiser":"Tire pour actualiser"},{passive:false});
+ window.addEventListener("touchend",async()=>{if(y0===null)return;y0=null;P.classList.remove("drag");
+  if(dy*.6>=SEUIL){P.classList.remove("ready");P.classList.add("load");TX.textContent="Recherche d'une nouvelle version…";pos(SEUIL);
+   try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(_){}
+   setTimeout(()=>location.reload(),400)}
+  else pos(0);dy=0});
+}
 const STANDALONE=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 if(!STANDALONE){
