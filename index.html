@@ -41,6 +41,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 .top::after{content:"";display:block;height:5px;background:repeating-linear-gradient(-45deg,var(--vis) 0 14px,var(--red) 14px 28px)}
 .tb{display:flex;align-items:center;gap:10px;padding:10px 0}
 .logo{display:flex;align-items:center;gap:8px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;margin-right:auto;white-space:nowrap}
+.lt{display:flex;flex-direction:column;line-height:1.05}
+.lt small{font-family:system-ui,sans-serif;font-size:11px;font-weight:600;color:#c9ccd1;margin-top:2px;letter-spacing:.2px}
 .logo svg{width:34px;height:34px;flex:none}
 .me{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px 6px 6px;min-height:44px;font-weight:600;font-size:15px;max-width:50vw}
 .me i{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
@@ -72,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none">Quiz Pompiers</div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 16</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -189,7 +191,7 @@ html,body{overscroll-behavior-y:contain}
 <main class="wrap">
 <section class="view on" id="v-home">
 <div class="hh"><img src="icon-512.png" alt="Casque de sapeur-pompier"><div><h1>Quiz Pompiers</h1><p>Entraîne-toi, progresse et grimpe au classement de ta caserne.</p></div></div>
-<div class="meta ver"><span class="credit">Fait par Auto</span> · Version 15</div>
+
 <div class="cdhome"><div><small>Nouvelles questions dans</small><b data-cd="fn"></b><em data-upd="fn"></em></div><div><small>Nouveau défi dans</small><b data-cd="defi"></b><em data-upd="defi"></em></div></div>
 <details class="how" id="how"><summary>Comment ça marche ?</summary>
 <ul>
