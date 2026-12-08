@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="lock" hidden><div class="gbox">
 <img src="icon-512.png" alt="Casque de sapeur-pompier" class="gico">
 <h1>Code d'accès</h1>
-<p class="glead" id="lkMsg">Saisis le code fourni par ton responsable pour accéder au quiz.</p>
+<p class="glead" id="lkMsg">Saisis le code d'accès pour accéder au quiz. Pour obtenir le code, contacte Auto.</p>
 <form id="lkForm"><input type="text" id="lkIn" autocomplete="off" autocapitalize="characters" placeholder="Code" aria-label="Code d'accès"><button class="btn y" type="submit" id="lkBtn">Valider</button></form>
 <p class="lkerr" id="lkErr" hidden></p>
 </div></div>
@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 37</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 38</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -863,7 +863,7 @@ function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textCon
 async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
 $("lkForm").onsubmit=async e=>{e.preventDefault();const c=$("lkIn").value.trim();const er=$("lkErr");if(!c){$("lkIn").focus();return}
  $("lkBtn").disabled=true;$("lkBtn").textContent="Vérification…";er.hidden=true;
- try{if(await checkCode(c)){CODE=c;store.set("qp3_code",c);$("lock").hidden=true;startApp()}else{er.textContent="Code incorrect. Vérifie-le auprès de ton responsable.";er.hidden=false}}
+ try{if(await checkCode(c)){CODE=c;store.set("qp3_code",c);$("lock").hidden=true;startApp()}else{er.textContent="Code incorrect. Pour obtenir le bon code, contacte Auto.";er.hidden=false}}
  catch(_){er.textContent="Pas de connexion : il faut internet pour valider le code.";er.hidden=false}
  $("lkBtn").disabled=false;$("lkBtn").textContent="Valider"};
 if(ADMIN&&!STANDALONE){
@@ -873,7 +873,7 @@ else if(STANDALONE&&ADMIN){CODE=ADMIN;startApp()}
 else if(STANDALONE){
  if(!SCRIPT_URL)startApp();
  else if(!CODE)askCode();
- else checkCode(CODE).then(ok=>{if(ok)startApp();else{CODE="";store.set("qp3_code","");askCode("Le code d'accès a changé. Saisis le nouveau code fourni par ton responsable.")}}).catch(()=>startApp());
+ else checkCode(CODE).then(ok=>{if(ok)startApp();else{CODE="";store.set("qp3_code","");askCode("Le code d'accès a changé. Pour obtenir le nouveau code, contacte Auto.")}}).catch(()=>startApp());
 }
 
 fetch("questions.json").then(r=>r.json()).then(d=>{D=d;renderHome()}).catch(()=>{$("themes").innerHTML=`<p class="load">Impossible de charger les questions. Recharge la page.</p>`});
