@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 29</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 30</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -136,7 +136,7 @@ main{padding:18px 0 48px}
 .dboard .mid{text-align:center;font-family:"Barlow Condensed",sans-serif}.dboard .mid i{display:block;font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:#d6e6f5}
 .dboard .mid b{display:block;font-size:24px;font-weight:700;white-space:nowrap}
 .dsc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:8px;color:var(--ink)}.dsc span{font-size:14px;font-weight:700;max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dsc b{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:1}
-.dready{display:block;width:100%;margin-top:12px;font-size:20px;padding:14px}
+.dready{display:block;width:100%;margin:4px 0 12px;font-size:20px;padding:12px}
 .dcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .dcard h3{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-bottom:4px}
 .dcard p{color:var(--mut);font-size:14px;margin:0 0 10px;line-height:1.4}
@@ -641,7 +641,7 @@ const oppName=()=>DU&&DU.opp?esc(DU.opp):"Adversaire";
 function duelPts(m){let a=0,b=0,ta=0,tb=0;for(let k=m*10;k<m*10+10;k++){const w=duelWin(k);if(w===1)a++;else if(w===2)b++;const x=DU.a[k],y=DU.b[k];if(x&&x[0])ta+=x[1];if(y&&y[0])tb+=y[1]}return{a,b,ta,tb}}
 function duelWin(k){const x=DU.a[k],y=DU.b[k];if(!x)return 0;const xo=x[0]===1,yo=!!(y&&y[0]===1);if(xo&&(!yo||x[1]<y[1]))return 1;if(yo&&(!xo||y[1]<x[1]))return 2;return 0}
 function duelScore(){if(!DU)return;const m=Math.floor(S.i/10),p=duelPts(m);$("qScore").textContent="";$("dBoard").innerHTML=`<div class="dpl dme"><span>Toi</span><b>${p.a}</b></div><div class="mid"><i>Manche ${m+1}</i><b>${DU.manches[0]} – ${DU.manches[1]}</b><i>manches</i></div><div class="dpl"><span>${oppName()}</span><b>${p.b}</b></div>`}
-function duelReady(box,label){return new Promise(res=>{const b=document.createElement("button");b.className="btn dready";b.textContent=label||"Prêt";b.onclick=()=>{b.disabled=true;res()};box.appendChild(b);setTimeout(()=>b.scrollIntoView({behavior:"smooth",block:"end"}),50)})}
+function duelReady(box,label){return new Promise(res=>{const tb=$("timerBox");tb.style.display="none";const b=document.createElement("button");b.className="btn dready";b.textContent=label||"Prêt";b.onclick=()=>{b.disabled=true;b.remove();res()};tb.after(b);window.scrollTo({top:0,behavior:"smooth"})})}
 async function duelAnswered(ok,secs){
  const tok=DU;if(!tok)return;const k=S.i,ms=Math.min(20000,Math.round(secs*1000));
  tok.a[k]=[ok?1:0,ms];
