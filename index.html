@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 22</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 23</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -596,7 +596,7 @@ function pushScore(){
 }
 function loadRank(){
  if(!SCRIPT_URL)return;
- fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
+return fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
 const RF=[["all","Général"],["cas","Casernes"],["conc","Défi Chrono"],["surv","Mort subite"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"],["mat","Matériel"]];
@@ -678,6 +678,9 @@ document.addEventListener("keydown",e=>{
   if(window.scrollY>0){y0=null;pos(0);return}
   if(e.cancelable)e.preventDefault();P.classList.add("drag");pos(dy*.6);const ok=dy*.6>=SEUIL;P.classList.toggle("ready",ok);TX.textContent=ok?"Relâche pour actualiser":"Tire pour actualiser"},{passive:false});
  window.addEventListener("touchend",async()=>{if(y0===null)return;y0=null;P.classList.remove("drag");
+  if(dy*.6>=SEUIL&&$("v-rank").classList.contains("on")){P.classList.remove("ready");P.classList.add("load");TX.textContent="Mise à jour du classement…";pos(SEUIL);
+   try{await loadRank()}catch(_){}
+   setTimeout(()=>{P.classList.remove("load");TX.textContent="Tire pour actualiser";pos(0)},300);dy=0;return}
   if(dy*.6>=SEUIL){P.classList.remove("ready");P.classList.add("load");TX.textContent="Recherche d'une nouvelle version…";pos(SEUIL);
    try{const r=await navigator.serviceWorker?.getRegistration();await r?.update()}catch(_){}
    setTimeout(()=>location.reload(),400)}
