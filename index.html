@@ -57,7 +57,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <h1>Installe l'appli pour jouer</h1>
 <p class="glead">Quiz Pompiers se joue uniquement depuis l'application installée sur ton téléphone ou ton ordinateur. C'est gratuit et ça prend 10 secondes.</p>
 <button class="btn y" id="gInstall" hidden>Installer l'appli</button>
-<div class="gstep" data-os="android" role="button" tabindex="0"><h2>Sur Android (Chrome)</h2><span class="gtap">Touche ici pour installer</span><ol><li>Touche le menu <b>⋮</b> en haut à droite.</li><li>Choisis <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li><li>Ouvre <b>Quiz Pompiers</b> depuis ton écran d'accueil.</li></ol></div>
+<div class="gstep" data-os="android" role="button" tabindex="0"><h2>Sur Android (Chrome)</h2><span class="gtap">Touche ici pour installer</span><ol><li>Touche le menu <b>⋮</b> (en haut à droite, ou en bas à droite selon ton téléphone).</li><li>Choisis <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li><li>Ouvre <b>Quiz Pompiers</b> depuis ton écran d'accueil.</li></ol></div>
 <div class="gstep" data-os="ios" role="button" tabindex="0"><h2>Sur iPhone (Safari)</h2><span class="gtap">Touche ici pour voir où appuyer</span><ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche vers le haut ; sur les iPhone récents, il est dans le menu <b>⋯</b>).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>Quiz Pompiers</b> depuis ton écran d'accueil.</li></ol></div>
 <div class="gstep" data-os="pc" role="button" tabindex="0"><h2>Sur ordinateur (Chrome ou Edge)</h2><span class="gtap">Clique ici pour installer</span><ol><li>Clique sur l'icône d'installation à droite de la barre d'adresse.</li><li>Clique sur <b>Installer</b>.</li></ol></div>
 <p class="gmsg" id="gMsg" hidden></p>
@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 41</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 42</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -872,7 +872,7 @@ if(!STANDALONE&&!ADMIN){
  for(const st of g.querySelectorAll(".gstep")){const go=async()=>{const k=st.dataset.os;
   if(k==="ios"){if(os==="ios")showArrow();else msg("Ces étapes sont pour l'iPhone : ouvre le lien de l'appli dans Safari sur ton iPhone.");return}
   if(await install())return;
-  msg(k==="android"?"Chrome ne propose pas encore l'installation automatique sur ce téléphone. Touche le menu ⋮ en haut à droite, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».":"Ton navigateur ne propose pas l'installation automatique. Utilise Chrome ou Edge et clique sur l'icône d'installation dans la barre d'adresse.")};
+  msg(k==="android"?"Ton navigateur ne propose pas l'installation automatique. Touche le menu ⋮ (en haut à droite, ou en bas à droite selon ton téléphone), puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Si tu ne trouves aucune de ces options, tu n'es pas dans Chrome : ouvre le lien dans l'application Chrome.":"Ton navigateur ne propose pas l'installation automatique. Utilise Chrome ou Edge et clique sur l'icône d'installation dans la barre d'adresse.")};
   st.addEventListener("click",go);st.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}
  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
 }
