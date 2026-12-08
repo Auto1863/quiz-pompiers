@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Quiz Pompiers">
 <title>Quiz Pompiers</title>
-<meta name="claude:search" content="Quiz d'entraînement pour sapeurs-pompiers sur téléphone : quatre thèmes (incendie, secourisme, risques particuliers, grades et organisation) avec cinq niveaux à débloquer, des étoiles, un quiz de manœuvres incendie avec schémas d'établissements, un défi de la semaine, un concours blanc chronométré et un classement entre joueurs et entre casernes, avec pseudo ou en anonyme. Style sobre façon SDIS : aplats de couleur par thème, pictogrammes au trait, grands titres, sans illustrations.">
+<meta name="claude:search" content="Quiz d'entraînement pour sapeurs-pompiers sur téléphone : cinq thèmes (incendie, secourisme, risques particuliers, grades et organisation, matériel) avec cinq niveaux à débloquer, des étoiles, un quiz de manœuvres incendie avec schémas d'établissements, un défi de la semaine, un concours blanc chronométré et un classement entre joueurs et entre casernes, avec pseudo ou en anonyme. Style sobre façon SDIS : aplats de couleur par thème, pictogrammes au trait, grands titres, sans illustrations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -190,7 +190,7 @@ html,body{overscroll-behavior-y:contain}
 <li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
 <li><b>Classement :</b> avec ton pseudo (ou en anonyme) et ta caserne. Touche ton nom en haut à droite pour les modifier.</li>
 </ul></details>
-<div class="xp"><div><b id="xpPts">0</b><small>points</small></div><div class="bar"><i id="xpBar" style="width:0"></i></div><div style="text-align:right"><b id="xpStars" style="color:var(--ink)">0</b><small>étoiles / 60</small></div></div>
+<div class="xp"><div><b id="xpPts">0</b><small>points</small></div><div class="bar"><i id="xpBar" style="width:0"></i></div><div style="text-align:right"><b id="xpStars" style="color:var(--ink)">0</b><small>étoiles / 75</small></div></div>
 <button class="defi" id="defiBtn"><span class="dl"><small>Défi de la semaine</small><h3>20 questions, les mêmes pour tous</h3><small id="defiWk"></small><small class="cdl">Nouveau défi dans <b data-cd="defi"></b></small></span><span class="dr"><b>Jouer</b><small id="defiSt"></small></span></button>
 <div class="grid" id="themes"><p class="load">Chargement des questions…</p></div>
 <button class="conc" id="concBtn"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg><div><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes, 20 s par question</small><small id="bestConc"></small></div></button>
@@ -248,6 +248,7 @@ html,body{overscroll-behavior-y:contain}
 .opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,var(--bg))}
 .opt.sel b{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .opt.miss{border-style:dashed;border-color:var(--ok)}
+.qimg{display:block;width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line);margin:4px 0 12px}
 .mhint{display:inline-block;margin:-4px 0 10px;font-size:13px;font-weight:700;color:var(--mut)}
 #val{display:none;margin-top:12px}
 .opt.ko b{background:var(--ko);border-color:var(--ko);color:#fff}
@@ -357,16 +358,17 @@ const LVD=["","Les bases, idéal pour les JSP","JSP confirmés et nouvelles recr
 
 /* ---------- Illustrations ---------- */
 const wheel=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="15" fill="#1d1f23"/><circle cx="${x}" cy="${y}" r="8" fill="#9aa1a9"/><circle cx="${x}" cy="${y}" r="3" fill="#1d1f23"/></g>`;
-const TC={inc:"#c8102e",sec:"#0b4f8a",risk:"#d9680f",org:"#1f2a44"};
-const TS={inc:"Feu, établissements, ARI, MGO",sec:"PSC, PSE, bilans, gestes d'urgence",risk:"NRBC-E, matières dangereuses, gaz",org:"Grades, SDIS, commandement"};
+const TC={inc:"#c8102e",sec:"#0b4f8a",risk:"#d9680f",org:"#1f2a44",mat:"#3f5a2e"};
+const TS={inc:"Feu, établissements, ARI, MGO",sec:"PSC, PSE, bilans, gestes d'urgence",risk:"NRBC-E, matières dangereuses, gaz",org:"Grades, SDIS, commandement",mat:"Lances, tuyaux, VSAV, outils, engins"};
 const IC={
 inc:`<path d="M24 44c-9 0-14-6-13-14 1-6 6-8 5-16 8 5 10 11 10 16 3-3 4-7 4-11 7 6 10 13 9 18-1 5-6 7-15 7z"/><path d="M24 44c-4 0-6-3-5-7 1-3 3-4 3-8 4 3 5 6 5 9 1-1 2-3 2-5 3 3 4 6 3 8-1 2-4 3-8 3z"/>`,
 sec:`<path d="M24 41s-15-9-15-20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11-15 20-15 20z"/><path d="M8 26h8l3-6 5 12 3-6h13"/>`,
 risk:`<path d="M24 5l19 19-19 19L5 24z"/><path d="M24 16v11"/><circle cx="24" cy="32" r=".8"/>`,
-org:`<path d="M10 14l14 8 14-8M10 23l14 8 14-8M10 32l14 8 14-8"/>`
+org:`<path d="M10 14l14 8 14-8M10 23l14 8 14-8M10 32l14 8 14-8"/>`,
+mat:`<rect x="7" y="18" width="34" height="22" rx="3"/><path d="M18 18v-5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M7 27h34M21 27v4h6v-4"/>`
 };
 const ICO=(id,sz=48)=>`<svg viewBox="0 0 48 48" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[id]}</svg>`;
-const TH={inc:"Incendie & opérations",sec:"Secourisme",risk:"Risques particuliers",org:"Grades & organisation"};
+const TH={inc:"Incendie & opérations",sec:"Secourisme",risk:"Risques particuliers",org:"Grades & organisation",mat:"Matériel"};
 
 /* ---------- Schémas de manœuvre ---------- */
 const S_BASE=(inner)=>`<svg class="schema" viewBox="0 0 600 300"><defs><pattern id="sg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dfe2dc" stroke-width="1"/></pattern></defs><rect width="600" height="300" fill="url(#sg)"/><g font-family="Barlow, Arial" font-size="21" font-weight="600" fill="#1b1d20">${inner}</g></svg>`;
@@ -395,7 +397,7 @@ const pad=n=>String(n).padStart(2,"0");
 function weekStart(d=new Date()){const m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
 const WS=weekStart(),WK=`${WS.getFullYear()}-${pad(WS.getMonth()+1)}-${pad(WS.getDate())}`;
 function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
-function defiQs(){const r=rng("defi-"+WK),out=[];for(const t of Object.keys(TH))for(let l=1;l<=5;l++){const p=D[t].filter(q=>q[0]===l);const q=p[Math.floor(r()*p.length)];out.push({q:q[1],o:q[2],e:q[3],m:q[4]||1,t,l})}for(let i=out.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+function defiQs(){const r=rng("defi-"+WK),out=[];for(const t of Object.keys(TH))for(let l=1;l<=5;l++){const p=D[t].filter(q=>q[0]===l);const q=p[Math.floor(r()*p.length)];out.push({q:q[1],o:q[2],e:q[3],m:q[4]||1,img:q[5],t,l})}for(let i=out.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out.slice(0,20)}
 const defiDone=()=>prog.defi&&prog.defi.w===WK;
 const EPOCH=new Date(2026,0,5);
 const FN=Math.floor(Math.round((WS-EPOCH)/864e5)/14);
@@ -420,7 +422,7 @@ function renderMe(){const n=me?(me.anon?"Anonyme":me.name):"Joueur";$("meName").
 /* ---------- Accueil ---------- */
 function renderHome(){
  if(!D)return;
- const t=totals();$("xpPts").textContent=t.p.toLocaleString("fr-FR");$("xpStars").textContent=t.s;$("xpBar").style.width=(t.s/60*100)+"%";
+ const t=totals();$("xpPts").textContent=t.p.toLocaleString("fr-FR");$("xpStars").textContent=t.s;$("xpBar").style.width=(t.s/75*100)+"%";
  $("themes").innerHTML=Object.keys(TH).map(id=>{let s=0;for(let l=1;l<=5;l++)s+=prog[k(id,l)]?.stars||0;
   return `<button class="tc" data-thm="${id}" style="--tc:${TC[id]}"><span class="band"><span><h3>${TH[id]}</h3><small>${TS[id]}</small></span>${ICO(id,46)}</span><span class="inf"><span class="kp"><span><b>${s}</b>/15 étoiles</span><span><b>${[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length}</b>/5 niveaux</span>${id==="inc"?"<span>+ manœuvres</span>":""}</span><span class="pb"><i style="width:${s/15*100}%"></i></span><span class="cdl">Nouvelles questions dans <b data-cd="fn"></b><br><span data-upd="fn"></span></span></span></button>`}).join("");
  $("defiWk").textContent=weekLabel();$("howRot").textContent="Prochain renouvellement : "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".";$("defiSt").textContent=defiDone()?`Ton score : ${prog.defi.good}/20 · ${prog.defi.best.toLocaleString("fr-FR")} pts`:"Pas encore joué cette semaine";$("defiBtn").classList.toggle("done",!!defiDone());
@@ -443,18 +445,18 @@ function renderTheme(id){
 /* ---------- Quiz ---------- */
 function start(mode,id,l){
  let qs;
- if(mode==="bonus")qs=shuffle(bonusQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],m:q[4]||1,t:id,l}));
- else if(mode==="lvl")qs=shuffle(levelQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],m:q[4]||1,t:id,l}));
+ if(mode==="bonus")qs=shuffle(bonusQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],m:q[4]||1,img:q[5],t:id,l}));
+ else if(mode==="lvl")qs=shuffle(levelQs(id,l)).map(q=>({q:q[1],o:q[2],e:q[3],m:q[4]||1,img:q[5],t:id,l}));
  else if(mode==="man")qs=shuffle(D.man).map(q=>({q:q[0],o:q[1],e:q[2],s:q[3],t:"inc",l:"M"}));
  else if(mode==="defi")qs=defiQs();
- else{let all=[];for(const t of Object.keys(TH))for(const q of D[t])if(q[0]>=3)all.push({q:q[1],o:q[2],e:q[3],m:q[4]||1,t,l:q[0]});qs=shuffle(all).slice(0,20)}
+ else{let all=[];for(const t of Object.keys(TH))for(const q of D[t])if(q[0]>=3)all.push({q:q[1],o:q[2],e:q[3],m:q[4]||1,img:q[5],t,l:q[0]});qs=shuffle(all).slice(0,20)}
  S={mode,id,l,qs,i:0,score:0,good:0,streak:0,miss:[]};show("quiz");ask();
 }
 function ask(){
  const q=S.qs[S.i];S.order=shuffle([0,1,2,3]);S.done=false;
  $("prog").style.width=(S.i/S.qs.length*100)+"%";$("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";
  const tag=S.mode==="bonus"?`Série bonus · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="man"?"Manœuvres incendie":S.mode==="defi"?`Défi de la semaine · ${TH[q.t]}`:`${TH[q.t]} · Niveau ${q.l}`;
- $("qc").innerHTML=`<span class="tag">${tag} · ${S.i+1}/${S.qs.length}</span><h2>${q.q}</h2>${q.m>1?`<span class="mhint">Coche toutes les bonnes réponses puis valide</span>`:""}<div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div>${q.m>1?`<button class="btn" id="val" style="display:block">Valider ma réponse</button>`:""}<div class="exp" id="exp"></div><div class="sch" id="sch"></div><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>`;
+ $("qc").innerHTML=`<span class="tag">${tag} · ${S.i+1}/${S.qs.length}</span>${q.img?`<img class="qimg" src="img/${q.img}" alt="">`:""}<h2>${q.q}</h2>${q.m>1?`<span class="mhint">Coche toutes les bonnes réponses puis valide</span>`:""}<div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div>${q.m>1?`<button class="btn" id="val" style="display:block">Valider ma réponse</button>`:""}<div class="exp" id="exp"></div><div class="sch" id="sch"></div><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>`;
  S.t0=Date.now();clearInterval(timerId);
  const timed=S.mode==="conc"||S.mode==="defi";$("timerBox").style.display=timed?"block":"none";$("tim").style.width="100%";
  if(timed)timerId=setInterval(()=>{const left=20-(Date.now()-S.t0)/1000;$("tim").style.width=Math.max(0,left/20*100)+"%";if(left<=0){clearInterval(timerId);const sl=[...document.querySelectorAll(".opt.sel")].map(b=>+b.dataset.o);answer(sl.length?sl:-1)}},100);
@@ -509,7 +511,7 @@ let rows=[],rankState=SCRIPT_URL?"loading":"off",rankTimer=null;
 function pushScore(){
  if(!SCRIPT_URL||!me)return;
  const t=totals();
- const body={code:CODE,id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org")};
+ const body={code:CODE,id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat")};
  fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)}).then(()=>loadRank()).catch(()=>{});
 }
 function loadRank(){
@@ -517,7 +519,7 @@ function loadRank(){
  fetch(SCRIPT_URL+"?code="+encodeURIComponent(CODE)+"&me="+encodeURIComponent(UID)).then(r=>r.json()).then(d=>{rows=Array.isArray(d.rows)?d.rows:[];rankState="ok";if($("v-rank").classList.contains("on"))renderRank()}).catch(()=>{rankState="err";if($("v-rank").classList.contains("on"))renderRank()});
 }
 function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="inc")p+=prog["inc-man"]?.best||0;return p}
-const RF=[["all","Général"],["defi","Défi semaine"],["cas","Casernes"],["conc","Concours blanc"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"]];
+const RF=[["all","Général"],["defi","Défi semaine"],["cas","Casernes"],["conc","Concours blanc"],["inc","Incendie"],["sec","Secourisme"],["risk","Risques"],["org","Organisation"],["mat","Matériel"]];
 const ckey=c=>String(c||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ");
 function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);const g=m.get(kk)||{name:c,pts:0,n:0,me:false};g.pts+=+r.pts||0;g.n++;if(r.mine)g.me=true;m.set(kk,g)}return[...m.values()]}
 function renderRank(){
