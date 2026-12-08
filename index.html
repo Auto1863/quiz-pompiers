@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 16</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 17</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -90,6 +90,26 @@ main{padding:18px 0 48px}
 .xp small{display:block;color:var(--mut);font-size:13px}
 .xp .bar{flex:1;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .xp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff6a00,var(--vis));border-radius:6px;transition:width .5s}
+.hh2{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:4px 0 6px}
+.hh2 img{width:92px;height:92px;border-radius:22%;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.hx{flex:1;min-width:0}.hx h1{font-size:28px;font-weight:700;line-height:1.05}.hx p{margin:4px 0 8px;color:var(--mut);font-size:14px}
+.xp2{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.xp2 b{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--red)}
+.bar2{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff6a00,var(--vis));transition:width .5s}
+.how2{margin:2px 0 0;font-size:14px;color:var(--mut)}
+.how2 summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:36px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.how2 summary::-webkit-details-marker{display:none}
+.how2 ul{margin:6px 0 0;padding:12px 14px 4px 30px;background:var(--card);border:1px solid var(--line);border-radius:12px;line-height:1.45;color:var(--ink)}
+.how2 li{margin-bottom:8px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:20px 0 8px}.sh h2{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.sh span{font-size:12px;color:var(--mut);text-align:right}.sh span b{color:var(--ink);font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc2{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--tc);border-radius:12px;padding:12px;min-height:128px}
+.tc2:last-child:nth-child(odd){grid-column:1/-1}
+.tc2 .ti{width:42px;height:42px;border-radius:10px;background:var(--tc);color:#fff;display:grid;place-items:center}
+.tc2 .tn{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;line-height:1.1}
+.tc2 .ts{font-size:12px;color:var(--mut);margin-top:auto}
+.tc2 .pb{display:block;width:100%;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.tc2 .pb i{display:block;height:100%;background:var(--tc)}
+#v-home .defi{margin-bottom:0}#v-home .conc{margin-top:0}#v-home .how{margin-top:16px}
 .hh{display:flex;align-items:center;gap:18px;margin:4px 0 16px}
 .hh img{width:clamp(110px,30vw,150px);height:auto;aspect-ratio:1;border-radius:24%;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .hh h1{font-size:clamp(30px,8vw,44px);font-weight:700}
@@ -190,10 +210,10 @@ html,body{overscroll-behavior-y:contain}
 </style>
 <main class="wrap">
 <section class="view on" id="v-home">
-<div class="hh"><img src="icon-512.png" alt="Casque de sapeur-pompier"><div><h1>Quiz Pompiers</h1><p>Entraîne-toi, progresse et grimpe au classement de ta caserne.</p></div></div>
+<div class="hh2"><img src="icon-512.png" alt="Casque de sapeur-pompier"><div class="hx"><h1>Quiz Pompiers</h1><p>Entraîne-toi et grimpe au classement de ta caserne.</p><div class="xp2"><span><b id="xpPts">0</b> points</span><span><b id="xpStars">0</b> / 75 étoiles</span></div><div class="bar2"><i id="xpBar"></i></div></div></div>
 
-<div class="cdhome"><div><small>Nouvelles questions dans</small><b data-cd="fn"></b><em data-upd="fn"></em></div><div><small>Nouveau défi dans</small><b data-cd="defi"></b><em data-upd="defi"></em></div></div>
-<details class="how" id="how"><summary>Comment ça marche ?</summary>
+
+<details class="how2" id="how"><summary>ⓘ Comment ça marche ?</summary>
 <ul>
 <li><b>Défi de la semaine :</b> 20 questions, les mêmes pour tout le monde, qui changent automatiquement chaque lundi. Chrono de 20 secondes par question. Seul ton premier essai compte pour le classement de la semaine.</li>
 <li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 15 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (2 étoiles à partir de 17/20, 3 étoiles à partir de 19/20).</li>
@@ -202,10 +222,13 @@ html,body{overscroll-behavior-y:contain}
 <li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
 <li><b>Classement :</b> avec ton pseudo (ou en anonyme) et ta caserne. Touche ton nom en haut à droite pour les modifier.</li>
 </ul></details>
-<div class="xp"><div><b id="xpPts">0</b><small>points</small></div><div class="bar"><i id="xpBar" style="width:0"></i></div><div style="text-align:right"><b id="xpStars" style="color:var(--ink)">0</b><small>étoiles / 75</small></div></div>
+<div class="sh"><h2>Cette semaine</h2></div>
 <button class="defi" id="defiBtn"><span class="dl"><small>Défi de la semaine</small><h3>20 questions, les mêmes pour tous</h3><small id="defiWk"></small><small class="cdl">Nouveau défi dans <b data-cd="defi"></b></small></span><span class="dr"><b>Jouer</b><small id="defiSt"></small></span></button>
-<div class="grid" id="themes"><p class="load">Chargement des questions…</p></div>
+<div class="sh"><h2>Thèmes</h2><span>Nouvelles questions dans <b data-cd="fn"></b></span></div>
+<div class="grid2" id="themes"><p class="load">Chargement des questions…</p></div>
+<div class="sh"><h2>Entraînement</h2></div>
 <button class="conc" id="concBtn"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg><div><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes, 20 s par question</small><small id="bestConc"></small></div></button>
+
 <div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
 </section>
 
@@ -423,7 +446,7 @@ function tickCd(){for(const el of document.querySelectorAll("[data-cd]")){const 
 setInterval(tickCd,30000);
 const fdate=d=>d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 const rotLabel=()=>"Dernière mise à jour des questions : "+fdate(fnStart)+" · prochaine le "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
-function weekLabel(){const e=new Date(WS);e.setDate(e.getDate()+6);const f={day:"numeric",month:"long"};const left=Math.ceil((e.getTime()+864e5-Date.now())/864e5);return `Du ${WS.toLocaleDateString("fr-FR",f)} au ${e.toLocaleDateString("fr-FR",f)} · nouveau défi ${left<=1?"demain":"dans "+left+" jours"}`}
+function weekLabel(){const e=new Date(WS);e.setDate(e.getDate()+6);const f={day:"numeric",month:"long"};const left=Math.ceil((e.getTime()+864e5-Date.now())/864e5);return `Du ${WS.toLocaleDateString("fr-FR",f)} au ${e.toLocaleDateString("fr-FR",f)}`}
 function bonusQs(t,l){const cur=new Set(levelQs(t,l).map(q=>q[1]));return D[t].filter(q=>q[0]===l&&!cur.has(q[1]))}
 const hasBonus=(t,l)=>(prog[k(t,l)]?.good||0)>=20;
 function totals(){let p=0,s=0;for(const[x,v]of Object.entries(prog)){if(x==="defi"||x.startsWith("bonus-"))continue;p+=v.best||0;if(x!=="conc"&&x!=="inc-man")s+=v.stars||0}return{p,s}}
@@ -436,7 +459,7 @@ function renderHome(){
  if(!D)return;
  const t=totals();$("xpPts").textContent=t.p.toLocaleString("fr-FR");$("xpStars").textContent=t.s;$("xpBar").style.width=(t.s/75*100)+"%";
  $("themes").innerHTML=Object.keys(TH).map(id=>{let s=0;for(let l=1;l<=5;l++)s+=prog[k(id,l)]?.stars||0;
-  return `<button class="tc" data-thm="${id}" style="--tc:${TC[id]}"><span class="band"><span><h3>${TH[id]}</h3><small>${TS[id]}</small></span>${ICO(id,46)}</span><span class="inf"><span class="kp"><span><b>${s}</b>/15 étoiles</span><span><b>${[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length}</b>/5 niveaux</span>${id==="inc"?"<span>+ manœuvres</span>":""}</span><span class="pb"><i style="width:${s/15*100}%"></i></span><span class="cdl">Nouvelles questions dans <b data-cd="fn"></b><br><span data-upd="fn"></span></span></span></button>`}).join("");
+  const nv=[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length;return `<button class="tc2" data-thm="${id}" style="--tc:${TC[id]}"><span class="ti">${ICO(id,28)}</span><span class="tn">${TH[id]}</span><span class="ts">${s}/15 étoiles · ${nv}/5 niveaux</span><span class="pb"><i style="width:${s/15*100}%"></i></span>`}).join("");
  $("defiWk").textContent=weekLabel();$("howRot").textContent="Prochain renouvellement : "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".";$("defiSt").textContent=defiDone()?`Ton score : ${prog.defi.good}/20 · ${prog.defi.best.toLocaleString("fr-FR")} pts`:"Pas encore joué cette semaine";$("defiBtn").classList.toggle("done",!!defiDone());
  const c=prog.conc?.best;$("bestConc").textContent=c?"Record : "+c.toLocaleString("fr-FR")+" pts":"";
  tickCd();
