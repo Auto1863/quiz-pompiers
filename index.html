@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 18</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 19</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -279,7 +279,11 @@ html,body{overscroll-behavior-y:contain}
 .combo.on{visibility:visible;animation:pop .3s}
 .prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:6px}
 .prog i{display:block;height:100%;background:var(--red);transition:width .3s}
-.timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.tbox{display:flex;align-items:center;gap:10px;margin-bottom:14px}.tbox .timer{flex:1;margin:0}
+#timN{flex:none;min-width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:#fff;font-family:"Barlow Condensed",sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+#timN.low{background:var(--red);animation:pulse .5s infinite alternate}
+@keyframes pulse{to{transform:scale(1.1)}}
+.timer{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:14px}
 .timer i{display:block;height:100%;background:var(--vis)}
 .qc{background:var(--card);border-radius:14px;padding:clamp(16px,4vw,26px);border:1px solid var(--line)}
 .tag{display:inline-block;font-size:13px;font-weight:700;background:var(--night);color:#fff;border-left:3px solid var(--red);border-radius:4px;padding:3px 9px;margin-bottom:10px}
@@ -313,7 +317,7 @@ html,body{overscroll-behavior-y:contain}
 <section class="view" id="v-quiz">
 <div class="qtop"><button class="quit" id="quit">✕ Quitter</button><span class="combo" id="combo"></span><span id="qScore">0 pts</span></div>
 <div class="prog"><i id="prog"></i></div>
-<div class="timer" id="timerBox"><i id="tim"></i></div>
+<div class="tbox" id="timerBox"><div class="timer"><i id="tim"></i></div><b id="timN">20</b></div>
 <div class="qc" id="qc"></div>
 <div class="pts" id="ptsFx"></div>
 </section>
@@ -505,11 +509,11 @@ function ask(){
  const tag=S.mode==="bonus"?`Série bonus · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="man"?"Manœuvres incendie":S.mode==="defi"?`Défi de la semaine · ${TH[q.t]}`:`${TH[q.t]} · Niveau ${q.l}`;
  $("qc").innerHTML=`<span class="tag">${tag} · ${S.i+1}/${S.qs.length}</span>${q.img?`<img class="qimg" src="img/${q.img}" alt="">`:""}<h2>${q.q}</h2>${q.m>1?`<span class="mhint">Coche toutes les bonnes réponses puis valide</span>`:""}<div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div>${q.m>1?`<button class="btn" id="val" style="display:block">Valider ma réponse</button>`:""}<div class="exp" id="exp"></div><div class="sch" id="sch"></div><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>`;
  S.t0=Date.now();clearInterval(timerId);
- const timed=S.mode==="conc"||S.mode==="defi";$("timerBox").style.display=timed?"block":"none";$("tim").style.width="100%";
- if(timed)timerId=setInterval(()=>{const left=20-(Date.now()-S.t0)/1000;$("tim").style.width=Math.max(0,left/20*100)+"%";if(left<=0){clearInterval(timerId);const sl=[...document.querySelectorAll(".opt.sel")].map(b=>+b.dataset.o);answer(sl.length?sl:-1)}},100);
+ const timed=S.mode==="conc"||S.mode==="defi";$("timerBox").style.display=timed?"flex":"none";$("tim").style.width="100%";$("timN").textContent="20";$("timN").classList.remove("low");
+ if(timed)timerId=setInterval(()=>{const left=20-(Date.now()-S.t0)/1000;$("tim").style.width=Math.max(0,left/20*100)+"%";const n=Math.max(0,Math.ceil(left));$("timN").textContent=n;$("timN").classList.toggle("low",n<=5);if(left<=0){clearInterval(timerId);const sl=[...document.querySelectorAll(".opt.sel")].map(b=>+b.dataset.o);answer(sl.length?sl:-1)}},100);
 }
 function answer(o){
- if(S.done)return;S.done=true;clearInterval(timerId);
+ if(S.done)return;S.done=true;clearInterval(timerId);if($("timN"))$("timN").classList.remove("low");
  const q=S.qs[S.i],m=q.m||1,sel=Array.isArray(o)?o:(o>=0?[o]:[]),ok=sel.length===m&&sel.every(v=>v<m),secs=(Date.now()-S.t0)/1000;
  if(ok){S.good++;S.streak++;const bonus=Math.max(0,Math.round((12-secs)*4))+(S.streak>=3?20:0);const g=100+bonus;S.score+=g;const f=$("ptsFx");f.textContent="+"+g;f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}else{S.streak=0;S.miss.push([q,sel])}
  const c=$("combo");if(S.streak>=3){c.textContent="Série × "+S.streak;c.classList.remove("on");void c.offsetWidth;c.classList.add("on")}else c.classList.remove("on");
