@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 17</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 18</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -95,6 +95,19 @@ main{padding:18px 0 48px}
 .hx{flex:1;min-width:0}.hx h1{font-size:28px;font-weight:700;line-height:1.05}.hx p{margin:4px 0 8px;color:var(--mut);font-size:14px}
 .xp2{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}.xp2 b{font-family:"Barlow Condensed",sans-serif;font-size:20px;color:var(--red)}
 .bar2{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff6a00,var(--vis));transition:width .5s}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo .defi,.duo .conc{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;margin:0;padding:12px;border-radius:12px;text-align:left;min-height:190px;max-width:none}
+.duo .defi{background:var(--card);border:2px solid var(--red)}
+.duo .conc{background:var(--night);color:#fff;border:2px solid var(--night);border-left:2px solid var(--night)}
+.duo .defi h3,.duo .conc h3{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:700;line-height:1.05;margin:2px 0 2px;color:inherit}
+.duo .defi small,.duo .conc small{display:block;font-size:12px;line-height:1.3;margin:0;color:var(--mut)}
+.duo .conc small{color:#c9ccd1}
+.duo .defi .tag2,.duo .conc .tag2{display:inline-block;font-weight:700;font-size:11px;border-radius:4px;padding:2px 7px;margin-bottom:2px;background:var(--red);color:#fff}
+.duo .conc small.tag2{background:var(--vis);color:var(--night)}
+.duo #defiWk{display:none}.duo .cdl{margin-top:2px}.duo .conc .cdl b{color:#fff}
+.duo .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border-radius:8px;padding:8px 14px;font-size:15px}
+.duo .go svg{width:18px;height:18px}
+.duo .defi.done .go{background:var(--night)}
 .how2{margin:2px 0 0;font-size:14px;color:var(--mut)}
 .how2 summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;min-height:36px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .how2 summary::-webkit-details-marker{display:none}
@@ -222,12 +235,11 @@ html,body{overscroll-behavior-y:contain}
 <li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
 <li><b>Classement :</b> avec ton pseudo (ou en anonyme) et ta caserne. Touche ton nom en haut à droite pour les modifier.</li>
 </ul></details>
-<div class="sh"><h2>Cette semaine</h2></div>
-<button class="defi" id="defiBtn"><span class="dl"><small>Défi de la semaine</small><h3>20 questions, les mêmes pour tous</h3><small id="defiWk"></small><small class="cdl">Nouveau défi dans <b data-cd="defi"></b></small></span><span class="dr"><b>Jouer</b><small id="defiSt"></small></span></button>
+<div class="sh"><h2>Défis</h2></div>
+<div class="duo"><button class="defi" id="defiBtn"><small class="tag2">Cette semaine</small><h3>Défi de la semaine</h3><small>20 questions, les mêmes pour tous</small><small id="defiWk"></small><small class="cdl">Nouveau défi dans <b data-cd="defi"></b></small><small id="defiSt"></small><b class="go">Jouer</b></button><button class="conc" id="concBtn"><small class="tag2">Entraînement</small><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes</small><small>20 secondes par question</small><small id="bestConc"></small><b class="go"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg>Jouer</b></button></div>
 <div class="sh"><h2>Thèmes</h2><span>Nouvelles questions dans <b data-cd="fn"></b></span></div>
 <div class="grid2" id="themes"><p class="load">Chargement des questions…</p></div>
-<div class="sh"><h2>Entraînement</h2></div>
-<button class="conc" id="concBtn"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg><div><h3>Concours blanc</h3><small>20 questions des niveaux 3 à 5, tous thèmes, 20 s par question</small><small id="bestConc"></small></div></button>
+
 
 <div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
 </section>
