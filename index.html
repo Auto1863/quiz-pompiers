@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 23</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 24</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -321,7 +321,7 @@ html,body{overscroll-behavior-y:contain}
 .exp strong{display:block}
 .sch{margin-top:12px;display:none;gap:10px;flex-wrap:wrap}
 .sch button,.sch a{min-height:44px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:15px;border:2px solid var(--ink);display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
-.next{margin-top:14px;width:100%;display:none}
+.next{margin:2px 0 12px;width:100%;display:none}
 .pts{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:40px;color:var(--ok);pointer-events:none;opacity:0;z-index:40}
 .pts.go{animation:float .8s ease-out}
 @keyframes float{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-60px)}}
@@ -522,7 +522,7 @@ function ask(){
  const q=S.qs[S.i];S.order=shuffle([0,1,2,3]);S.done=false;
  $("prog").style.width=(S.mode==="surv"?0:S.i/S.qs.length*100)+"%";$("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";
  const tag=S.mode==="bonus"?`Série bonus · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="man"?"Manœuvres incendie":S.mode==="conc"?`Défi Chrono · ${TH[q.t]} · Niveau ${q.l}`:S.mode==="defi"?`Défi de la semaine · ${TH[q.t]}`:S.mode==="surv"?`Mort subite · ${TH[q.t]} · Niveau ${q.l}`:`${TH[q.t]} · Niveau ${q.l}`;
- $("qc").innerHTML=`<span class="tag">${tag} · ${S.mode==="surv"?"Série "+S.good:(S.i+1)+"/"+S.qs.length}</span>${q.img?`<img class="qimg" src="img/${q.img}" alt="">`:""}<h2>${q.q}</h2>${q.m>1?`<span class="mhint">Coche toutes les bonnes réponses puis valide</span>`:""}<div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div>${q.m>1?`<button class="btn" id="val" style="display:block">Valider ma réponse</button>`:""}<div class="exp" id="exp"></div><div class="sch" id="sch"></div><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>`;
+ $("qc").innerHTML=`<span class="tag">${tag} · ${S.mode==="surv"?"Série "+S.good:(S.i+1)+"/"+S.qs.length}</span><button class="btn next" id="next">${S.i+1<S.qs.length?"Question suivante →":"Voir mon résultat"}</button>${q.img?`<img class="qimg" src="img/${q.img}" alt="">`:""}<h2>${q.q}</h2>${q.m>1?`<span class="mhint">Coche toutes les bonnes réponses puis valide</span>`:""}<div class="opts">${S.order.map((o,j)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b><span>${q.o[o]}</span></button>`).join("")}</div>${q.m>1?`<button class="btn" id="val" style="display:block">Valider ma réponse</button>`:""}<div class="exp" id="exp"></div><div class="sch" id="sch"></div>`;
  S.t0=Date.now();clearInterval(timerId);
  const timed=S.mode==="conc"||S.mode==="defi"||S.mode==="surv";$("timerBox").style.display=timed?"flex":"none";$("tim").style.width="100%";$("timN").textContent="20";$("timN").classList.remove("low");
  if(timed)timerId=setInterval(()=>{const left=20-(Date.now()-S.t0)/1000;$("tim").style.width=Math.max(0,left/20*100)+"%";const n=Math.max(0,Math.ceil(left));$("timN").textContent=n;$("timN").classList.toggle("low",n<=5);if(left<=0){clearInterval(timerId);const sl=[...document.querySelectorAll(".opt.sel")].map(b=>+b.dataset.o);answer(sl.length?sl:-1)}},100);
@@ -536,7 +536,8 @@ function answer(o){
  const e=$("exp");e.innerHTML=`<strong>${ok?"Bonne réponse !":o===-1?"Temps écoulé.":m>1?"Pas tout à fait : il fallait cocher les "+m+" bonnes réponses.":"Raté."}</strong>${q.e}`;e.style.display="block";
  if(q.s){const sc=$("sch");sc.style.display="flex";sc.innerHTML=(q.s!=="none"?`<button data-schema="${q.s}">Voir le schéma</button>`:"")+`<a href="https://www.ressourcesdupompier.com/doctrine/etablissements-et-techniques-dextinction/" target="_blank" rel="noopener">GTO Établissements</a>`}
  S.tt+=Math.min(secs,20);if(S.mode==="surv"&&!ok){S.dead=true;$("next").textContent="Voir mon résultat"}
- $("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";$("next").style.display="block";
+ if(S.mode==="surv"){const iq=S.i;setTimeout(()=>{if(S&&S.mode==="surv"&&S.i===iq&&$("v-quiz").classList.contains("on"))next()},ok?700:1800)}
+ $("qScore").textContent=S.score.toLocaleString("fr-FR")+" pts";$("next").style.display=S.mode==="surv"?"none":"block";if(S.mode!=="surv")window.scrollTo({top:0,behavior:"smooth"});
 }
 function next(){if(S.dead)return end();S.i++;S.i<S.qs.length?ask():end()}
 function end(){
