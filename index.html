@@ -49,6 +49,17 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 .tabs button{flex:1;min-height:44px;border-radius:8px;font-weight:700;font-size:16px;background:rgba(255,255,255,.08);color:#cfd3d8}
 .tabs button[aria-selected=true]{background:#fff;color:#17191d}
 </style>
+<div id="gate" hidden>
+<div class="gbox">
+<img src="icon-512.png" alt="Casque de sapeur-pompier" class="gico">
+<h1>Installe l'appli pour jouer</h1>
+<p class="glead">Quiz Pompiers se joue uniquement depuis l'application installée sur ton téléphone ou ton ordinateur. C'est gratuit et ça prend 10 secondes.</p>
+<button class="btn y" id="gInstall" hidden>Installer l'appli</button>
+<div class="gstep" data-os="android"><h2>Sur Android (Chrome)</h2><ol><li>Touche le menu <b>⋮</b> en haut à droite.</li><li>Choisis <b>Installer l'application</b> (ou <b>Ajouter à l'écran d'accueil</b>).</li><li>Ouvre <b>Quiz Pompiers</b> depuis ton écran d'accueil.</li></ol></div>
+<div class="gstep" data-os="ios"><h2>Sur iPhone (Safari)</h2><ol><li>Touche le bouton <b>Partager</b> (carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l'écran d'accueil</b>, puis <b>Ajouter</b>.</li><li>Ouvre <b>Quiz Pompiers</b> depuis ton écran d'accueil.</li></ol></div>
+<div class="gstep" data-os="pc"><h2>Sur ordinateur (Chrome ou Edge)</h2><ol><li>Clique sur l'icône d'installation à droite de la barre d'adresse.</li><li>Clique sur <b>Installer</b>.</li></ol></div>
+<p class="gnote">Le lien est ouvert depuis Facebook, Messenger ou WhatsApp ? Ouvre-le d'abord dans Chrome (Android) ou Safari (iPhone).</p>
+</div></div>
 <header class="top"><div class="wrap">
 <div class="tb">
 <div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none">Quiz Pompiers</div>
@@ -71,6 +82,18 @@ main{padding:18px 0 48px}
 .hh img{width:clamp(110px,30vw,150px);height:auto;aspect-ratio:1;border-radius:24%;flex:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .hh h1{font-size:clamp(30px,8vw,44px);font-weight:700}
 .hh p{margin:6px 0 0;color:var(--mut);font-size:16px}
+#gate{position:fixed;inset:0;z-index:100;background:var(--night);color:#fff;overflow:auto;padding:24px max(5vw,16px) 40px}
+#gate[hidden]{display:none}
+.gbox{max-width:520px;margin:0 auto;text-align:center}
+.gico{width:clamp(130px,38vw,180px);border-radius:24%;box-shadow:0 12px 30px rgba(0,0,0,.4);margin:10px auto 18px;display:block}
+#gate h1{font-size:clamp(28px,7vw,38px);font-weight:700}
+.glead{color:#cfd3d8;margin:10px 0 18px}
+#gInstall{width:100%;margin-bottom:18px}
+.gstep{text-align:left;background:#22252a;border-radius:12px;padding:14px 16px;margin-bottom:12px;border-left:5px solid var(--red)}
+.gstep.first{border-left-color:var(--vis)}
+.gstep h2{font-size:20px;font-weight:700;margin-bottom:6px}
+.gstep ol{margin:0;padding-left:20px;color:#e9ebee}.gstep li{margin:4px 0}
+.gnote{font-size:13px;color:#9ea4ad;margin-top:14px}
 .how{background:var(--night);color:#e9ebee;border-radius:12px;margin-bottom:14px;border-left:6px solid var(--vis);overflow:hidden}
 .how summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 16px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:21px}
 .how summary::-webkit-details-marker{display:none}
@@ -490,11 +513,21 @@ document.addEventListener("keydown",e=>{
  else if(e.key==="Enter"&&S.done)next();
 });
 
-renderMe();if(!me)$("mName").classList.add("on");
+const STANDALONE=window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.navigator.standalone===true;
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!STANDALONE){
+ const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(ua)?"android":"pc";
+ const g=$("gate");g.hidden=false;document.body.style.overflow="hidden";
+ const first=g.querySelector(`[data-os="${os}"]`);first.classList.add("first");first.parentNode.insertBefore(first,g.querySelector(".gstep"));
+ let deferred=null;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("gInstall").hidden=false});
+ $("gInstall").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$("gInstall").hidden=true};
+ window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
+}
+if(STANDALONE){renderMe();if(!me)$("mName").classList.add("on")}
 if(store.get("qp3_howClosed",false))$("how").open=false;
 $("how").addEventListener("toggle",()=>store.set("qp3_howClosed",!$("how").open));
 fetch("questions.json").then(r=>r.json()).then(d=>{D=d;renderHome()}).catch(()=>{$("themes").innerHTML=`<p class="load">Impossible de charger les questions. Recharge la page.</p>`});
-initDB();
+if(STANDALONE)initDB();
 }
 </script>
 </body>
