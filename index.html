@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 47</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 48</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -288,7 +288,15 @@ html,body{overscroll-behavior-y:contain}
 <li><b>Mort subite :</b> des questions au hasard de tous les thèmes, de plus en plus difficiles, 20 secondes chacune. À la première erreur, c'est terminé. Le classement retient ta plus longue série, puis le temps le plus court.</li>
 <li><b>Série bonus :</b> un 20/20 à un niveau débloque 20 autres questions de ce niveau, pour aller plus loin (entraînement, hors classement).</li>
 <li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
-<li><b>Classement :</b> avec ton pseudo (ou en anonyme) et ta caserne. Touche ton nom en haut à droite pour les modifier.</li>
+<li><b>Classement des jeux :</b> trois classements entre joueurs.
+<ul style="margin:4px 0 6px;padding:0 0 0 18px;background:none;border:0">
+<li><b>Défi Chrono</b> : ton meilleur score sur 20 questions. Seul ton record compte.</li>
+<li><b>Mort subite</b> : ta plus longue série sans faute. À égalité, le temps le plus court passe devant.</li>
+<li><b>Casernes</b> : la somme des points de tous les joueurs de la caserne. « CS Gerzat » et « Gerzat » comptent comme la même caserne.</li>
+</ul></li>
+<li><b>Tes points</b> (pour ta caserne et « Ma progression ») : ton meilleur score sur chaque niveau de chaque thème, les Manœuvres incendie et ton record au Défi Chrono. Rejouer un niveau ne rapporte des points que si tu bats ton record.</li>
+<li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
+<li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. En anonyme, ton pseudo n'apparaît pas. Touche ton nom en haut à droite pour modifier.</li>
 </ul></details>
 <div class="sh"><h2>Défis</h2></div>
 <div class="duo"><button class="conc" id="concBtn"><small class="tag2">20 questions</small><h3>Défi Chrono</h3><small>Au hasard, niveaux 3 à 5, tous thèmes</small><small>20 secondes par question</small><span class="beat" id="topConc"></span><small id="bestConc"></small><b class="go"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg>Jouer</b></button><button class="surv2" id="survBtn"><small class="tag2">Une erreur = fini</small><h3>Mort subite</h3><small>Questions au hasard, de plus en plus dures</small><small>20 secondes par question</small><span class="beat" id="topSurv"></span><small id="survRec"></small><b class="go">Jouer</b></button></div>
