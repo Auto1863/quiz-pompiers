@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 46</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 47</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -453,10 +453,10 @@ html,body{overscroll-behavior-y:contain}
 </style>
 <div class="modal" id="mName"><div class="mbox">
 <h2>Qui joue ?</h2>
-<p>Choisis un pseudo et indique ta caserne pour apparaître dans le classement, ou joue en anonyme.</p>
-<form id="nameForm"><label class="fl" for="nameIn">Pseudo</label><input type="text" id="nameIn" maxlength="20" placeholder="Ex. Caporal Jojo" autocomplete="nickname"><label class="fl" for="casIn">Caserne <span>(facultatif)</span></label><input type="text" id="casIn" maxlength="40" placeholder="Ex. CIS Centre" list="casList" autocomplete="off"><datalist id="casList"></datalist>
+<p>Indique ton nom et ton prénom, puis choisis le pseudo qui s'affichera dans l'appli.</p>
+<form id="nameForm"><label class="fl" for="realIn">Nom et prénom <span>(jamais affiché dans l'appli)</span></label><input type="text" id="realIn" maxlength="60" placeholder="Ex. Dupont Jean" autocomplete="name"><label class="fl" for="nameIn">Pseudo <span>(affiché dans l'appli)</span></label><input type="text" id="nameIn" maxlength="20" placeholder="Ex. Caporal Jojo" autocomplete="nickname"><label class="fl" for="casIn">Caserne <span>(facultatif)</span></label><input type="text" id="casIn" maxlength="40" placeholder="Ex. CIS Centre" list="casList" autocomplete="off"><datalist id="casList"></datalist>
 <div class="acts"><button class="btn" type="submit">Jouer avec ce pseudo</button><button class="btn sec" type="button" id="anonBtn">Rester anonyme</button></div></form>
-<p style="font-size:13px;margin:12px 0 0">En anonyme, ton score compte dans le classement (et pour ta caserne si tu l'indiques) mais ton nom n'y est pas affiché. Tu peux changer d'avis à tout moment.</p>
+<p class="derr" id="nameErr" style="margin:8px 0 0"></p><p style="font-size:13px;margin:12px 0 0">Ton nom et ton prénom ne sont visibles que par Auto, dans le tableau des scores. En anonyme, ton pseudo n'apparaît pas non plus dans le classement. Tu peux tout modifier en touchant ton nom en haut à droite.</p>
 </div></div>
 <div class="modal" id="mSchema"><div class="mbox wide"><h2 id="schT"></h2><div id="schB"></div>
 <p style="font-size:13px;margin-top:12px">Schéma de principe simplifié. Référence complète : GTO « Établissements et techniques d'extinction ».</p>
@@ -740,7 +740,7 @@ let SAISON=null,rows=[],rankState=SCRIPT_URL?"loading":"off",rankTimer=null;
 function pushScore(){
  if(!SCRIPT_URL||!me)return;
  const t=totals();
- const body={code:CODE,saison:SAISON,id:UID,name:me.anon?"":String(me.name).slice(0,20),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat"),surv:prog.surv?.best||0,survT:prog.surv?.t||0};
+ const body={code:CODE,saison:SAISON,id:UID,name:me.anon?"":String(me.name).slice(0,20),real:String(me.real||"").slice(0,60),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat"),surv:prog.surv?.best||0,survT:prog.surv?.t||0};
  fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)}).then(()=>loadRank()).catch(()=>{});
 }
 function loadRank(){
@@ -826,9 +826,10 @@ $("survBtn").onclick=()=>{if(D)start("surv")};
 $("duelBtn").onclick=()=>{if(D){renderDuel();show("duel")}};
 setInterval(()=>{const g=$("duelBtn")?.querySelector(".go");if(g)g.textContent=duelSaved()?"Reprendre":"Défier"},2000);
 
-$("meBtn").onclick=()=>{$("nameIn").value=me&&!me.anon?me.name:"";$("casIn").value=me?.cas||"";fillCasList();$("mName").classList.add("on");$("nameIn").focus()};
-$("nameForm").onsubmit=e=>{e.preventDefault();const v=$("nameIn").value.trim().slice(0,20);if(!v){$("nameIn").focus();return}me={name:v,anon:false,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
-$("anonBtn").onclick=()=>{me={name:"",anon:true,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
+$("meBtn").onclick=()=>{$("realIn").value=me?.real||"";$("nameIn").value=me?.name||"";$("nameErr").textContent="";$("casIn").value=me?.cas||"";fillCasList();$("mName").classList.add("on");($("realIn").value?$("nameIn"):$("realIn")).focus()};
+const lireMe=()=>{const r=$("realIn").value.trim().replace(/\s+/g," ").slice(0,60),v=$("nameIn").value.trim().slice(0,20);if(r.length<3||!/\s/.test(r)){$("nameErr").textContent="Indique ton nom et ton prénom.";$("realIn").focus();return null}if(!v){$("nameErr").textContent="Choisis un pseudo.";$("nameIn").focus();return null}$("nameErr").textContent="";return{r,v}};
+$("nameForm").onsubmit=e=>{e.preventDefault();const x=lireMe();if(!x)return;me={name:x.v,real:x.r,anon:false,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
+$("anonBtn").onclick=()=>{const x=lireMe();if(!x)return;me={name:x.v,real:x.r,anon:true,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("mSchema").classList.remove("on");return}
  if(!$("v-quiz").classList.contains("on")||!S)return;
@@ -880,7 +881,7 @@ if(!STANDALONE&&!ADMIN){
  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
 }
 let CODE=store.get("qp3_code","");
-function startApp(){renderMe();if(!me)$("mName").classList.add("on");initDB()}
+function startApp(){renderMe();if(!me||!me.real)$("meBtn").click();initDB()}
 function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textContent=msg;setTimeout(()=>$("lkIn").focus(),200)}
 async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
 $("lkForm").onsubmit=async e=>{e.preventDefault();const c=$("lkIn").value.trim();const er=$("lkErr");if(!c){$("lkIn").focus();return}
