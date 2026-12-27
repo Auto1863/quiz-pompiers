@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 51</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 52</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -296,7 +296,7 @@ html,body{overscroll-behavior-y:contain}
 </ul></li>
 <li><b>Tes points</b> (pour ta caserne et « Ma progression ») : ton meilleur score sur chaque niveau de chaque thème, les Manœuvres incendie et ton record au Défi Chrono. Rejouer un niveau ne rapporte des points que si tu bats ton record.</li>
 <li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
-<li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. En anonyme, ton pseudo n'apparaît pas. Touche ton nom en haut à droite pour modifier.</li>
+<li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. Touche ton nom en haut à droite pour modifier.</li>
 </ul></details>
 <div class="sh"><h2>Défis</h2></div>
 <div class="duo"><button class="conc" id="concBtn"><small class="tag2">20 questions</small><h3>Défi Chrono</h3><small>Au hasard, niveaux 3 à 5, tous thèmes</small><small>20 secondes par question</small><span class="beat" id="topConc"></span><small id="bestConc"></small><b class="go"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg>Jouer</b></button><button class="surv2" id="survBtn"><small class="tag2">Une erreur = fini</small><h3>Mort subite</h3><small>Questions au hasard, de plus en plus dures</small><small>20 secondes par question</small><span class="beat" id="topSurv"></span><small id="survRec"></small><b class="go">Jouer</b></button></div>
@@ -463,8 +463,8 @@ html,body{overscroll-behavior-y:contain}
 <h2>Qui joue ?</h2>
 <p>Indique ton nom et ton prénom, puis choisis le pseudo qui s'affichera dans l'appli.</p>
 <form id="nameForm"><label class="fl" for="realIn">Nom et prénom <span>(jamais affiché dans l'appli)</span></label><input type="text" id="realIn" maxlength="60" placeholder="Ex. Dupont Jean" autocomplete="name"><label class="fl" for="nameIn">Pseudo <span>(affiché dans l'appli)</span></label><input type="text" id="nameIn" maxlength="20" placeholder="Ex. Caporal Jojo" autocomplete="nickname"><label class="fl" for="casIn">Centre de secours <span>(obligatoire)</span></label><input type="text" id="casIn" maxlength="40" placeholder="Ex. CS Gerzat" list="casList" autocomplete="off"><datalist id="casList"></datalist>
-<div class="acts"><button class="btn" type="submit">Jouer avec ce pseudo</button><button class="btn sec" type="button" id="anonBtn">Rester anonyme</button></div></form>
-<p class="derr" id="nameErr" style="margin:8px 0 0"></p><p style="font-size:13px;margin:12px 0 0">Ton nom et ton prénom ne sont visibles que par Auto, dans le tableau des scores. En anonyme, ton pseudo n'apparaît pas non plus dans le classement. Tu peux tout modifier en touchant ton nom en haut à droite.</p>
+<div class="acts"><button class="btn" type="submit">Jouer avec ce pseudo</button></div></form>
+<p class="derr" id="nameErr" style="margin:8px 0 0"></p><p style="font-size:13px;margin:12px 0 0">Ton nom et ton prénom ne sont visibles que par Auto, dans le tableau des scores. Tu peux tout modifier en touchant ton nom en haut à droite.</p>
 </div></div>
 <div class="modal" id="mSchema"><div class="mbox wide"><h2 id="schT"></h2><div id="schB"></div>
 <p style="font-size:13px;margin-top:12px">Schéma de principe simplifié. Référence complète : GTO « Établissements et techniques d'extinction ».</p>
@@ -541,7 +541,7 @@ const hasBonus=(t,l)=>(prog[k(t,l)]?.good||0)>=20;
 function totals(){let p=0,s=0;for(const[x,v]of Object.entries(prog)){if(x==="defi"||x==="surv"||x.startsWith("bonus-"))continue;p+=v.best||0;if(x!=="conc"&&x!=="inc-man")s+=v.stars||0}return{p,s}}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function show(v){for(const s of document.querySelectorAll(".view"))s.classList.toggle("on",s.id==="v-"+v);const tab=v==="rank"?"rank":"play";for(const b of document.querySelectorAll("[data-tab]"))b.setAttribute("aria-selected",b.dataset.tab===tab);window.scrollTo(0,0)}
-function renderMe(){const n=me?(me.anon?"Anonyme":me.name):"Joueur";$("meName").textContent=n;$("meAv").textContent=me&&!me.anon?n.trim()[0].toUpperCase():"?"}
+function renderMe(){const n=me&&String(me.name||"").trim()?String(me.name).trim():"Joueur";$("meName").textContent=n;$("meAv").textContent=me&&String(me.name||"").trim()?n[0].toUpperCase():"?"}
 
 /* ---------- Accueil ---------- */
 function updTop(){
@@ -840,7 +840,6 @@ setInterval(()=>{const g=$("duelBtn")?.querySelector(".go");if(g)g.textContent=d
 $("meBtn").onclick=()=>{$("realIn").value=me?.real||"";$("nameIn").value=me?.name||"";$("nameErr").textContent="";$("casIn").value=me?.cas||"";fillCasList();$("mName").classList.add("on");($("realIn").value?$("nameIn"):$("realIn")).focus()};
 const lireMe=()=>{const r=$("realIn").value.trim().replace(/\s+/g," ").slice(0,60),v=$("nameIn").value.trim().slice(0,20);if(r.length<3||!/\s/.test(r)){$("nameErr").textContent="Indique ton nom et ton prénom.";$("realIn").focus();return null}if(!v){$("nameErr").textContent="Choisis un pseudo.";$("nameIn").focus();return null}if($("casIn").value.trim().length<2){$("nameErr").textContent="Indique ton centre de secours.";$("casIn").focus();return null}$("nameErr").textContent="";return{r,v}};
 $("nameForm").onsubmit=e=>{e.preventDefault();const x=lireMe();if(!x)return;me={name:x.v,real:x.r,anon:false,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
-$("anonBtn").onclick=()=>{const x=lireMe();if(!x)return;me={name:x.v,real:x.r,anon:true,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){$("mSchema").classList.remove("on");return}
  if(!$("v-quiz").classList.contains("on")||!S)return;
@@ -892,7 +891,7 @@ if(!STANDALONE&&!ADMIN){
  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
 }
 let CODE=store.get("qp3_code","");
-function startApp(){renderMe();const manque=me?[!String(me.real||"").trim()&&"nom et prénom",!String(me.name||"").trim()&&"pseudo",!String(me.cas||"").trim()&&"centre de secours"].filter(Boolean):null;if(!me||manque.length){$("meBtn").click();if(me){$("nameErr").textContent="Complète ta fiche pour continuer : "+manque.join(", ")+".";$(!String(me.real||"").trim()?"realIn":!String(me.name||"").trim()?"nameIn":"casIn").focus()}}initDB()}
+function startApp(){if(me&&me.anon){me.anon=false;store.set("qp3_me",me)}renderMe();const manque=me?[!String(me.real||"").trim()&&"nom et prénom",!String(me.name||"").trim()&&"pseudo",!String(me.cas||"").trim()&&"centre de secours"].filter(Boolean):null;if(!me||manque.length){$("meBtn").click();if(me){$("nameErr").textContent="Complète ta fiche pour continuer : "+manque.join(", ")+".";$(!String(me.real||"").trim()?"realIn":!String(me.name||"").trim()?"nameIn":"casIn").focus()}}initDB()}
 function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textContent=msg;setTimeout(()=>$("lkIn").focus(),200)}
 async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
 $("lkForm").onsubmit=async e=>{e.preventDefault();const c=$("lkIn").value.trim();const er=$("lkErr");if(!c){$("lkIn").focus();return}
