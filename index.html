@@ -316,6 +316,28 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 .doct i{font-style:normal;font-size:28px;line-height:1}.doct b{font-size:15px;font-weight:900;line-height:1.15}.doct small{font-size:11.5px;opacity:.88;font-weight:600}
 .tabs.t3>button,.hrow2>.hidee{border-radius:999px!important}
 .top.tf .tabs.t3>button[data-tab=rank]:not([aria-selected=true]),.tabs.t3>button[data-tab=rank]:not([aria-selected=true]){background:linear-gradient(135deg,#b7791f,#f6c443)!important;color:#1f1300!important}
+.rk-f{gap:10px!important}
+.rk-f button{position:relative;overflow:hidden;justify-content:flex-start;align-items:center;min-height:132px;padding:14px 8px 12px!important;border-radius:20px!important;border:2px solid color-mix(in srgb,var(--rc) 40%,transparent)!important;background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 14%,var(--card)),var(--card))!important;color:var(--ink)!important;box-shadow:0 3px 10px rgba(0,0,0,.08);transition:transform .15s}
+.rk-f button .rki{width:50px!important;height:50px!important;border-radius:50%!important;background:linear-gradient(135deg,color-mix(in srgb,var(--rc) 75%,#fff),var(--rc))!important;box-shadow:0 4px 10px color-mix(in srgb,var(--rc) 45%,transparent)}
+.rk-f button .rki svg{width:26px;height:26px}
+.rk-f .rkt b{font-size:15px!important;font-weight:900;margin-top:4px}.rk-f .rkt small{font-size:11.5px!important;line-height:1.25;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk-f button[aria-pressed=true]{background:linear-gradient(150deg,color-mix(in srgb,var(--rc) 70%,#fff) -20%,var(--rc) 70%)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 20px color-mix(in srgb,var(--rc) 50%,transparent);transform:translateY(-2px)}
+.rk-f button[aria-pressed=true] .rki{background:rgba(255,255,255,.22)!important;box-shadow:none}
+.rk-f button[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:9px;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--rc);font-weight:900;font-size:13px;display:grid;place-items:center}
+.podium2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;margin:4px 0 16px;padding:30px 12px 0;border-radius:22px;background:radial-gradient(120% 85% at 50% 0%,#4a330b 0%,#1a1c22 62%,#111318 100%);box-shadow:0 10px 24px rgba(0,0,0,.28);overflow:hidden;position:relative}
+.podium2::before{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 50% 30%,rgba(251,191,36,.25),transparent 70%);pointer-events:none}
+.pz{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;color:#fff}
+.pav{position:relative;margin-bottom:7px}
+.pav i{font-style:normal;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:24px;color:#111;background:linear-gradient(135deg,#f3f4f6,#9ca3af);border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.p1 .pav i{width:70px;height:70px;font-size:31px;background:linear-gradient(135deg,#fde68a,#f59e0b);box-shadow:0 0 0 4px rgba(251,191,36,.35),0 6px 20px rgba(245,158,11,.55)}
+.p3 .pav i{background:linear-gradient(135deg,#fcd9b6,#c2773a)}
+.pcr{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-10deg);font-size:27px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.pmd{position:absolute;right:-9px;bottom:-6px;font-size:22px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.pnm{font-weight:800;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppt{font-size:12px;color:#fcd34d;font-weight:800;margin:1px 0 9px;white-space:nowrap}
+.pst{width:100%;border-radius:14px 14px 0 0;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:36px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.pst b{text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.p1 .pst{height:100px;background:linear-gradient(180deg,#f6c443,#b7791f)}.p2 .pst{height:72px;background:linear-gradient(180deg,#e5e7eb,#6b7280)}.p3 .pst{height:54px;background:linear-gradient(180deg,#e0a46b,#92400e)}
 </style>
 <div id="gate" hidden>
 <div class="gbox">
@@ -339,7 +361,7 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="hfire" aria-hidden="true"><span class="hbase"></span><i style="left:41%;width:22px;animation-duration:3.4s;animation-delay:-0.2s;--h:#ffd23f"></i><i style="left:46%;width:36px;animation-duration:2.7s;animation-delay:-2.0s;--h:#ffd23f"></i><i style="left:11%;width:31px;animation-duration:3.4s;animation-delay:-1.0s;--h:#ff6a00"></i><i style="left:7%;width:44px;animation-duration:3.7s;animation-delay:-3.8s;--h:#ffd23f"></i><i style="left:73%;width:36px;animation-duration:3.4s;animation-delay:-3.9s;--h:#ffd23f"></i><i style="left:71%;width:45px;animation-duration:2.9s;animation-delay:-1.7s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-2.7s;--h:#ffd23f"></i><i style="left:74%;width:36px;animation-duration:3.9s;animation-delay:-1.5s;--h:#ffd23f"></i><i style="left:72%;width:19px;animation-duration:3.8s;animation-delay:-2.0s;--h:#ff6a00"></i><i style="left:40%;width:32px;animation-duration:3.8s;animation-delay:-1.8s;--h:#ff8a00"></i><i style="left:31%;width:43px;animation-duration:3.0s;animation-delay:-3.1s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-3.5s;--h:#ff6a00"></i><i style="left:36%;width:37px;animation-duration:4.6s;animation-delay:-0.5s;--h:#ff6a00"></i><i style="left:21%;width:42px;animation-duration:3.3s;animation-delay:-3.7s;--h:#ff6a00"></i><span class="hspark" style="left:14%;animation-delay:0s"></span><span class="hspark" style="left:31%;animation-delay:0.6s"></span><span class="hspark" style="left:47%;animation-delay:1.1s"></span><span class="hspark" style="left:63%;animation-delay:0.3s"></span><span class="hspark" style="left:79%;animation-delay:1.5s"></span><span class="hspark" style="left:90%;animation-delay:0.9s"></span></div><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><b class="hbadge" id="hBadge" hidden></b><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 143</small></span><button type="button" class="hhow" id="howBtn" aria-label="Comment ça marche ?" title="Comment ça marche ?">?</button>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><b class="hbadge" id="hBadge" hidden></b><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 144</small></span><button type="button" class="hhow" id="howBtn" aria-label="Comment ça marche ?" title="Comment ça marche ?">?</button>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><span class="onlc">💬 Discuter</span><b class="chun" id="chUnT" hidden>0</b></button><span class="onltip" id="onlTip" hidden>Touche ici pour discuter avec les joueurs en ligne</span></div>
 <div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div><div class="hrow2"><button type="button" class="hidee" id="ideeBtn"><svg class="hbulb" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.6.5 1 1.2 1 2V17h5.6v-.7c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z" fill="#fde047" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 11l2 2 2-2" fill="none" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/></svg><span><b>Boîte à idées</b><small>Commentaires</small></span><i aria-hidden="true">›</i></button><button type="button" class="hidee hacc" id="accBtn"><svg class="hbulb hbox" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2" fill="#60a5fa" stroke="#1f2937" stroke-width="1.6"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" fill="none" stroke="#1f2937" stroke-width="1.6"/><rect x="10" y="12" width="4" height="3" rx=".6" fill="#facc15" stroke="#1f2937" stroke-width="1"/></svg><span><b>Accessoires</b><small>Outils pratiques</small></span><i aria-hidden="true">›</i></button></div>
 </div></header>
@@ -1719,7 +1741,7 @@ function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="
 const SVG_=p=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const RKI={conc:{c:"#1f2a44",s:"Meilleur score",i:SVG_('<circle cx="12" cy="14" r="7.5"/><path d="M9.5 2.5h5M12 2.5v4M12 14l3.5-2.5M18.5 6.5l1.5-1.5"/>')},
  surv:{c:"#c8102e",s:"Plus longue série",i:SVG_('<path d="M2 12h4l2.5-6 4 13 3-9 1.5 2H22"/>')},
- cas:{c:"#0b4f8a",s:"Meilleur joueur de chaque caserne",i:SVG_('<path d="M3 21V9l9-5 9 5v12M3 21h18M9 21v-6h6v6M8 11h.01M16 11h.01"/>')},
+ cas:{c:"#0b4f8a",s:"Le meilleur de chaque caserne",i:SVG_('<path d="M3 21V9l9-5 9 5v12M3 21h18M9 21v-6h6v6M8 11h.01M16 11h.01"/>')},
  moi:{c:"#2f6f5e",s:"Pour toi seul",i:SVG_('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}};
 const RF=[["conc","Défi Chrono"],["surv","Mort subite"],["cas","Casernes"]];
 const ckey=c=>{let k=String(c||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
@@ -1747,7 +1769,7 @@ function renderRank(){
  if(rankState==="off"){$("rkBody").innerHTML=`<p class="empty">Le classement n'est pas encore configuré. Ta progression reste enregistrée sur cet appareil.</p>`;return}
  if(rankState==="loading"&&!rows.length){$("rkBody").innerHTML=`<p class="empty">Chargement du classement…</p>`;return}
  if(rankState==="err"&&!rows.length){$("rkBody").innerHTML=`<p class="empty">Impossible de charger le classement. Vérifie ta connexion et réessaie.</p>`;return}
- const podium=(list,nm,pt)=>{const t=list.slice(0,3),o=[t[1],t[0],t[2]];return `<div class="podium">${o.map((r,i)=>r?`<div class="pd p${[2,1,3][i]}"><div class="md">${[2,1,3][i]}</div><div class="nm">${nm(r)}</div><div class="pt">${pt(r)} pts</div></div>`:"<div></div>").join("")}</div>`};
+ const podium=(list,nm,pt,u=" pts")=>{const t=list.slice(0,3),o=[t[1],t[0],t[2]],R=[2,1,3],M=["🥈","🥇","🥉"];return `<div class="podium2">${o.map((r,i)=>r?`<div class="pz p${R[i]}"><div class="pav">${R[i]===1?'<span class="pcr">👑</span>':""}<i>${(String(nm(r)).replace(/<[^>]*>/g,"").trim()[0]||"?").toUpperCase()}</i><span class="pmd">${M[i]}</span></div><div class="pnm">${nm(r)}</div><div class="ppt">${pt(r)}${u}</div><div class="pst"><b>${R[i]}</b></div></div>`:"<div></div>").join("")}</div>`};
  if(rankFilter==="cas"){
   const list=casernes().filter(g=>g.pts>0).sort((a,b)=>b.pts-a.pts);
   $("rkInfo").textContent=list.length+" caserne"+(list.length>1?"s":"");
@@ -1759,8 +1781,7 @@ function renderRank(){
   $("rkInfo").textContent=list.length+" joueur"+(list.length>1?"s":"")+" · départage au temps";
   if(!list.length){$("rkBody").innerHTML=`<p class="empty">Personne n'a encore joué à la Mort subite. Lance-toi !</p>`;return}
   const nm=r=>r.anon||!r.name?"Pompier anonyme":esc(r.name);
-  const t3=list.slice(0,3),o=[t3[1],t3[0],t3[2]];
-  let h=`<div class="podium">${o.map((r,i)=>r?`<div class="pd p${[2,1,3][i]}"><div class="md">${[2,1,3][i]}</div><div class="nm">${nm(r)}</div><div class="pt">${r.surv} d'affilée</div></div>`:"<div></div>").join("")}</div>`+rkLabel("surv")+`<div class="rk">`;
+  let h=podium(list,nm,r=>r.surv," d'affilée")+rkLabel("surv")+`<div class="rk">`;
   h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${+r.survT||0} s${LPs(r.last)}</small></span><span class="pt">${r.surv}</span></div>`).join("");
   $("rkBody").innerHTML=h+"</div>";fillCasList();return}
  if(rankFilter==="moi"){
