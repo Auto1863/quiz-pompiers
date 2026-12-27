@@ -254,6 +254,11 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 #schZoom p{color:#cbd5e1;text-align:center;font-size:13px;margin:8px 0 0}
 @media (orientation:landscape){#schZb svg{width:100%}}
 .schhint{font-size:12px;color:var(--mut);margin:-2px 0 6px}
+.hhow{margin-top:4px;min-height:28px;padding:0 10px;font-size:12.5px;font-weight:700;color:#ffd9b0;background:none;border:0;text-decoration:underline;text-underline-offset:3px}
+.hidee{display:flex;align-items:center;justify-content:center;width:100%;min-height:36px;margin-top:8px;border-radius:10px;background:rgba(24,25,28,.92);color:#fff;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.18)}
+.howb{overflow-y:auto;overscroll-behavior:contain;font-size:14.5px;line-height:1.45}.howb>ul{margin:6px 0 0;padding:0 0 0 20px}.howb li{margin-bottom:8px}
+#ideeTx{width:100%;margin:8px 0 2px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;resize:vertical}
+.ideec{font-size:12px;color:var(--mut);text-align:right;margin:0 0 8px}.ideeok{font-weight:700;margin:10px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -295,9 +300,9 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="hfire" aria-hidden="true"><span class="hbase"></span><i style="left:41%;width:22px;animation-duration:3.4s;animation-delay:-0.2s;--h:#ffd23f"></i><i style="left:46%;width:36px;animation-duration:2.7s;animation-delay:-2.0s;--h:#ffd23f"></i><i style="left:11%;width:31px;animation-duration:3.4s;animation-delay:-1.0s;--h:#ff6a00"></i><i style="left:7%;width:44px;animation-duration:3.7s;animation-delay:-3.8s;--h:#ffd23f"></i><i style="left:73%;width:36px;animation-duration:3.4s;animation-delay:-3.9s;--h:#ffd23f"></i><i style="left:71%;width:45px;animation-duration:2.9s;animation-delay:-1.7s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-2.7s;--h:#ffd23f"></i><i style="left:74%;width:36px;animation-duration:3.9s;animation-delay:-1.5s;--h:#ffd23f"></i><i style="left:72%;width:19px;animation-duration:3.8s;animation-delay:-2.0s;--h:#ff6a00"></i><i style="left:40%;width:32px;animation-duration:3.8s;animation-delay:-1.8s;--h:#ff8a00"></i><i style="left:31%;width:43px;animation-duration:3.0s;animation-delay:-3.1s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-3.5s;--h:#ff6a00"></i><i style="left:36%;width:37px;animation-duration:4.6s;animation-delay:-0.5s;--h:#ff6a00"></i><i style="left:21%;width:42px;animation-duration:3.3s;animation-delay:-3.7s;--h:#ff6a00"></i><span class="hspark" style="left:14%;animation-delay:0s"></span><span class="hspark" style="left:31%;animation-delay:0.6s"></span><span class="hspark" style="left:47%;animation-delay:1.1s"></span><span class="hspark" style="left:63%;animation-delay:0.3s"></span><span class="hspark" style="left:79%;animation-delay:1.5s"></span><span class="hspark" style="left:90%;animation-delay:0.9s"></span></div><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 93</small></span>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 94</small></span><button type="button" class="hhow" id="howBtn">ⓘ Comment ça marche ?</button>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><b class="chun" id="chUnT" hidden>0</b></button></div>
-<div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
+<div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div><button type="button" class="hidee" id="ideeBtn">💬 Commentaires · boîte à idées</button>
 </div></header>
 
 <style>
@@ -521,25 +526,7 @@ html,body{overscroll-behavior-y:contain}
 </section>
 
 
-<details class="how2" id="how"><summary>ⓘ Comment ça marche ?</summary>
-<ul>
-<li><b>Défi Chrono :</b> 20 questions tirées au hasard dans les niveaux 3 à 5 de tous les thèmes, 20 secondes par question. Rejoue autant que tu veux : seul ton meilleur score compte pour le classement.</li>
-<li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 15 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (2 étoiles à partir de 17/20, 3 étoiles à partir de 19/20).</li>
-<li><b>Questions renouvelées :</b> toutes les deux semaines, chaque niveau propose 20 nouvelles questions, tirées d'une réserve de 800. Tes étoiles et tes niveaux débloqués sont conservés. <span id="howRot"></span></li>
-<li><b>Duel 1 contre 1 :</b> crée un duel et donne le code à 4 chiffres à ton adversaire. Vous recevez les mêmes questions ; la bonne réponse la plus rapide marque le point. Manches de 10 questions, 2 manches gagnantes.</li>
-<li><b>Mort subite :</b> des questions au hasard de tous les thèmes, de plus en plus difficiles, 20 secondes chacune. À la première erreur, c'est terminé. Le classement retient ta plus longue série, puis le temps le plus court.</li>
-<li><b>Série bonus :</b> un 20/20 à un niveau débloque 20 autres questions de ce niveau, pour aller plus loin (entraînement, hors classement).</li>
-<li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
-<li><b>Classement des jeux :</b> trois classements entre joueurs.
-<ul style="margin:4px 0 6px;padding:0 0 0 18px;background:none;border:0">
-<li><b>Défi Chrono</b> : ton meilleur score sur 20 questions. Seul ton record compte.</li>
-<li><b>Mort subite</b> : ta plus longue série sans faute. À égalité, le temps le plus court passe devant.</li>
-<li><b>Casernes</b> : chaque caserne est classée selon les points de son meilleur joueur (pas le cumul). « CS Gerzat » et « Gerzat » comptent comme la même caserne.</li>
-</ul></li>
-<li><b>Tes points</b> (pour ta caserne et « Ma progression ») : ton meilleur score sur chaque niveau de chaque thème, les Manœuvres incendie et ton record au Défi Chrono. Rejouer un niveau ne rapporte des points que si tu bats ton record.</li>
-<li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
-<li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. Touche « Mon profil » en haut, puis « Modifier ma fiche ».</li>
-</ul></details>
+
 <div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
 </section>
 
@@ -698,6 +685,26 @@ html,body{overscroll-behavior-y:contain}
 .leg span{display:flex;align-items:center;gap:6px}.leg i{width:22px;height:5px;border-radius:3px;display:inline-block}
 </style>
 <div class="modal" id="mInv"><div class="mbox" style="text-align:center"><h2>Invitation au duel</h2><p id="invTxt" style="font-size:18px;margin:10px 0 16px"></p><div class="acts"><button class="btn" type="button" id="invOk">Accepter</button><button class="btn sec" type="button" id="invNo">Refuser</button></div></div></div>
+<div class="modal" id="mHow"><div class="mbox" style="max-height:86vh;display:flex;flex-direction:column"><div class="chh"><h2>Comment ça marche ?</h2><button class="btn sec" type="button" data-mclose="mHow">Fermer</button></div><div class="howb">
+<ul>
+<li><b>Défi Chrono :</b> 20 questions tirées au hasard dans les niveaux 3 à 5 de tous les thèmes, 20 secondes par question. Rejoue autant que tu veux : seul ton meilleur score compte pour le classement.</li>
+<li><b>Niveaux :</b> chaque thème a 5 niveaux de 20 questions. Avec 15 bonnes réponses sur 20, tu gagnes une étoile et tu débloques le niveau suivant (2 étoiles à partir de 17/20, 3 étoiles à partir de 19/20).</li>
+<li><b>Questions renouvelées :</b> toutes les deux semaines, chaque niveau propose 20 nouvelles questions, tirées d'une réserve de 800. Tes étoiles et tes niveaux débloqués sont conservés. <span id="howRot"></span></li>
+<li><b>Duel 1 contre 1 :</b> crée un duel et donne le code à 4 chiffres à ton adversaire. Vous recevez les mêmes questions ; la bonne réponse la plus rapide marque le point. Manches de 10 questions, 2 manches gagnantes.</li>
+<li><b>Mort subite :</b> des questions au hasard de tous les thèmes, de plus en plus difficiles, 20 secondes chacune. À la première erreur, c'est terminé. Le classement retient ta plus longue série, puis le temps le plus court.</li>
+<li><b>Série bonus :</b> un 20/20 à un niveau débloque 20 autres questions de ce niveau, pour aller plus loin (entraînement, hors classement).</li>
+<li><b>Points :</b> 100 points par bonne réponse, plus un bonus si tu réponds vite et si tu enchaînes les bonnes réponses.</li>
+<li><b>Classement des jeux :</b> trois classements entre joueurs.
+<ul style="margin:4px 0 6px;padding:0 0 0 18px;background:none;border:0">
+<li><b>Défi Chrono</b> : ton meilleur score sur 20 questions. Seul ton record compte.</li>
+<li><b>Mort subite</b> : ta plus longue série sans faute. À égalité, le temps le plus court passe devant.</li>
+<li><b>Casernes</b> : chaque caserne est classée selon les points de son meilleur joueur (pas le cumul). « CS Gerzat » et « Gerzat » comptent comme la même caserne.</li>
+</ul></li>
+<li><b>Tes points</b> (pour ta caserne et « Ma progression ») : ton meilleur score sur chaque niveau de chaque thème, les Manœuvres incendie et ton record au Défi Chrono. Rejouer un niveau ne rapporte des points que si tu bats ton record.</li>
+<li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
+<li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. Touche « Mon profil » en haut, puis « Modifier ma fiche ».</li>
+</ul></div></div></div>
+<div class="modal" id="mIdee"><div class="mbox"><div class="chh"><h2>💬 Boîte à idées</h2><button class="btn sec" type="button" data-mclose="mIdee">Fermer</button></div><p class="chnote">Une idée, une remarque, une erreur dans une question ? Écris-la ici : elle arrive directement à Auto.</p><textarea id="ideeTx" maxlength="1000" rows="6" placeholder="Ton commentaire ou ton idée…"></textarea><p class="ideec" id="ideeC">0 / 1000</p><button class="btn" type="button" id="ideeSend" style="width:100%">Envoyer</button><p class="ideeok" id="ideeOk" hidden></p></div></div>
 <div class="modal" id="mAdm"><div class="mbox" style="max-height:86vh;display:flex;flex-direction:column"><div class="chh"><h2 id="adT">Inscrits</h2><button class="btn sec" type="button" id="adClose">Fermer</button></div><p class="chnote">Visible uniquement avec le code administrateur.</p><div class="adtabs"><button type="button" data-adv="cas" aria-current="true">Par caserne</button><button type="button" data-adv="vu">Dernières connexions</button></div><div class="rk" id="adList" style="overflow-y:auto"></div></div></div>
 <div class="modal" id="mChat"><div class="mbox chbox"><div class="chh"><div><h2 id="chT">Discussion</h2><span class="chst" id="chSt"></span></div><button class="btn sec" type="button" id="chClose">Fermer</button></div><p class="chnote">Messages non enregistrés : tout s'efface quand tu fermes la discussion.</p><div class="chlist" id="chList"></div><form id="chForm" class="chform"><input id="chIn" maxlength="300" autocomplete="off" placeholder="Ton message…" enterkeyhint="send"><button class="btn" type="submit">Envoyer</button></form></div></div>
 <div id="chToast" hidden></div>
@@ -1491,6 +1498,16 @@ $("mOnl").addEventListener("click",e=>{if(e.target.id==="mOnl")$("mOnl").classLi
 /* En-tête : le casque et le titre remontent, les onglets restent fixés en haut */
 function hdrStick(){const h=document.querySelector("header.top"),t=h&&h.querySelector(".tabs.t3");if(!h||!t)return;h.style.top=-(t.offsetTop-8)+"px"}
 window.addEventListener("resize",hdrStick);window.addEventListener("load",hdrStick);setTimeout(hdrStick,300);
+/* Comment ça marche + boîte à idées (V94) */
+(()=>{const op=id=>{$(id).classList.add("on")};$("howBtn").onclick=()=>op("mHow");$("ideeBtn").onclick=()=>{$("ideeOk").hidden=true;$("ideeSend").disabled=false;op("mIdee");setTimeout(()=>$("ideeTx").focus(),100)};
+ document.addEventListener("click",e=>{const c=e.target.closest("[data-mclose]");if(c){$(c.dataset.mclose).classList.remove("on");return}if(e.target.id==="mHow"||e.target.id==="mIdee")e.target.classList.remove("on")});
+ $("ideeTx").addEventListener("input",()=>{$("ideeC").textContent=$("ideeTx").value.length+" / 1000"});
+ $("ideeSend").onclick=async()=>{const m=$("ideeTx").value.trim();if(!m){$("ideeTx").focus();return}const me=store.get("qp3_me",{})||{};const b=$("ideeSend");b.disabled=true;b.textContent="Envoi…";
+  try{const d=await fetch(SCRIPT_URL+"?action=idee&code="+encodeURIComponent(CODE)+"&id="+encodeURIComponent(UID)+"&name="+encodeURIComponent(me.name||"")+"&real="+encodeURIComponent(me.real||"")+"&cas="+encodeURIComponent(me.cas||"")+"&msg="+encodeURIComponent(m.slice(0,1000))).then(r=>r.json());
+   if(d.ok){$("ideeTx").value="";$("ideeC").textContent="0 / 1000";$("ideeOk").textContent="✅ Merci ! Ton message a bien été envoyé à Auto.";$("ideeOk").hidden=false}else throw 0}
+  catch(_){$("ideeOk").textContent="❌ Envoi impossible. Vérifie ta connexion et réessaie.";$("ideeOk").hidden=false;b.disabled=false}
+  b.textContent="Envoyer"}})();
+
 /* Raccourci secret : 5 appuis sur le casque = liste des inscrits (code administrateur) */
 (()=>{let n=0,t0=0;const lg=document.querySelector(".hlogo");if(!lg)return;lg.addEventListener("click",async()=>{const now=Date.now();if(now-t0>2500)n=0;t0=now;n++;if(n<5)return;n=0;
  let code=store.get("qp3_admin","")||"";if(!code){code=(prompt("Code administrateur :")||"").trim();if(!code)return}
