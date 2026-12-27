@@ -142,6 +142,7 @@ html.mlock body{position:fixed;left:0;right:0;width:100%}
 /* Pas de zoom en tapotant (double-tap) */
 html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 .hlogo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.adg{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#121316;color:#fff;font-size:15px}.adg span{font-size:12.5px;color:#ffb36b;font-weight:700}
 </style>
 </head>
 <body>
@@ -183,7 +184,7 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 73</small></span>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 74</small></span>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><b class="chun" id="chUnT" hidden>0</b></button></div>
 <div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
 </div></header>
@@ -1139,7 +1140,9 @@ window.addEventListener("resize",hdrStick);window.addEventListener("load",hdrSti
   store.set("qp3_admin",code);
   const f=t=>t?new Date(t).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}):"–";
   $("adT").textContent=d.total+" inscrit"+(d.total>1?"s":"");
-  $("adList").innerHTML=d.list.map((r,i)=>`<div class="row"><span class="r">${i+1}</span><span class="nm">${esc(r.real||"(nom non renseigné)")}<small>${esc(r.name||"sans pseudo")}${r.cas?" · "+esc(r.cas):""} · inscrit ${f(r.ins)} · vu ${f(r.last)}</small></span></div>`).join("");
+  const G=new Map();for(const r of d.list){const k=ckey(r.cas)||"~";const g=G.get(k)||{v:{},l:[]};g.l.push(r);if(r.cas)g.v[r.cas]=(g.v[r.cas]||0)+1;G.set(k,g)}
+  const gs=[...G.entries()].map(([k,g])=>({k,nom:k==="~"?"Sans caserne":Object.entries(g.v).sort((a,b)=>b[1]-a[1])[0][0],l:g.l})).sort((a,b)=>b.l.length-a.l.length||a.nom.localeCompare(b.nom,"fr"));
+  $("adList").innerHTML=gs.map(g=>`<div class="adg"><b>${esc(g.nom)}</b><span>${g.l.length} inscrit${g.l.length>1?"s":""}</span></div>`+g.l.map((r,i)=>`<div class="row"><span class="r">${i+1}</span><span class="nm">${esc(r.real||"(nom non renseigné)")}<small>${esc(r.name||"sans pseudo")} · inscrit ${f(r.ins)} · vu ${f(r.last)}</small></span></div>`).join("")).join("");
   $("mAdm").classList.add("on")}catch(_){alert("Connexion impossible.")}});
  $("adClose").onclick=()=>$("mAdm").classList.remove("on");$("mAdm").addEventListener("click",e=>{if(e.target.id==="mAdm")$("mAdm").classList.remove("on")});})();
 /* Bloque le défilement de la page quand une fenêtre est ouverte */
