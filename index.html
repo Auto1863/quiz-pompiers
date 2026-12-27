@@ -104,7 +104,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 61</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 62</small></span></div>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><b id="onlN">0</b></button><button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button></div>
@@ -950,11 +950,11 @@ function onlPing(off,extra){
  if(!SCRIPT_URL||!CODE||!UID||!me)return Promise.resolve(null);
  const q=new URLSearchParams({code:CODE,action:"ping",id:UID,name:String(me.name||"").slice(0,20),cas:String(me.cas||"").slice(0,40),...(extra||{})});if(off)q.set("off","1");
  if(off){try{fetch(SCRIPT_URL+"?"+q,{keepalive:true}).catch(()=>{})}catch(e){}return Promise.resolve(null)}
- return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;$("onlN").textContent=d.n;{const o=(d.list||[]).filter(r=>!r.me).length,bd=$("duelOnl");bd.hidden=!o;bd.textContent=o;bd.title=o+" joueur"+(o>1?"s":"")+" à défier";}$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
+ return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;{const o=(d.list||[]).filter(r=>!r.me).length,bd=$("duelOnl");$("onlN").textContent=o;bd.hidden=!o;bd.textContent=o;bd.title=o+" joueur"+(o>1?"s":"")+" à défier";}$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
 }
 function onlRender(){
- $("onlT").textContent=onlData.n+" joueur"+(onlData.n>1?"s":"")+" en ligne";
- $("onlList").innerHTML=onlData.list.length?onlData.list.map(r=>`<div class="row${r.me?" mine":""}"><span class="r" style="color:#22c55e">●</span><span class="nm">${esc(r.name||"Joueur")}${r.me?" (toi)":""}${r.cas?`<small>${esc(r.cas)}</small>`:""}</span></div>`).join(""):`<p class="empty">Personne pour l'instant.</p>`;
+ const ls=(onlData.list||[]).filter(r=>!r.me);$("onlT").textContent=ls.length?ls.length+" autre"+(ls.length>1?"s":"")+" joueur"+(ls.length>1?"s":"")+" en ligne":"Personne d'autre en ligne";
+ $("onlList").innerHTML=ls.length?ls.map(r=>`<div class="row${r.me?" mine":""}"><span class="r" style="color:#22c55e">●</span><span class="nm">${esc(r.name||"Joueur")}${r.me?" (toi)":""}${r.cas?`<small>${esc(r.cas)}</small>`:""}</span></div>`).join(""):`<p class="empty">Reviens un peu plus tard pour défier quelqu'un.</p>`;
 }
 function dOnlRender(){
  const box=$("dOnl");if(!box||DU)return;
