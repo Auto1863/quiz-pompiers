@@ -295,7 +295,7 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="hfire" aria-hidden="true"><span class="hbase"></span><i style="left:41%;width:22px;animation-duration:3.4s;animation-delay:-0.2s;--h:#ffd23f"></i><i style="left:46%;width:36px;animation-duration:2.7s;animation-delay:-2.0s;--h:#ffd23f"></i><i style="left:11%;width:31px;animation-duration:3.4s;animation-delay:-1.0s;--h:#ff6a00"></i><i style="left:7%;width:44px;animation-duration:3.7s;animation-delay:-3.8s;--h:#ffd23f"></i><i style="left:73%;width:36px;animation-duration:3.4s;animation-delay:-3.9s;--h:#ffd23f"></i><i style="left:71%;width:45px;animation-duration:2.9s;animation-delay:-1.7s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-2.7s;--h:#ffd23f"></i><i style="left:74%;width:36px;animation-duration:3.9s;animation-delay:-1.5s;--h:#ffd23f"></i><i style="left:72%;width:19px;animation-duration:3.8s;animation-delay:-2.0s;--h:#ff6a00"></i><i style="left:40%;width:32px;animation-duration:3.8s;animation-delay:-1.8s;--h:#ff8a00"></i><i style="left:31%;width:43px;animation-duration:3.0s;animation-delay:-3.1s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-3.5s;--h:#ff6a00"></i><i style="left:36%;width:37px;animation-duration:4.6s;animation-delay:-0.5s;--h:#ff6a00"></i><i style="left:21%;width:42px;animation-duration:3.3s;animation-delay:-3.7s;--h:#ff6a00"></i><span class="hspark" style="left:14%;animation-delay:0s"></span><span class="hspark" style="left:31%;animation-delay:0.6s"></span><span class="hspark" style="left:47%;animation-delay:1.1s"></span><span class="hspark" style="left:63%;animation-delay:0.3s"></span><span class="hspark" style="left:79%;animation-delay:1.5s"></span><span class="hspark" style="left:90%;animation-delay:0.9s"></span></div><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 92</small></span>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 93</small></span>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><b class="chun" id="chUnT" hidden>0</b></button></div>
 <div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
 </div></header>
@@ -534,7 +534,7 @@ html,body{overscroll-behavior-y:contain}
 <ul style="margin:4px 0 6px;padding:0 0 0 18px;background:none;border:0">
 <li><b>Défi Chrono</b> : ton meilleur score sur 20 questions. Seul ton record compte.</li>
 <li><b>Mort subite</b> : ta plus longue série sans faute. À égalité, le temps le plus court passe devant.</li>
-<li><b>Casernes</b> : la somme des points de tous les joueurs de la caserne. « CS Gerzat » et « Gerzat » comptent comme la même caserne.</li>
+<li><b>Casernes</b> : chaque caserne est classée selon les points de son meilleur joueur (pas le cumul). « CS Gerzat » et « Gerzat » comptent comme la même caserne.</li>
 </ul></li>
 <li><b>Tes points</b> (pour ta caserne et « Ma progression ») : ton meilleur score sur chaque niveau de chaque thème, les Manœuvres incendie et ton record au Défi Chrono. Rejouer un niveau ne rapporte des points que si tu bats ton record.</li>
 <li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
@@ -678,7 +678,7 @@ html,body{overscroll-behavior-y:contain}
 <div class="rk-h"><h2>Classement des jeux</h2><span id="rkInfo" style="color:var(--mut);font-size:14px"></span></div>
 <div class="rk-f" id="rkFilter"></div>
 <div id="rkBody"><p class="empty">Connexion au classement…</p></div>
-<p class="foot">Le Défi Chrono et la Mort subite ont un classement entre joueurs, et le classement des casernes additionne les points de leurs joueurs. Pour les thèmes, chacun suit sa propre progression dans « Ma progression ». Les joueurs anonymes apparaissent sans leur nom.</p>
+<p class="foot">Le Défi Chrono et la Mort subite ont un classement entre joueurs, et le classement des casernes retient le meilleur joueur de chaque caserne. Pour les thèmes, chacun suit sa propre progression dans « Ma progression ». Les joueurs anonymes apparaissent sans leur nom.</p>
 </section>
 </main>
 
@@ -1249,7 +1249,7 @@ function tp(id){let p=0;for(let l=1;l<=5;l++)p+=prog[k(id,l)]?.best||0;if(id==="
 const SVG_=p=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const RKI={conc:{c:"#1f2a44",s:"Meilleur score",i:SVG_('<circle cx="12" cy="14" r="7.5"/><path d="M9.5 2.5h5M12 2.5v4M12 14l3.5-2.5M18.5 6.5l1.5-1.5"/>')},
  surv:{c:"#c8102e",s:"Plus longue série",i:SVG_('<path d="M2 12h4l2.5-6 4 13 3-9 1.5 2H22"/>')},
- cas:{c:"#0b4f8a",s:"Points par caserne",i:SVG_('<path d="M3 21V9l9-5 9 5v12M3 21h18M9 21v-6h6v6M8 11h.01M16 11h.01"/>')},
+ cas:{c:"#0b4f8a",s:"Meilleur joueur de chaque caserne",i:SVG_('<path d="M3 21V9l9-5 9 5v12M3 21h18M9 21v-6h6v6M8 11h.01M16 11h.01"/>')},
  moi:{c:"#2f6f5e",s:"Pour toi seul",i:SVG_('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')}};
 const RF=[["conc","Défi Chrono"],["surv","Mort subite"],["cas","Casernes"]];
 const ckey=c=>{let k=String(c||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
@@ -1258,7 +1258,7 @@ const ckey=c=>{let k=String(c||"").toLowerCase().normalize("NFD").replace(/[\u03
  return k};
 const LP=t=>{t=+t||0;if(!t)return"";const d=new Date(t);return"dernière partie le "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
 const LPs=t=>{const x=LP(t);return x?" · "+x:""};
-function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);if(!kk)continue;const g=m.get(kk)||{name:c,pts:0,n:0,me:false,v:{}};g.pts+=+r.pts||0;g.n++;g.last=Math.max(g.last||0,+r.last||0);if(r.mine)g.me=true;g.v[c]=(g.v[c]||0)+1;m.set(kk,g)}return[...m.values()].map(g=>{g.name=Object.entries(g.v).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0][0];return g})}
+function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);if(!kk)continue;const g=m.get(kk)||{name:c,pts:0,n:0,me:false,v:{}};if((+r.pts||0)>g.pts){g.pts=+r.pts||0;g.best=r.name||""}g.n++;g.last=Math.max(g.last||0,+r.last||0);if(r.mine)g.me=true;g.v[c]=(g.v[c]||0)+1;m.set(kk,g)}return[...m.values()].map(g=>{g.name=Object.entries(g.v).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0][0];return g})}
 function rkLabel(v){const x=RKI[v]||{},n=(RF.find(r=>r[0]===v)||[,""])[1];return n?`<div class="rkl" style="--rc:${x.c||"#555"}"><span class="rki">${x.i||""}</span><span><b>Classement ${n}</b><small>${x.s||""}</small></span></div>`:""}
 function renderProf(){
  const nmP=me&&String(me.name||"").trim()?esc(me.name):"Joueur";
@@ -1283,7 +1283,7 @@ function renderRank(){
   $("rkInfo").textContent=list.length+" caserne"+(list.length>1?"s":"");
   if(!list.length){$("rkBody").innerHTML=`<p class="empty">Aucune caserne renseignée pour l'instant. Ajoute la tienne en touchant « Mon profil » en haut.</p>`;return}
   const nm=g=>esc(g.name),pt=g=>g.pts.toLocaleString("fr-FR");
-  $("rkBody").innerHTML=podium(list,nm,pt)+rkLabel("cas")+`<div class="rk">`+list.map((g,i)=>`<div class="row${g.me?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(g)}<small>${g.n} joueur${g.n>1?"s":""}${LPs(g.last)}</small></span><span class="pt">${pt(g)}</span></div>`).join("")+`</div>`;return}
+  $("rkBody").innerHTML=podium(list,nm,pt)+rkLabel("cas")+`<div class="rk">`+list.map((g,i)=>`<div class="row${g.me?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(g)}<small>${g.best?"🏅 "+esc(g.best)+" · ":""}${g.n} joueur${g.n>1?"s":""}${LPs(g.last)}</small></span><span class="pt">${pt(g)}</span></div>`).join("")+`</div>`;return}
  if(rankFilter==="surv"){
   const list=rows.filter(r=>(+r.surv||0)>0).sort((a,b)=>(+b.surv||0)-(+a.surv||0)||(+a.survT||0)-(+b.survT||0));
   $("rkInfo").textContent=list.length+" joueur"+(list.length>1?"s":"")+" · départage au temps";
