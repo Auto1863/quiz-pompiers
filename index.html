@@ -295,7 +295,7 @@ html,body,button,a,.hlogo,.gt,.tc2{touch-action:manipulation}
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="hfire" aria-hidden="true"><span class="hbase"></span><i style="left:41%;width:22px;animation-duration:3.4s;animation-delay:-0.2s;--h:#ffd23f"></i><i style="left:46%;width:36px;animation-duration:2.7s;animation-delay:-2.0s;--h:#ffd23f"></i><i style="left:11%;width:31px;animation-duration:3.4s;animation-delay:-1.0s;--h:#ff6a00"></i><i style="left:7%;width:44px;animation-duration:3.7s;animation-delay:-3.8s;--h:#ffd23f"></i><i style="left:73%;width:36px;animation-duration:3.4s;animation-delay:-3.9s;--h:#ffd23f"></i><i style="left:71%;width:45px;animation-duration:2.9s;animation-delay:-1.7s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-2.7s;--h:#ffd23f"></i><i style="left:74%;width:36px;animation-duration:3.9s;animation-delay:-1.5s;--h:#ffd23f"></i><i style="left:72%;width:19px;animation-duration:3.8s;animation-delay:-2.0s;--h:#ff6a00"></i><i style="left:40%;width:32px;animation-duration:3.8s;animation-delay:-1.8s;--h:#ff8a00"></i><i style="left:31%;width:43px;animation-duration:3.0s;animation-delay:-3.1s;--h:#ffd23f"></i><i style="left:73%;width:27px;animation-duration:3.7s;animation-delay:-3.5s;--h:#ff6a00"></i><i style="left:36%;width:37px;animation-duration:4.6s;animation-delay:-0.5s;--h:#ff6a00"></i><i style="left:21%;width:42px;animation-duration:3.3s;animation-delay:-3.7s;--h:#ff6a00"></i><span class="hspark" style="left:14%;animation-delay:0s"></span><span class="hspark" style="left:31%;animation-delay:0.6s"></span><span class="hspark" style="left:47%;animation-delay:1.1s"></span><span class="hspark" style="left:63%;animation-delay:0.3s"></span><span class="hspark" style="left:79%;animation-delay:1.5s"></span><span class="hspark" style="left:90%;animation-delay:0.9s"></span></div><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 91</small></span>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 92</small></span>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><b class="chun" id="chUnT" hidden>0</b></button></div>
 <div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
 </div></header>
@@ -838,47 +838,76 @@ function schLink(u,t){const a=$("schL");if(a){a.href=u;a.textContent=t}const n=$
 function srOpen(k){if(k==="bal")return balOpen("vd");const x=SRF.find(y=>y[0]===k);if(!x)return;$("schT").textContent=x[1];$("schB").innerHTML=FICHE[k]?ficheHtml(FICHE[k]):SRSCH[k][1]+`<p class="mfi"><b>Secours routier</b>${SRTX[k]}</p>`;schLink(GDOSR,"Ouvrir le GDO (PDF ↗)");$("mSchema").classList.add("on")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-srf]");if(b)srOpen(b.dataset.srf)});
 function renderSR(){const g=$("srgrid");if(g)g.innerHTML=SRF.map((x,i)=>`<button class="mt srt" data-srf="${x[0]}"><span class="mn" style="background:#a35c00"><small>SR</small><b>${i+1}</b></span><span class="mtx"><b>${x[1]}</b></span></button>`).join("")}
-/* ---------- Balisage SR (V88) : distances GDOD SR SDIS 63 ---------- */
+/* ---------- Balisage SR v2 (V92) : d'après GDOD SR SDIS 63, annexes F à K ---------- */
 const BAL=[
- {k:"bidir",n:"Route bidirectionnelle",lanes:["opp","r"],acc:1,tri:-260,biseau:null,
-  seg:[[-100,0,"Zone tampon 100 m (50 m en agglo)"]],eng:[[-100,1,"SR"]],cones:[[-110,-100,1,3,"led"]],
-  steps:["Triangle de pré-signalisation à 200 m minimum en amont.","Zone tampon : 100 m hors agglomération, 50 m en agglomération.","3 cônes à LED.","VSAV, VML et CDG en zone secours ; SR en protection."]},
- {k:"bau",n:"Accident sur la BAU (2×2 / 2×3)",lanes:["tpc","g","d","bau"],acc:3,tri:-300,biseau:null,
-  seg:[[-100,0,"Zone tampon 100 m mini"]],eng:[[-100,3,"SR"]],cones:[],
-  steps:["Triangle à 200 m minimum.","Zone tampon de 100 m minimum.","Exploitant à 200 m minimum ; sur demande du COS, il peut neutraliser la voie de droite."]},
- {k:"vd",n:"Voie de droite (2×2 / 2×3)",lanes:["tpc","g","d","bau"],acc:2,tri:-380,biseau:[-300,-200,2,11],
-  seg:[[-300,-200,"Biseau 100 m · 11 cônes"],[-200,-100,"100 m · 4 cônes"],[-100,-70,"30 m"],[-70,-20,"50 m · 2 cônes"]],eng:[[-100,2,"SR"],[-70,2,"SR"]],cones:[[-200,-100,2,4],[-70,-20,2,2]],
-  steps:["Étape 1 : premier triangle à 200 m minimum, dépose du dévidoir de balisage sur la BAU.","Étape 2 : biseau de 100 m / 11 cônes, posé sous la protection du SR ; SR stationné à 50 m.","Étape 3 : balisage complet : 100 m / 4 cônes, 30 m entre les 2 SR, 50 m / 2 cônes.","Zone tampon de 100 m ; VSAV, VML et CDG en zone secours."]},
- {k:"vg",dn:1,n:"Voie de gauche (2×2 / 2×3)",lanes:["tpc","g","d","bau"],acc:1,tri:null,biseau:[-300,-200,1,11],
-  seg:[[-300,-200,"Biseau 100 m · 11 cônes"],[-200,-100,"100 m · 4 cônes"],[-100,-70,"30 m"],[-70,-20,"50 m · 2 cônes"]],eng:[[-100,1,"SR"],[-70,1,"SR"]],cones:[[-200,-100,1,4],[-70,-20,1,2]],
-  steps:["Pas de triangle.","Étape 1 : biseau de 100 m / 11 cônes sous la protection du SR.","Étape 2 : 100 m / 4 cônes, 50 m / 2 cônes, 30 m entre les 2 SR.","Zone tampon de 100 m minimum.","Sur demande du COS, l'exploitant peut neutraliser l'autre sens (à valider DIR / ASF)."]},
- {k:"med",dn:1,n:"Voie médiane (2×3)",lanes:["tpc","g","m","d","bau"],acc:2,tri:null,biseau:[-400,-300,1,11],biseau2:[-300,-100,2,21],
-  seg:[[-400,-300,"Biseau voie gauche 100 m · 11"],[-300,-100,"Biseau voie médiane 200 m · 21"],[-100,-50,"50 m"]],eng:[[-100,2,"SR"]],cones:[[-100,-50,2,2]],
-  steps:["Étape 1 : biseau de la voie de gauche, 100 m / 11 cônes, sous protection SR.","Étape 2 : biseau de la voie médiane, 200 m / 21 cônes.","Étape 3 : balisage longitudinal : 100 m / 4 cônes et 50 m / 2 cônes.","Zone tampon de 100 m ; moyens SR à 50 m. Exploitant : 100 m mini, 200 m mini jusqu'à la zone secours."]},
- {k:"ent",n:"Voie d'entrecroisement",lanes:["tpc","g","d","ent"],acc:3,tri:null,biseau:[-300,-200,3,11],
-  seg:[[-300,-200,"Biseau 100 m · 11 cônes"],[-200,-100,"100 m"],[-100,-70,"30 m"],[-70,-20,"50 m · 2 cônes"]],eng:[[-100,3,"SR"],[-70,3,"SR"]],cones:[[-200,-100,3,4],[-70,-20,3,2]],
-  steps:["Triangle interdit sur la voie.","Étape 1 : biseau de 100 m / 11 cônes sous protection SR.","Étape 2 : balisage longitudinal de 100 m, 50 m / 2 cônes, 30 m entre les 2 SR ; moyens SR à 50 m.","Zone tampon de 100 m minimum. Présence de la gendarmerie obligatoire pour fermer la bretelle."]}
+ {k:"bidir",n:"Route bidirectionnelle",ann:"Annexe F",lanes:["opp","v"],acc:1,tri:1,tri2:1,led:1,
+  segs:[["Triangle à 200 m minimum",200,"#dc2626"],["Zone tampon · 100 m hors agglo · 50 m agglo",100,"#f97316"],["Zone secours",170,"#eab308"]],
+  stop:1,veh:[[4,"SR1",1],[40,"acc",1],[86,"VSAV",1],[118,"VML",1],[146,"CDG",1]],
+  steps:["« STOP VOIE » : la voie est fermée par 3 cônes à LED, puis une ligne de cônes le long de l'axe.","Triangle de pré-signalisation à 200 m minimum en amont, et un second triangle à 200 m pour le sens opposé.","Zone tampon : 100 m hors agglomération, 50 m en agglomération, stationnement interdit.","Zone secours : SR niveau 1 (et niveau 2) en tête, puis véhicules accidentés, VSAV, VML et CDG."]},
+ {k:"seul",n:"VSAV ou CID arrivé seul",ann:"Annexe H",lanes:["opp","v"],acc:1,tri:1,led:1,
+  segs:[["Triangle 200 m (si équipé)",200,"#dc2626"],["Zone tampon · 50 m minimum",60,"#f97316"],["Accident",120,"#eab308"]],
+  stop:1,veh:[[0,"VSAV",1],[40,"acc",1]],
+  steps:["Étape 1 : le VSAV (ou le CID) se place en amont de l'accident comme engin de balisage, portes arrière fermées, rampe LED. Zone tampon de 50 m minimum, triangle à 200 m s'il en est équipé.","Étape 2 : à l'arrivée du SR niveau 1, celui-ci s'insère dans le balisage ; le VSAV se replace en aval de l'accident.","Étape 3 : balisage complet comme sur route bidirectionnelle (zone tampon 100 m hors agglo / 50 m agglo, triangles à 200 m)."]},
+ {k:"bau",n:"Accident sur la BAU (2×2 / 2×3)",ann:"Annexe I",lanes:["tpc","vr","vl","bau"],acc:3,tri:1,
+  segs:[["Triangle à 200 m minimum",200,"#dc2626"],["Zone tampon · 100 m minimum",100,"#f97316"],["Zone secours",170,"#eab308"]],
+  lon:[2,0],veh:[[-104,"SR1",3],[4,"SR2",3],[38,"acc",3],[84,"VSAV",3],[116,"VML",3],[144,"CDG",3]],
+  steps:["Triangle à 200 m minimum sur la BAU.","SR niveau 1 stationné en protection, aucun personnel dans le véhicule.","Zone tampon de 100 m minimum, cônes le long de la voie lente.","Zone secours : SR niveau 2, véhicules accidentés, VSAV, VML, CDG.","Avec l'exploitant (à 200 m minimum) : sur demande du COS, il peut neutraliser la voie de droite."]},
+ {k:"vd",n:"Voie de droite (2×2 / 2×3)",ann:"Annexe I",lanes:["tpc","vr","vl","bau"],acc:2,tri:3,
+  segs:[["200 m minimum",200,"#dc2626"],["Biseau · 100 m · 11 cônes",100,"#dc2626"],["Zone tampon · 100 m · 4 cônes",100,"#f97316"],["50 m · 2 cônes",50,"#f97316"],["Zone secours",150,"#eab308"]],
+  bis:[2,"up",11],lon:[2,0],veh:[[-44,"SR1",2],[-14,"SR2",2],[18,"acc",2],[54,"VSAV",3],[84,"VML",3],[110,"CDG",3]],
+  steps:["Étape 1 : premier triangle à 200 m minimum sur la BAU, dépose du dévidoir de balisage sur la BAU.","Étape 2 : biseau de 100 m / 11 cônes posé sous la protection du SR niveau 1.","Étape 3 : zone tampon 100 m / 4 cônes, stationnement SR 50 m / 2 cônes, soit 30 m entre les 2 SR.","Zone secours : VSAV, VML et CDG sur la BAU.","Avec l'exploitant : biseau exploitant (≈ 150 m), puis 100 m de zone tampon et 50 m pour les SR."]},
+ {k:"vg",n:"Voie de gauche (2×2 / 2×3)",ann:"Annexe I",lanes:["tpc","vr","vl","bau"],acc:1,tri:0,
+  segs:[["Pas de triangle",120,"#9ca3af"],["Biseau · 100 m · 11 cônes",100,"#dc2626"],["Zone tampon · 100 m · 4 cônes",100,"#f97316"],["50 m · 2 cônes",50,"#f97316"],["Zone secours",150,"#eab308"]],
+  bis:[1,"down",11],lon:[1,1],veh:[[-44,"SR1",1],[-14,"SR2",1],[18,"acc",1],[54,"VSAV",1],[84,"VML",1],[110,"CDG",1]],
+  steps:["Pas de triangle.","Étape 1 : biseau de 100 m / 11 cônes depuis le TPC, posé sous la protection du SR niveau 1.","Étape 2 : zone tampon 100 m / 4 cônes, puis 50 m / 2 cônes, soit 30 m entre les 2 SR.","Zone secours : VSAV, VML et CDG sur la voie rapide.","Sur demande du COS, l'exploitant peut neutraliser la voie rapide dans le sens opposé (à valider DIR / ASF)."]},
+ {k:"med",n:"Voie médiane (2×3)",ann:"Annexe J",lanes:["tpc","vr","vm","vl","bau"],acc:2,tri:0,
+  segs:[["Biseau · 200 m · 21 cônes",200,"#dc2626"],["Zone tampon · 100 m · 4 cônes",100,"#f97316"],["50 m · 2 cônes",50,"#f97316"],["Zone secours",140,"#eab308"]],
+  bis:[[1,2],"down",21],lon:[2,1],veh:[[-30,"SR1",1],[-10,"SR2",2],[22,"acc",2],[60,"VSAV",1],[92,"VML",1],[120,"CDG",1]],
+  steps:["Étape 1 : biseau de la voie de gauche (rapide), 100 m / 11 cônes, sous protection SR.","Étape 2 : continuité du biseau sur la voie médiane, 200 m / 21 cônes au total.","Étape 3 : balisage longitudinal 100 m / 4 cônes, puis 50 m / 2 cônes pour les SR.","Zone secours : VSAV, VML et CDG sur la voie rapide.","Avec l'exploitant (proposition APRR) : 200 m minimum, puis 100 m minimum jusqu'à la zone secours."]},
+ {k:"ent",n:"Voie d'entrecroisement",ann:"Annexe K",lanes:["tpc","vr","vm","vl","ent"],acc:4,tri:0,
+  segs:[["Triangle · interdit sur voie",110,"#9ca3af"],["Biseau · 100 m · 11 cônes",100,"#dc2626"],["100 m",100,"#f97316"],["50 m · 2 cônes",50,"#f97316"],["Zone secours",150,"#eab308"]],
+  bis:[4,"up",11],lon:[4,0],veh:[[-44,"SR1",4],[-14,"SR2",4],[18,"acc",4],[54,"VSAV",4],[84,"VML",4],[110,"CDG",4]],
+  steps:["Triangle interdit sur la voie.","Étape 1 : biseau de 100 m / 11 cônes sous protection SR.","Étape 2 : balisage longitudinal de 100 m, puis 50 m / 2 cônes, soit 30 m entre les 2 SR.","Zone tampon de 100 m minimum avec l'exploitant.","La présence de la gendarmerie est obligatoire pour fermer la bretelle."]}
 ];
-function balSvg(b){const X=m=>560+m*1.25,LH=34,top=84,LN={tpc:"TPC",g:"Voie de gauche",m:"Voie médiane",d:"Voie de droite",r:"Voie",opp:"Sens opposé",bau:"BAU",ent:"Entrecroisement"};
- const nl=b.lanes.length,Y=i=>top+i*LH;let o=`<rect x="0" y="${top}" width="600" height="${nl*LH}" fill="#6b7280"/>`;
- b.lanes.forEach((l,i)=>{if(l==="tpc")o+=`<rect x="0" y="${Y(i)}" width="600" height="${LH}" fill="#86a47a"/>`;if(l==="bau")o+=`<rect x="0" y="${Y(i)}" width="600" height="${LH}" fill="#7b818a"/>`;o+=`<text x="4" y="${Y(i)+17}" font-size="14" fill="#fff" font-weight="700">${LN[l]}</text>`;
-  if(i>0){const prev=b.lanes[i-1];const solid=prev==="tpc"||l==="bau"||(prev==="opp");o+=`<path d="M0 ${Y(i)}h600" stroke="${prev==="opp"?"#facc15":"#fff"}" stroke-width="2" ${solid&&prev!=="opp"?"":'stroke-dasharray="16 10"'}/>`}});
- const arrowY=b.lanes[0]==="opp"?Y(1)+LH/2:Y(nl-1)-4;o+=`<path d="M110 ${top+nl*LH+16}h50m-7-5l7 5-7 5" stroke="#1b1d20" stroke-width="2" fill="none"/><text x="166" y="${top+nl*LH+21}" font-size="14" font-weight="700">sens de circulation</text>`;
- if(b.lanes[0]==="opp")o+=`<path d="M160 ${Y(0)+13}h-40m7-5l-7 5 7 5" stroke="#fff" stroke-width="2" fill="none"/>`;
- // zone secours + accident
- o+=`<rect x="${X(-20)}" y="${Y(b.acc)}" width="${X(15)-X(-20)}" height="${LH}" fill="#ef4444" opacity=".35"/><g transform="translate(${X(-6)} ${Y(b.acc)+5}) rotate(-12)"><rect width="30" height="15" rx="4" fill="#e5e7eb" stroke="#111" stroke-width="1.4"/></g>`;
- o+=`<text x="596" y="${top-8}" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="end">Zone secours</text><text x="596" y="${top+nl*LH+40}" font-size="13" font-weight="700" text-anchor="end">VSAV · VML · CDG</text>`;
- const cone=(x,y,led)=>`<path d="M${x-5} ${y+7}l5-14 5 14z" fill="${led?"#facc15":"#f97316"}" stroke="#fff" stroke-width=".8"/>`;
- const bis=(a)=>{if(!a)return"";const [m1,m2,ln,n]=a;let s="";for(let i=0;i<n;i++){const t=i/(n-1);const x=X(m1+(m2-m1)*t);const yb=(ln+1===nl||b.lanes[ln+1]==="bau")?Y(ln)+LH-2:Y(ln)+LH;const y=ln>=1&&b.lanes[ln-1]!=="tpc"&&ln<nl-1&&b.lanes[ln+1]!=="bau"?Y(ln)+LH:Y(ln+1);s+=cone(x,b.dn?Y(ln)+4+t*(LH-8):Y(ln+1)-4-t*(LH-8),0)}return s};
- o+=bis(b.biseau)+bis(b.biseau2);
- (b.cones||[]).forEach(([m1,m2,ln,n,led])=>{for(let i=0;i<n;i++){const x=X(m1+(m2-m1)*(n===1?0:i/(n-1)));o+=cone(x,led?Y(ln)+LH/2:(b.dn?Y(ln+1)-3:Y(ln)+3),led)}});
- (b.eng||[]).forEach(([m,ln,l])=>{o+=`<g transform="translate(${X(m)-24} ${Y(ln)+4})"><rect width="34" height="${LH-8}" rx="3" fill="#d71920" stroke="#7f1d1d"/><rect x="26" y="2" width="6" height="${LH-12}" rx="1" fill="#1e293b" opacity=".7"/><text x="3" y="${LH-13}" font-size="11" fill="#fff" font-weight="800">${l}</text></g>`});
- if(b.tri!=null){const ln=b.lanes.indexOf("bau")>=0?b.lanes.indexOf("bau"):b.acc;o+=`<path d="M${X(b.tri)-8} ${Y(ln)+LH-4}l8-15 8 15z" fill="#fff" stroke="#dc2626" stroke-width="2.6"/><text x="${X(b.tri)-30}" y="${top+nl*LH+40}" font-size="13.5" font-weight="800" fill="#b91c1c">Triangle 200 m mini</text>`}
+function balSvg(b){const LH=30,top=40,nl=b.lanes.length,Y=i=>top+i*LH,H=top+nl*LH;
+ const tot=b.segs.reduce((a,s)=>a+s[1],0),K=500/tot,X0=86;let xs=[X0];b.segs.forEach(s=>xs.push(xs[xs.length-1]+s[1]*K));
+ const LN={tpc:"Terre-plein central",vr:"Voie rapide",vm:"Voie médiane",vl:"Voie lente",bau:"BAU",ent:"Entrecroisement",opp:"Sens opposé",v:"Voie"};
+ let o=`<rect x="0" y="0" width="600" height="${H+80}" fill="#f4f6f2"/>`;
+ b.lanes.forEach((l,i)=>{o+=`<rect x="0" y="${Y(i)}" width="600" height="${LH}" fill="${l==="tpc"?"#4b5563":l==="bau"?"#b8bcc3":"#c4c8ce"}"/>`;o+=`<text x="${l==="tpc"?300:5}" y="${Y(i)+19}" font-size="10.5" font-weight="${l==="tpc"?800:700}" fill="${l==="tpc"?"#fff":"#1f2937"}" text-anchor="${l==="tpc"?"middle":"start"}">${LN[l]}</text>`;
+  if(i>0){const p=b.lanes[i-1];const solid=p==="tpc"||l==="bau"||l==="ent";o+=`<path d="M0 ${Y(i)}h600" stroke="#fff" stroke-width="2.4" ${solid?"":'stroke-dasharray="18 12"'}/>`}});
+ o+=`<path d="M0 ${H}h600" stroke="#fff" stroke-width="2.4"/>`;
+ // direction
+ const dl=b.lanes.indexOf("opp")>=0?1:nl-2;o+=`<path d="M${xs[0]+150} ${Y(dl)+24}h34m-6-4l6 4-6 4" stroke="#374151" stroke-width="1.8" fill="none"/>`;
+ if(b.lanes[0]==="opp")o+=`<path d="M${xs[0]+184} ${Y(0)+24}h-34m6-4l-6 4 6 4" stroke="#374151" stroke-width="1.8" fill="none"/>`;
+ const cone=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="#f97316" stroke="#fff" stroke-width=".8"/>`;
+ const led=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#facc15" stroke="#ea580c" stroke-width="1.2"/>`;
+ // segment start indexes
+ const iSec=b.segs.length-1,xSec=xs[iSec];
+ const iBis=b.segs.findIndex(s=>/^Biseau/.test(s[0]));
+ // biseau
+ if(b.bis){const ln=Array.isArray(b.bis[0])?b.bis[0]:[b.bis[0],b.bis[0]];const [l1,l2]=ln;const n=b.bis[2];const xa=xs[iBis],xb=xs[iBis+1];
+  const ya=b.bis[1]==="up"?Y(l2+1)-2:Y(l1)+2,yb=b.bis[1]==="up"?Y(l1):Y(l2+1);for(let i=0;i<n;i++){const t=i/(n-1);o+=cone(xa+(xb-xa)*t,ya+(yb-ya)*t)}}
+ // longitudinal cones line
+ if(b.lon){const [ln,side]=b.lon;const y=side?Y(ln+1):Y(ln);const xa=b.bis?xs[iBis+1]:(b.stop?xs[1]:xs[1]-20);for(let x=xa+8;x<590;x+=12)o+=cone(x,y)}
+ if(b.stop){const xa=xs[1];const ln=b.acc;for(let i=0;i<3;i++)o+=led(xa,Y(ln)+6+i*9);for(let x=xa+12;x<590;x+=12)o+=cone(x,Y(ln));o+=`<text x="${xa+6}" y="${Y(0)-6}" font-size="11.5" font-weight="800" fill="#111">STOP VOIE</text>`}
+ // interdit stationner sign in tampon
+ const iT=b.segs.findIndex(s=>/tampon/i.test(s[0]));if(iT>=0){const cx=(xs[iT]+xs[iT+1])/2,cy=Y(b.acc)+LH/2;o+=`<g transform="translate(${cx} ${cy})"><rect x="-9" y="-9" width="18" height="18" fill="#fff"/><circle r="7.5" fill="#1d4ed8" stroke="#dc2626" stroke-width="2.4"/><path d="M-5 -5l10 10" stroke="#dc2626" stroke-width="2.4"/></g>`}
+ // vehicles
+ const V={SR1:["#dc2626","SR1",27],SR2:["#dc2626","SR2",27],VSAV:["#fff","VSAV",28],VML:["#f1f5f9","VML",24],CDG:["#b91c1c","CDG",22]};
+ (b.veh||[]).forEach(([m,t,ln])=>{const x=xSec+m,y=Y(ln)+5;if(t==="acc"){o+=`<g transform="translate(${x} ${y+1}) rotate(-8)"><rect width="22" height="16" rx="4" fill="#0f766e" stroke="#111" stroke-width="1"/></g><g transform="translate(${x+18} ${y+3}) rotate(10)"><rect width="22" height="16" rx="4" fill="#6b7280" stroke="#111" stroke-width="1"/></g>`;return}
+  const [c,l,w]=V[t];o+=`<g transform="translate(${x} ${y})"><rect width="${w}" height="${LH-10}" rx="3" fill="${c}" stroke="#111" stroke-width="1"/>${t.startsWith("SR")?`<rect y="${LH-14}" width="${w}" height="2.5" fill="#facc15"/>`:t==="VSAV"?`<rect y="${LH-14}" width="${w}" height="2.5" fill="#dc2626"/>`:""}<text x="${w/2}" y="${(LH-10)/2+3}" font-size="8" font-weight="900" fill="${t.startsWith("SR")||t==="CDG"?"#fff":"#111"}" text-anchor="middle">${l}</text></g>`});
+ // triangles
+ const triAt=(x,y,flip)=>`<g transform="translate(${x} ${y})${flip?" scale(-1 1)":""}"><rect x="-9" y="-9" width="18" height="18" rx="2" fill="#facc15" stroke="#b45309"/><path d="M-6 6l6-11 6 11z" fill="#fff" stroke="#dc2626" stroke-width="2"/></g>`;
+ if(b.tri){const ln=b.tri===1?b.acc:b.tri;o+=triAt(xs[0]+8,Y(ln)+LH/2)}
+ if(b.tri2)o+=triAt(584,Y(0)+LH/2,1);
  // dimension bars
- let lvl=0;(b.seg||[]).forEach(([m1,m2,t],i)=>{const y=top-26-(i%2)*24;o+=`<path d="M${X(m1)} ${y}h${X(m2)-X(m1)}" stroke="#0b4f8a" stroke-width="1.6"/><path d="M${X(m1)} ${y-4}v8M${X(m2)} ${y-4}v8" stroke="#0b4f8a" stroke-width="1.6"/><text x="${(X(m1)+X(m2))/2}" y="${y-5}" font-size="13.5" font-weight="800" fill="#0b4f8a" text-anchor="middle">${t}</text>`});
- return `<svg class="schema" viewBox="0 0 600 ${top+nl*LH+52}"><rect width="600" height="${top+nl*LH+52}" fill="#eef2ea"/><g font-family="Barlow, Arial">${o}</g></svg>`}
+ const dy=H+18;b.segs.forEach((s,i)=>{const a=xs[i],c=xs[i+1];o+=`<path d="M${a} ${dy}h${c-a}" stroke="${s[2]}" stroke-width="2.6"/><path d="M${a} ${dy-6}v12M${c} ${dy-6}v12" stroke="#374151" stroke-width="1.2"/><path d="M${a} ${H}v${dy-H+6}" stroke="#6b7280" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  const words=s[0].split(" · ");words.forEach((w,j)=>{o+=`<text x="${(a+c)/2}" y="${dy+16+j*13}" font-size="10" font-weight="800" fill="#111" text-anchor="middle">${w}</text>`})});
+ o+=`<path d="M${xs[xs.length-1]} ${H}v${dy-H+6}" stroke="#6b7280" stroke-width=".8" stroke-dasharray="3 3"/>`;
+ o+=`<text x="6" y="16" font-size="12" font-weight="800" fill="#111">${b.n} · SDIS 63 ${b.ann}</text>`;
+ return `<svg class="schema" viewBox="0 0 600 ${H+62}"><g font-family="Inter, Arial">${o}</g></svg>`}
 function balOpen(k){const b=BAL.find(x=>x.k===k)||BAL[0];$("schT").textContent="Balisage et distances";
- $("schB").innerHTML=`<div class="mch mch2">${BAL.map(x=>`<button data-bal="${x.k}"${x.k===b.k?' aria-current="true"':""}>${x.n}</button>`).join("")}</div>`+balSvg(b)+`<p class="schhint">🔍 Touche le schéma pour l'agrandir</p><p class="mfi"><b>${b.n} · SDIS 63</b></p><ol class="balst">${b.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p class="balnote">Schéma de principe, pas à l'échelle. Distances : GDOD « Organisation de la réponse Secours Routier » du SDIS 63 (mai 2025), annexes F à K. Le COS adapte au terrain.</p>`;
+ $("schB").innerHTML=`<div class="mch mch2">${BAL.map(x=>`<button data-bal="${x.k}"${x.k===b.k?' aria-current="true"':""}>${x.n}</button>`).join("")}</div>`+balSvg(b)+`<p class="schhint">🔍 Touche le schéma pour l'agrandir</p><p class="mfi"><b>${b.n} · SDIS 63 · ${b.ann}</b></p><ol class="balst">${b.steps.map(s=>`<li>${s}</li>`).join("")}</ol><p class="balnote">Schéma d'après le GDOD « Organisation de la réponse Secours Routier » du SDIS 63 (mai 2025), annexes F à K. Le COS adapte les distances au terrain.</p>`;
  schLink(GDOSR,"Ouvrir le GDO (PDF ↗)");const n=$("schN");if(n)n.textContent="";$("mSchema").classList.add("on")}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-bal]");if(b)balOpen(b.dataset.bal)});
 /* ---------- Fiches réalistes (V88) ---------- */
