@@ -32,6 +32,15 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 .btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .btn.y{background:var(--vis);color:#17191d}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.zone{margin:20px 0 6px;padding:0 10px 12px;border-radius:14px;border:2px solid}
+.zone.zj{border-color:#b3131a;background:light-dark(#fdf1f1,#1f1213)}
+.zone.zr{border-color:#2f6f5e;background:light-dark(#eef6f3,#111b18)}
+.zh{display:flex;align-items:center;gap:10px;margin:0 -10px 12px;padding:10px 12px;border-radius:12px 12px 0 0;color:#fff}
+.zj .zh{background:#b3131a}.zr .zh{background:#2f6f5e}
+.zh h2{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1.1;margin:0}
+.zh p{margin:2px 0 0;font-size:12.5px;opacity:.9}
+.zrot{margin:-4px 0 10px;font-size:12px;color:var(--mut)}.zrot b{color:var(--ink);font-variant-numeric:tabular-nums}
+.zone .duelc{margin-top:10px}
 </style>
 </head>
 <body>
@@ -74,7 +83,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 52</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 53</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -298,11 +307,14 @@ html,body{overscroll-behavior-y:contain}
 <li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
 <li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. Touche ton nom en haut à droite pour modifier.</li>
 </ul></details>
-<div class="sh"><h2>Défis</h2></div>
+<section class="zone zj"><div class="zh"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg><div><h2>Jeux</h2><p>Affronte les autres joueurs · avec classement</p></div></div>
 <div class="duo"><button class="conc" id="concBtn"><small class="tag2">20 questions</small><h3>Défi Chrono</h3><small>Au hasard, niveaux 3 à 5, tous thèmes</small><small>20 secondes par question</small><span class="beat" id="topConc"></span><small id="bestConc"></small><b class="go"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg>Jouer</b></button><button class="surv2" id="survBtn"><small class="tag2">Une erreur = fini</small><h3>Mort subite</h3><small>Questions au hasard, de plus en plus dures</small><small>20 secondes par question</small><span class="beat" id="topSurv"></span><small id="survRec"></small><b class="go">Jouer</b></button></div>
 <button class="duelc" id="duelBtn"><span><small class="tag2">À deux</small><h3>Duel 1 contre 1</h3><small>Mêmes questions en même temps, la bonne réponse la plus rapide marque. 2 manches gagnantes.</small></span><b class="go">Défier</b></button>
-<div class="sh"><h2>Thèmes</h2><span>Nouvelles questions dans <b data-cd="fn"></b></span></div>
+</section>
+<section class="zone zr"><div class="zh"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg><div><h2>Révision par thème</h2><p>À ton rythme · 5 niveaux par thème · tes points comptent pour ta caserne</p></div></div>
+<p class="zrot">Nouvelles questions dans <b data-cd="fn"></b></p>
 <div class="grid2" id="themes"><p class="load">Chargement des questions…</p></div>
+</section>
 
 
 <div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
