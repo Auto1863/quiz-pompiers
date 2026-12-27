@@ -52,6 +52,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 #onlList .row .nm small{display:block}
 .tb .logo{min-width:0;overflow:hidden}.tb .lt{overflow:hidden;text-overflow:ellipsis}
 @media (max-width:400px){.tb .logo{font-size:19px;gap:6px}.tb .logo img{width:36px;height:36px}.tb .me span{display:none}.tb .me{padding-right:4px}}
+.dinvc{border:2px solid #22c55e}.dinvc .row{align-items:center}.dinvb{width:auto!important;min-height:40px;padding:0 16px;margin:0;flex:none}
 </style>
 </head>
 <body>
@@ -94,7 +95,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 56</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 57</small></span></div>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><b id="onlN">0</b></button><button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button></div>
@@ -484,6 +485,7 @@ html,body{overscroll-behavior-y:contain}
 .leg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin-top:10px}
 .leg span{display:flex;align-items:center;gap:6px}.leg i{width:22px;height:5px;border-radius:3px;display:inline-block}
 </style>
+<div class="modal" id="mInv"><div class="mbox" style="text-align:center"><h2>Invitation au duel</h2><p id="invTxt" style="font-size:18px;margin:10px 0 16px"></p><div class="acts"><button class="btn" type="button" id="invOk">Accepter</button><button class="btn sec" type="button" id="invNo">Refuser</button></div></div></div>
 <div class="modal" id="mOnl"><div class="mbox"><h2 id="onlT">En ligne</h2><div class="rk" id="onlList"></div><div class="acts"><button class="btn sec" type="button" id="onlClose">Fermer</button></div></div></div>
 <div class="modal" id="mName"><div class="mbox">
 <h2>Qui joue ?</h2>
@@ -665,8 +667,9 @@ function renderDuel(){
  duelStop();
  if(!SCRIPT_URL){$("duelBody").innerHTML=`<p class="empty">Le duel a besoin du classement en ligne.</p>`;return}
  const sv=duelSaved();
- $("duelBody").innerHTML=(sv?`<div class="dcard" style="border:2px solid var(--red)"><h3>Duel en cours</h3><p>Contre ${esc(sv.opp||"ton adversaire")}. Reprends là où tu t'étais arrêté. Attention : au bout de 2 minutes d'absence, le duel est annulé.</p><button class="btn" id="dRes">Reprendre le duel</button><button class="btn sec" id="dAb" style="margin-top:8px">Abandonner ce duel</button><p class="derr" id="dResErr"></p></div>`:"")+`<div class="dcard"><h3>Créer un duel</h3><p>Tu reçois un code à 4 chiffres à donner à ton adversaire.</p><button class="btn" id="dNew">Créer un duel</button></div><div class="dcard"><h3>Rejoindre un duel</h3><p>Tape le code donné par ton adversaire.</p><input id="dCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000"><button class="btn" id="dJoin">Rejoindre</button><p class="derr" id="dErr"></p></div><div class="dcard"><h3>Règles</h3><p>Les mêmes questions arrivent sur les deux téléphones, 20 secondes chacune. Le point va à celui qui donne la bonne réponse le plus vite (temps mesuré sur chaque téléphone, le réseau ne compte pas). Une manche = 10 questions. Le premier à gagner 2 manches remporte le duel.</p></div>`;
+ $("duelBody").innerHTML=(sv?`<div class="dcard" style="border:2px solid var(--red)"><h3>Duel en cours</h3><p>Contre ${esc(sv.opp||"ton adversaire")}. Reprends là où tu t'étais arrêté. Attention : au bout de 2 minutes d'absence, le duel est annulé.</p><button class="btn" id="dRes">Reprendre le duel</button><button class="btn sec" id="dAb" style="margin-top:8px">Abandonner ce duel</button><p class="derr" id="dResErr"></p></div>`:"")+`<div class="dcard dinvc"><h3>Défier un joueur en ligne</h3><p>Choisis un joueur : il reçoit ton invitation et peut accepter ou refuser.</p><div id="dOnl"></div></div><div class="dcard"><h3>Ou avec un code</h3><p>Crée un duel et donne le code à 4 chiffres à ton adversaire.</p><button class="btn sec" id="dNew">Créer un duel avec un code</button></div><div class="dcard"><h3>Rejoindre un duel</h3><p>Tape le code donné par ton adversaire.</p><input id="dCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000"><button class="btn" id="dJoin">Rejoindre</button><p class="derr" id="dErr"></p></div><div class="dcard"><h3>Règles</h3><p>Les mêmes questions arrivent sur les deux téléphones, 20 secondes chacune. Le point va à celui qui donne la bonne réponse le plus vite (temps mesuré sur chaque téléphone, le réseau ne compte pas). Une manche = 10 questions. Le premier à gagner 2 manches remporte le duel.</p></div>`;
  if(sv){$("dRes").onclick=async()=>{const b=$("dRes");b.disabled=true;b.textContent="Reprise…";try{if(!await duelResume()){renderDuel()}}catch(_){b.disabled=false;b.textContent="Reprendre le duel";$("dResErr").textContent="Connexion impossible. Réessaie."}};$("dAb").onclick=()=>{store.set("qp3_duel",null);renderDuel()}}
+ dOnlRender();onlPing();
  $("dNew").onclick=async()=>{const b=$("dNew");b.disabled=true;b.textContent="Création…";
   try{const d=await duelApi({action:"duel_new"});if(!d.ok)throw 0;duelLobby(d.room,d.seed)}catch(_){b.disabled=false;b.textContent="Créer un duel";$("dErr").textContent="Impossible de créer le duel. Vérifie ta connexion."}};
  $("dJoin").onclick=async()=>{const c=($("dCode").value||"").trim();if(!/^\d{4}$/.test(c)){$("dErr").textContent="Le code fait 4 chiffres.";return}
@@ -926,17 +929,65 @@ let CODE=store.get("qp3_code","");
 
 /* ---------- Joueurs en ligne ---------- */
 let onlData={n:0,list:[]},onlT=null;
-function onlPing(off){
- if(!SCRIPT_URL||!CODE||!UID||!me)return;
- const q=new URLSearchParams({code:CODE,action:"ping",id:UID,name:String(me.name||"").slice(0,20),cas:String(me.cas||"").slice(0,40)});if(off)q.set("off","1");
- if(off){try{fetch(SCRIPT_URL+"?"+q,{keepalive:true}).catch(()=>{})}catch(e){}return}
- fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return;onlData=d;$("onlN").textContent=d.n;$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender()}).catch(()=>{});
+let onlRep=null,invVu="",invCur=null;
+function onlPing(off,extra){
+ if(!SCRIPT_URL||!CODE||!UID||!me)return Promise.resolve(null);
+ const q=new URLSearchParams({code:CODE,action:"ping",id:UID,name:String(me.name||"").slice(0,20),cas:String(me.cas||"").slice(0,40),...(extra||{})});if(off)q.set("off","1");
+ if(off){try{fetch(SCRIPT_URL+"?"+q,{keepalive:true}).catch(()=>{})}catch(e){}return Promise.resolve(null)}
+ return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;$("onlN").textContent=d.n;$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
 }
 function onlRender(){
  $("onlT").textContent=onlData.n+" joueur"+(onlData.n>1?"s":"")+" en ligne";
  $("onlList").innerHTML=onlData.list.length?onlData.list.map(r=>`<div class="row${r.me?" mine":""}"><span class="r" style="color:#22c55e">●</span><span class="nm">${esc(r.name||"Joueur")}${r.me?" (toi)":""}${r.cas?`<small>${esc(r.cas)}</small>`:""}</span></div>`).join(""):`<p class="empty">Personne pour l'instant.</p>`;
 }
-function onlStart(){clearInterval(onlT);onlPing();onlT=setInterval(()=>{if(document.visibilityState==="visible")onlPing()},10000)}
+function dOnlRender(){
+ const box=$("dOnl");if(!box||DU)return;
+ const l=(onlData.list||[]).filter(r=>!r.me&&r.k);
+ box.innerHTML=l.length?`<div class="rk">`+l.map(r=>`<div class="row"><span class="r" style="color:#22c55e">●</span><span class="nm">${esc(r.name||"Joueur")}${r.cas?`<small>${esc(r.cas)}</small>`:""}</span><button class="btn dinvb" data-dinv="${esc(r.k)}" data-dn="${esc(r.name||"Joueur")}">Défier</button></div>`).join("")+`</div>`:`<p class="empty" style="padding:12px">Personne d'autre n'est en ligne pour l'instant.</p>`;
+ for(const b of box.querySelectorAll("[data-dinv]"))b.onclick=()=>duelInviter(b.dataset.dinv,b.dataset.dn);
+}
+async function duelInviter(k,nom){
+ const tok={stop:false};DU=tok;onlRep=null;
+ const ecran=(t,extra)=>{$("duelBody").innerHTML=`<div class="dcard" style="text-align:center"><h3>Invitation à ${esc(nom)}</h3>${t}</div>`+(extra||"")};
+ ecran(`<div class="dwait">Création du duel…</div>`);
+ let room,seed;
+ try{const d=await duelApi({action:"duel_new"});if(!d.ok)throw 0;room=d.room;seed=d.seed}catch(_){DU=null;ecran(`<p>Impossible de créer le duel. Vérifie ta connexion.</p>`,`<button class="btn sec" id="dBack" style="width:100%">Retour</button>`);$("dBack").onclick=()=>renderDuel();return}
+ if(tok.stop)return;
+ const d0=await onlPing(false,{inv:k,room});
+ if(!d0||!d0.sent){DU=null;ecran(`<p>${esc(nom)} n'est plus en ligne.</p>`,`<button class="btn sec" id="dBack" style="width:100%">Retour</button>`);$("dBack").onclick=()=>renderDuel();return}
+ ecran(`<div class="dwait">Invitation envoyée. En attente de la réponse de ${esc(nom)}…</div>`,`<button class="btn sec" id="dCancel" style="width:100%">Annuler l'invitation</button>`);
+ $("dCancel").onclick=()=>{tok.stop=true;onlPing(false,{invoff:k});DU=null;renderDuel()};
+ const t0=Date.now();let accepte=false;
+ while(!tok.stop){
+  await sleep(2000);if(tok.stop)return;
+  if(!accepte){await onlPing();if(tok.stop)return;
+   const r=onlRep;if(r&&r.room===room){onlRep=null;
+    if(!r.ok){DU=null;ecran(`<p style="font-size:18px"><b>${esc(nom)}</b> a refusé ton invitation.</p>`,`<button class="btn sec" id="dBack" style="width:100%">Retour</button>`);$("dBack").onclick=()=>renderDuel();return}
+    accepte=true;ecran(`<div class="dwait">${esc(nom)} a accepté ! Connexion au duel…</div>`)}}
+  try{const d=await duelApi({action:"duel_state",room});if(d.ok&&d.j2){if(tok.stop)return;duelStart(room,seed,1,d.p2);return}}catch(_){}
+  if(!accepte&&Date.now()-t0>60000){onlPing(false,{invoff:k});DU=null;ecran(`<p>Pas de réponse de ${esc(nom)}.</p>`,`<button class="btn sec" id="dBack" style="width:100%">Retour</button>`);$("dBack").onclick=()=>renderDuel();return}
+  if(accepte&&Date.now()-t0>120000){DU=null;ecran(`<p>Le duel n'a pas pu démarrer.</p>`,`<button class="btn sec" id="dBack" style="width:100%">Retour</button>`);$("dBack").onclick=()=>renderDuel();return}
+ }
+}
+function invLibre(){return !$("v-quiz").classList.contains("on")&&!DU&&!document.querySelector(".modal.on:not(#mInv)")&&$("lock").hidden}
+function invRecue(inv){
+ if(!inv){if(invCur&&$("mInv").classList.contains("on")){$("mInv").classList.remove("on")}invCur=null;return}
+ if(inv.room===invVu)return;
+ if($("mInv").classList.contains("on")){return}
+ if(!invLibre())return;
+ invCur=inv;$("invTxt").innerHTML=`<b>${esc(inv.n||"Un joueur")}</b> te défie en duel 1 contre 1 !`;$("mInv").classList.add("on");
+}
+async function invRepondre(ok){
+ const inv=invCur;$("mInv").classList.remove("on");if(!inv)return;invVu=inv.room;invCur=null;
+ await onlPing(false,{rep:inv.k,ok:ok?"1":"0"});
+ if(!ok)return;
+ renderDuel();show("duel");
+ try{const d=await duelApi({action:"duel_join",room:inv.room});
+  if(!d.ok){$("dErr").textContent="Ce duel n'est plus disponible.";return}
+  duelStart(inv.room,d.seed,2,d.p1)}catch(_){$("dErr").textContent="Connexion impossible. Réessaie."}
+}
+$("invOk").onclick=()=>invRepondre(true);$("invNo").onclick=()=>invRepondre(false);
+function onlStart(){clearInterval(onlT);onlPing();onlT=setInterval(()=>{if(document.visibilityState==="visible")onlPing()},5000)}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")onlStart();else{clearInterval(onlT);onlPing(true)}});
 window.addEventListener("pagehide",()=>onlPing(true));
 $("onlBtn").onclick=()=>{onlRender();$("mOnl").classList.add("on");onlPing()};
