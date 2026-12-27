@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 48</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 51</small></span></div>
 <button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play">Jouer</button><button role="tab" aria-selected="false" data-tab="rank">Classement</button></div>
@@ -462,7 +462,7 @@ html,body{overscroll-behavior-y:contain}
 <div class="modal" id="mName"><div class="mbox">
 <h2>Qui joue ?</h2>
 <p>Indique ton nom et ton prénom, puis choisis le pseudo qui s'affichera dans l'appli.</p>
-<form id="nameForm"><label class="fl" for="realIn">Nom et prénom <span>(jamais affiché dans l'appli)</span></label><input type="text" id="realIn" maxlength="60" placeholder="Ex. Dupont Jean" autocomplete="name"><label class="fl" for="nameIn">Pseudo <span>(affiché dans l'appli)</span></label><input type="text" id="nameIn" maxlength="20" placeholder="Ex. Caporal Jojo" autocomplete="nickname"><label class="fl" for="casIn">Caserne <span>(facultatif)</span></label><input type="text" id="casIn" maxlength="40" placeholder="Ex. CIS Centre" list="casList" autocomplete="off"><datalist id="casList"></datalist>
+<form id="nameForm"><label class="fl" for="realIn">Nom et prénom <span>(jamais affiché dans l'appli)</span></label><input type="text" id="realIn" maxlength="60" placeholder="Ex. Dupont Jean" autocomplete="name"><label class="fl" for="nameIn">Pseudo <span>(affiché dans l'appli)</span></label><input type="text" id="nameIn" maxlength="20" placeholder="Ex. Caporal Jojo" autocomplete="nickname"><label class="fl" for="casIn">Centre de secours <span>(obligatoire)</span></label><input type="text" id="casIn" maxlength="40" placeholder="Ex. CS Gerzat" list="casList" autocomplete="off"><datalist id="casList"></datalist>
 <div class="acts"><button class="btn" type="submit">Jouer avec ce pseudo</button><button class="btn sec" type="button" id="anonBtn">Rester anonyme</button></div></form>
 <p class="derr" id="nameErr" style="margin:8px 0 0"></p><p style="font-size:13px;margin:12px 0 0">Ton nom et ton prénom ne sont visibles que par Auto, dans le tableau des scores. En anonyme, ton pseudo n'apparaît pas non plus dans le classement. Tu peux tout modifier en touchant ton nom en haut à droite.</p>
 </div></div>
@@ -616,7 +616,7 @@ function end(){
  const st=stars(S.good,n),prev=prog[key],rec=!prev||S.score>prev.best;
  const wasLocked=S.mode==="lvl"&&S.l<5&&!isUnlocked(S.id,S.l+1);
  prog[key]={best:Math.max(S.score,prev?.best||0),stars:Math.max(st,prev?.stars||0),good:Math.max(S.good,prev?.good||0),n};
- store.set("qp3_prog",prog);pushScore();
+ store.set("qp3_prog",prog);store.set("qp3_last",Date.now());pushScore();
  const unl=wasLocked&&isUnlocked(S.id,S.l+1);
  const msg=S.good===n?"Sans faute, chapeau !":st>=2?"Excellent travail !":st===1?"Niveau validé !":"Encore un effort !";
  const name=S.mode==="bonus"?`Série bonus · ${TH[S.id]} · Niveau ${S.l}`:S.mode==="lvl"?`${TH[S.id]} · Niveau ${S.l}`:S.mode==="man"?"Manœuvres incendie":"Défi Chrono";
@@ -711,14 +711,15 @@ async function duelAnswered(ok,secs){
  S.i++;ask();
 }
 function duelEnd(){
- clearInterval(timerId);store.set("qp3_duel",null);const m=DU.manches,win=m[0]>m[1];
+ clearInterval(timerId);store.set("qp3_last",Date.now());pushScore();store.set("qp3_duel",null);const m=DU.manches,win=m[0]>m[1];
  $("v-end").innerHTML=`<div class="res"><p>Duel contre ${oppName()}</p><div class="sc">${m[0]} – ${m[1]}</div><h2>${win?"Victoire !":m[0]===m[1]?"Égalité":"Défaite…"}</h2><p>${win?"Bravo, tu remportes le duel.":"Retente ta chance avec une revanche !"}</p><div class="acts"><button class="btn" id="dAgain">Nouveau duel</button><button class="btn sec" id="backT">Accueil</button></div></div>`;
  DU=null;show("end");
  $("dAgain").onclick=()=>{renderDuel();show("duel")};$("backT").onclick=()=>{renderHome();show("home")};
 }
 function endSurv(){
  const n=S.good,t=Math.round(S.tt),prev=prog.surv,better=!prev||n>prev.best||(n===prev.best&&n>0&&t<prev.t);
- if(better&&n>0){prog.surv={best:n,t};store.set("qp3_prog",prog);pushScore()}
+ if(better&&n>0){prog.surv={best:n,t};store.set("qp3_prog",prog)}
+ store.set("qp3_last",Date.now());pushScore();
  const msg=n>=30?"Légendaire !":n>=20?"Impressionnant !":n>=10?"Belle série !":n>=5?"Pas mal !":"Ça arrive, retente ta chance !";
  const rec=prog.surv?`Ton record : ${prog.surv.best} d'affilée en ${prog.surv.t} s`:"";
  $("v-end").innerHTML=`<div class="res survres"><p>Mort subite</p><div class="sc">${n}</div><p>bonne${n>1?"s":""} réponse${n>1?"s":""} d'affilée · ${t} s</p><h2>${msg}</h2>${better&&n>0&&prev?`<div class="unl">Nouveau record !</div>`:""}<p style="margin-top:8px">${rec}</p><div class="acts"><button class="btn" id="again">Rejouer</button><button class="btn sec" id="seeRank">Classement</button><button class="btn sec" id="backT">Accueil</button></div></div>`+
@@ -748,7 +749,7 @@ let SAISON=null,rows=[],rankState=SCRIPT_URL?"loading":"off",rankTimer=null;
 function pushScore(){
  if(!SCRIPT_URL||!me)return;
  const t=totals();
- const body={code:CODE,saison:SAISON,id:UID,name:me.anon?"":String(me.name).slice(0,20),real:String(me.real||"").slice(0,60),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat"),surv:prog.surv?.best||0,survT:prog.surv?.t||0};
+ const body={code:CODE,saison:SAISON,id:UID,name:me.anon?"":String(me.name).slice(0,20),real:String(me.real||"").slice(0,60),anon:!!me.anon,cas:String(me.cas||"").trim().slice(0,40),pts:t.p,stars:t.s,conc:prog.conc?.best||0,defi:defiDone()?prog.defi.best:0,defiW:defiDone()?WK:(prog.defi?.w||""),inc:tp("inc"),sec:tp("sec"),risk:tp("risk"),org:tp("org"),mat:tp("mat"),surv:prog.surv?.best||0,survT:prog.surv?.t||0,last:+store.get("qp3_last",0)||0};
  fetch(SCRIPT_URL,{method:"POST",body:JSON.stringify(body)}).then(()=>loadRank()).catch(()=>{});
 }
 function loadRank(){
@@ -761,7 +762,9 @@ const ckey=c=>{let k=String(c||"").toLowerCase().normalize("NFD").replace(/[\u03
  const pre=["c i s","c s p","c p i","c s","centre d incendie et de secours","centre de secours principal","centre de premiere intervention","centre de secours","caserne","sdis","cis","csp","cpi","cs","de","du","des","d"];
  let ok=true;while(ok){ok=false;for(const x of pre){if(k.startsWith(x+" ")&&k.length>x.length+1){k=k.slice(x.length+1).trim();ok=true}}}
  return k};
-function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);if(!kk)continue;const g=m.get(kk)||{name:c,pts:0,n:0,me:false,v:{}};g.pts+=+r.pts||0;g.n++;if(r.mine)g.me=true;g.v[c]=(g.v[c]||0)+1;m.set(kk,g)}return[...m.values()].map(g=>{g.name=Object.entries(g.v).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0][0];return g})}
+const LP=t=>{t=+t||0;if(!t)return"";const d=new Date(t);return"dernière partie le "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
+const LPs=t=>{const x=LP(t);return x?" · "+x:""};
+function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);if(!kk)continue;const g=m.get(kk)||{name:c,pts:0,n:0,me:false,v:{}};g.pts+=+r.pts||0;g.n++;g.last=Math.max(g.last||0,+r.last||0);if(r.mine)g.me=true;g.v[c]=(g.v[c]||0)+1;m.set(kk,g)}return[...m.values()].map(g=>{g.name=Object.entries(g.v).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0][0];return g})}
 function renderRank(){
  $("rkFilter").innerHTML=RF.map(([v,n])=>`<button data-rf="${v}" aria-pressed="${v===rankFilter}">${n}</button>`).join("");
  if(rankState==="off"){$("rkBody").innerHTML=`<p class="empty">Le classement n'est pas encore configuré. Ta progression reste enregistrée sur cet appareil.</p>`;return}
@@ -773,7 +776,7 @@ function renderRank(){
   $("rkInfo").textContent=list.length+" caserne"+(list.length>1?"s":"");
   if(!list.length){$("rkBody").innerHTML=`<p class="empty">Aucune caserne renseignée pour l'instant. Ajoute la tienne en touchant ton nom en haut à droite.</p>`;return}
   const nm=g=>esc(g.name),pt=g=>g.pts.toLocaleString("fr-FR");
-  $("rkBody").innerHTML=podium(list,nm,pt)+`<div class="rk">`+list.map((g,i)=>`<div class="row${g.me?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(g)}<small>${g.n} joueur${g.n>1?"s":""}</small></span><span class="pt">${pt(g)}</span></div>`).join("")+`</div>`;return}
+  $("rkBody").innerHTML=podium(list,nm,pt)+`<div class="rk">`+list.map((g,i)=>`<div class="row${g.me?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(g)}<small>${g.n} joueur${g.n>1?"s":""}${LPs(g.last)}</small></span><span class="pt">${pt(g)}</span></div>`).join("")+`</div>`;return}
  if(rankFilter==="surv"){
   const list=rows.filter(r=>(+r.surv||0)>0).sort((a,b)=>(+b.surv||0)-(+a.surv||0)||(+a.survT||0)-(+b.survT||0));
   $("rkInfo").textContent=list.length+" joueur"+(list.length>1?"s":"")+" · départage au temps";
@@ -781,7 +784,7 @@ function renderRank(){
   const nm=r=>r.anon||!r.name?"Pompier anonyme":esc(r.name);
   const t3=list.slice(0,3),o=[t3[1],t3[0],t3[2]];
   let h=`<div class="podium">${o.map((r,i)=>r?`<div class="pd p${[2,1,3][i]}"><div class="md">${[2,1,3][i]}</div><div class="nm">${nm(r)}</div><div class="pt">${r.surv} d'affilée</div></div>`:"<div></div>").join("")}</div><div class="rk">`;
-  h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${+r.survT||0} s</small></span><span class="pt">${r.surv}</span></div>`).join("");
+  h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${+r.survT||0} s${LPs(r.last)}</small></span><span class="pt">${r.surv}</span></div>`).join("");
   $("rkBody").innerHTML=h+"</div>";fillCasList();return}
  if(rankFilter==="moi"){
   const t=totals(),c=prog.conc?.best||0,sv=prog.surv||{};
@@ -805,7 +808,7 @@ function renderRank(){
  const nm=r=>r.anon||!r.name?"Pompier anonyme":esc(r.name);
  const pts=r=>(+r[f]||0).toLocaleString("fr-FR");
  let h=podium(list,nm,pts)+`<div class="rk">`;
- h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${f==="conc"?"meilleur score":(+r.stars||0)+" étoiles"}</small></span><span class="pt">${pts(r)}</span></div>`).join("");
+ h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${f==="conc"?"meilleur score":(+r.stars||0)+" étoiles"}${LPs(r.last)}</small></span><span class="pt">${pts(r)}</span></div>`).join("");
  $("rkBody").innerHTML=h+"</div>";
  fillCasList();
 }
@@ -835,7 +838,7 @@ $("duelBtn").onclick=()=>{if(D){renderDuel();show("duel")}};
 setInterval(()=>{const g=$("duelBtn")?.querySelector(".go");if(g)g.textContent=duelSaved()?"Reprendre":"Défier"},2000);
 
 $("meBtn").onclick=()=>{$("realIn").value=me?.real||"";$("nameIn").value=me?.name||"";$("nameErr").textContent="";$("casIn").value=me?.cas||"";fillCasList();$("mName").classList.add("on");($("realIn").value?$("nameIn"):$("realIn")).focus()};
-const lireMe=()=>{const r=$("realIn").value.trim().replace(/\s+/g," ").slice(0,60),v=$("nameIn").value.trim().slice(0,20);if(r.length<3||!/\s/.test(r)){$("nameErr").textContent="Indique ton nom et ton prénom.";$("realIn").focus();return null}if(!v){$("nameErr").textContent="Choisis un pseudo.";$("nameIn").focus();return null}$("nameErr").textContent="";return{r,v}};
+const lireMe=()=>{const r=$("realIn").value.trim().replace(/\s+/g," ").slice(0,60),v=$("nameIn").value.trim().slice(0,20);if(r.length<3||!/\s/.test(r)){$("nameErr").textContent="Indique ton nom et ton prénom.";$("realIn").focus();return null}if(!v){$("nameErr").textContent="Choisis un pseudo.";$("nameIn").focus();return null}if($("casIn").value.trim().length<2){$("nameErr").textContent="Indique ton centre de secours.";$("casIn").focus();return null}$("nameErr").textContent="";return{r,v}};
 $("nameForm").onsubmit=e=>{e.preventDefault();const x=lireMe();if(!x)return;me={name:x.v,real:x.r,anon:false,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
 $("anonBtn").onclick=()=>{const x=lireMe();if(!x)return;me={name:x.v,real:x.r,anon:true,cas:$("casIn").value.trim().slice(0,40)};store.set("qp3_me",me);renderMe();$("mName").classList.remove("on");pushScore()};
 document.addEventListener("keydown",e=>{
@@ -889,7 +892,7 @@ if(!STANDALONE&&!ADMIN){
  window.matchMedia("(display-mode: standalone)").addEventListener?.("change",e=>{if(e.matches)location.reload()});
 }
 let CODE=store.get("qp3_code","");
-function startApp(){renderMe();if(!me||!me.real)$("meBtn").click();initDB()}
+function startApp(){renderMe();const manque=me?[!String(me.real||"").trim()&&"nom et prénom",!String(me.name||"").trim()&&"pseudo",!String(me.cas||"").trim()&&"centre de secours"].filter(Boolean):null;if(!me||manque.length){$("meBtn").click();if(me){$("nameErr").textContent="Complète ta fiche pour continuer : "+manque.join(", ")+".";$(!String(me.real||"").trim()?"realIn":!String(me.name||"").trim()?"nameIn":"casIn").focus()}}initDB()}
 function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textContent=msg;setTimeout(()=>$("lkIn").focus(),200)}
 async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
 $("lkForm").onsubmit=async e=>{e.preventDefault();const c=$("lkIn").value.trim();const er=$("lkErr");if(!c){$("lkIn").focus();return}
