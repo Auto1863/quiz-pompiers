@@ -122,6 +122,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 #onlList .row{gap:8px}
 .gt .beat{display:block;margin-top:4px;font-size:12px;font-weight:800;color:#ffd400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;background:none;padding:0;border:0}
 .gt .beat i,.gt .beat em{display:none}
+.chrc{align-self:flex-end;font-size:10.5px;color:var(--mut);margin:-3px 4px 2px 0}
+.chst.jeu{color:#d9680f}.enjeu{color:#d9680f;font-weight:700}
+@keyframes chblink{0%,100%{box-shadow:0 0 0 0 rgba(215,25,32,.8)}50%{box-shadow:0 0 0 8px rgba(215,25,32,0)}}
+@keyframes chflash{0%,100%{opacity:1}50%{opacity:.35}}
+body.chnew #onlBtn{animation:chblink 1s ease-in-out infinite;background:#d71920}
+#chUnT:not([hidden]){animation:chflash 1s ease-in-out infinite}
+#chToast{animation:chblink 1s ease-in-out 4}
+#mAdm .row .nm small{white-space:normal}
 </style>
 </head>
 <body>
@@ -163,7 +171,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 68</small></span>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 69</small></span>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><b class="chun" id="chUnT" hidden>0</b></button></div>
 <div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
 </div></header>
@@ -554,6 +562,7 @@ html,body{overscroll-behavior-y:contain}
 .leg span{display:flex;align-items:center;gap:6px}.leg i{width:22px;height:5px;border-radius:3px;display:inline-block}
 </style>
 <div class="modal" id="mInv"><div class="mbox" style="text-align:center"><h2>Invitation au duel</h2><p id="invTxt" style="font-size:18px;margin:10px 0 16px"></p><div class="acts"><button class="btn" type="button" id="invOk">Accepter</button><button class="btn sec" type="button" id="invNo">Refuser</button></div></div></div>
+<div class="modal" id="mAdm"><div class="mbox" style="max-height:86vh;display:flex;flex-direction:column"><div class="chh"><h2 id="adT">Inscrits</h2><button class="btn sec" type="button" id="adClose">Fermer</button></div><p class="chnote">Visible uniquement avec le code administrateur.</p><div class="rk" id="adList" style="overflow-y:auto"></div></div></div>
 <div class="modal" id="mChat"><div class="mbox chbox"><div class="chh"><div><h2 id="chT">Discussion</h2><span class="chst" id="chSt"></span></div><button class="btn sec" type="button" id="chClose">Fermer</button></div><p class="chnote">Messages non enregistrés : tout s'efface quand tu fermes la discussion.</p><div class="chlist" id="chList"></div><form id="chForm" class="chform"><input id="chIn" maxlength="300" autocomplete="off" placeholder="Ton message…" enterkeyhint="send"><button class="btn" type="submit">Envoyer</button></form></div></div>
 <div id="chToast" hidden></div>
 <div class="modal" id="mOnl"><div class="mbox"><h2 id="onlT">En ligne</h2><div class="rk" id="onlList"></div><div class="acts"><button class="btn sec" type="button" id="onlClose">Fermer</button></div></div></div>
@@ -1024,13 +1033,13 @@ let onlData={n:0,list:[]},onlT=null;
 let onlRep=null,invVu="",invCur=null;
 function onlPing(off,extra){
  if(!SCRIPT_URL||!CODE||!UID||!me)return Promise.resolve(null);
- const q=new URLSearchParams({code:CODE,action:"ping",id:UID,name:String(me.name||"").slice(0,20),cas:String(me.cas||"").slice(0,40),...(extra||{})});if(off)q.set("off","1");
+ const q=new URLSearchParams({code:CODE,action:"ping",id:UID,name:String(me.name||"").slice(0,20),cas:String(me.cas||"").slice(0,40),st:($("v-quiz").classList.contains("on")||(typeof DU!=="undefined"&&DU))?"jeu":"",...(extra||{})});if(off)q.set("off","1");
  if(off){try{fetch(SCRIPT_URL+"?"+q,{keepalive:true}).catch(()=>{})}catch(e){}return Promise.resolve(null)}
- return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;{const o=(d.list||[]).filter(r=>!r.me).length,tx=o?o+" personne"+(o>1?"s":"")+" en ligne":"Personne en ligne";$("onlN").textContent=o+" personne"+(o>1?"s":"")+" en ligne";const bd=$("duelOnl");bd.querySelector("span").textContent=tx;bd.classList.toggle("on",o>0);$("onlBtn").classList.toggle("zero",!o);}$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;if(d.msgs)chRecv(d.msgs);chStatus();invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
+ return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;{const o=(d.list||[]).filter(r=>!r.me).length,tx=o?o+" personne"+(o>1?"s":"")+" en ligne":"Personne en ligne";$("onlN").textContent=o+" personne"+(o>1?"s":"")+" en ligne";const bd=$("duelOnl");bd.querySelector("span").textContent=tx;bd.classList.toggle("on",o>0);$("onlBtn").classList.toggle("zero",!o);}$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;if(d.msgs)chRecv(d.msgs);if(d.rcpt)chRcpt(d.rcpt);chStatus();chSeen();invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
 }
 function onlRender(){
  const ls=(onlData.list||[]).filter(r=>!r.me);$("onlT").textContent=ls.length?ls.length+" autre"+(ls.length>1?"s":"")+" joueur"+(ls.length>1?"s":"")+" en ligne":"Personne d'autre en ligne";
- $("onlList").innerHTML=ls.length?ls.map(r=>`<div class="row${r.me?" mine":""}"><span class="r" style="color:#22c55e">●</span><span class="nm">${esc(r.name||"Joueur")}${r.me?" (toi)":""}${r.cas?`<small>${esc(r.cas)}</small>`:""}</span>${r.k?`<button class="btn chb" data-chat="${esc(r.k)}" data-cn="${esc(r.name||"Joueur")}">💬 Discuter${CH[r.k]&&CH[r.k].un?` <b class="chun">${CH[r.k].un}</b>`:""}</button>`:""}</div>`).join(""):`<p class="empty">Reviens un peu plus tard pour défier quelqu'un.</p>`;
+ $("onlList").innerHTML=ls.length?ls.map(r=>`<div class="row${r.me?" mine":""}"><span class="r" style="color:#22c55e">●</span><span class="nm">${esc(r.name||"Joueur")}${r.me?" (toi)":""}<small>${r.cas?esc(r.cas):""}${r.st==="jeu"?`${r.cas?" · ":""}<b class="enjeu">🎮 en partie</b>`:""}</small></span>${r.k?`<button class="btn chb" data-chat="${esc(r.k)}" data-cn="${esc(r.name||"Joueur")}">💬 Discuter${CH[r.k]&&CH[r.k].un?` <b class="chun">${CH[r.k].un}</b>`:""}</button>`:""}</div>`).join(""):`<p class="empty">Reviens un peu plus tard pour défier quelqu'un.</p>`;
  for(const b of $("onlList").querySelectorAll("[data-chat]"))b.onclick=()=>chOpen(b.dataset.chat,b.dataset.cn);
 }
 function dOnlRender(){
@@ -1086,17 +1095,19 @@ const CH={};let chCur=null;
 function chTotalUn(){return Object.values(CH).reduce((a,c)=>a+(c.un||0),0)}
 function chBadge(){const n=chTotalUn(),b=$("chUnT");b.textContent=n;b.hidden=!n}
 function chRecv(list){
- for(const m of list){const c=CH[m.k]=CH[m.k]||{name:m.n,msgs:[],un:0};c.name=m.n||c.name;c.msgs.push({me:false,x:m.x,t:m.t});
+ for(const m of list){const c=CH[m.k]=CH[m.k]||{name:m.n,msgs:[],un:0};c.name=m.n||c.name;c.msgs.push({me:false,x:m.x,t:m.t,id:m.id,vu:false});
   if(chCur===m.k&&$("mChat").classList.contains("on"))chRender();else{c.un=(c.un||0)+1;chToast(m.k,c.name,m.x)}}
  chBadge();if($("mOnl").classList.contains("on"))onlRender();
 }
-function chToast(k,n,x){const t=$("chToast");t.innerHTML=`<b>💬 ${esc(n)}</b><span>${esc(x)}</span>`;t.hidden=false;t.onclick=()=>{t.hidden=true;chOpen(k,n)};clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,6000)}
-function chOpen(k,n){$("mOnl").classList.remove("on");const c=CH[k]=CH[k]||{name:n,msgs:[],un:0};c.un=0;chCur=k;$("chT").textContent=c.name||n;chRender();chStatus();$("mChat").classList.add("on");chBadge();setTimeout(()=>$("chIn").focus(),50)}
-function chRender(){const c=CH[chCur];if(!c)return;const box=$("chList");box.innerHTML=c.msgs.length?c.msgs.map(m=>m.sys?`<p class="chsys">${esc(m.x)}</p>`:`<div class="chm${m.me?" me":""}">${esc(m.x)}</div>`).join(""):`<p class="chsys">Écris ton premier message.</p>`;box.scrollTop=box.scrollHeight}
-function chStatus(){if(!chCur||!$("mChat").classList.contains("on"))return;const on=(onlData.list||[]).some(r=>r.k===chCur);$("chSt").textContent=on?"● en ligne":"○ n'est plus en ligne";$("chSt").className="chst"+(on?" on":"")}
+function chToast(k,n,x){document.body.classList.add('chnew');clearTimeout(window._chb);window._chb=setTimeout(()=>document.body.classList.remove('chnew'),8000);const t=$("chToast");t.innerHTML=`<b>💬 ${esc(n)}</b><span>${esc(x)}</span>`;t.hidden=false;t.onclick=()=>{t.hidden=true;chOpen(k,n)};clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,6000)}
+function chOpen(k,n){$("mOnl").classList.remove("on");const c=CH[k]=CH[k]||{name:n,msgs:[],un:0};c.un=0;chCur=k;$("chT").textContent=c.name||n;chRender();chStatus();$("mChat").classList.add("on");chBadge();chSeen();setTimeout(()=>$("chIn").focus(),50)}
+function chRender(){const c=CH[chCur];if(!c)return;const box=$("chList");box.innerHTML=c.msgs.length?c.msgs.map(m=>m.sys?`<p class="chsys">${esc(m.x)}</p>`:`<div class="chm${m.me?" me":""}">${esc(m.x)}</div>${m.me?`<small class="chrc">${({s:"Envoi…",e:"Envoyé",d:"Distribué",v:"✓ Vu",x:"Non distribué"})[m.st]||""}</small>`:""}`).join(""):`<p class="chsys">Écris ton premier message.</p>`;box.scrollTop=box.scrollHeight}
+function chStatus(){if(!chCur||!$("mChat").classList.contains("on"))return;const on=(onlData.list||[]).some(r=>r.k===chCur);const r=(onlData.list||[]).find(x=>x.k===chCur),jeu=r&&r.st==="jeu";$("chSt").textContent=on?(jeu?"● en ligne · 🎮 en pleine partie":"● en ligne · disponible"):"○ n'est plus en ligne";$("chSt").className="chst"+(on?" on":"")+(jeu?" jeu":"")}
+function chRcpt(list){const rang={s:0,e:1,d:2,v:3};let chg=false;for(const r of list){const c=CH[r.k];if(!c)continue;const m=c.msgs.find(x=>x.me&&x.id===r.id);if(m&&(rang[r.st]||0)>(rang[m.st]||0)){m.st=r.st;chg=true}}if(chg&&$("mChat").classList.contains("on"))chRender()}
+function chSeen(){if(!chCur||!$("mChat").classList.contains("on")||document.visibilityState!=="visible")return;const c=CH[chCur];if(!c)return;const ids=c.msgs.filter(m=>!m.me&&!m.vu&&m.id).map(m=>{m.vu=true;return m.id});if(ids.length)onlPing(false,{to:chCur,seen:ids.join(",")})}
 function chClose(){if(chCur)delete CH[chCur];chCur=null;$("mChat").classList.remove("on");chBadge()}
-$("chForm").onsubmit=async e=>{e.preventDefault();const x=$("chIn").value.trim().slice(0,300);if(!x||!chCur)return;$("chIn").value="";const k=chCur,c=CH[k];c.msgs.push({me:true,x,t:Date.now()});chRender();
- const d=await onlPing(false,{to:k,msg:x});if(!d||!d.msent){c.msgs.push({sys:true,x:"Message non distribué : la personne n'est plus en ligne."});if(chCur===k)chRender()}};
+$("chForm").onsubmit=async e=>{e.preventDefault();const x=$("chIn").value.trim().slice(0,300);if(!x||!chCur)return;$("chIn").value="";const k=chCur,c=CH[k];const mid=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);const mm={me:true,x,t:Date.now(),id:mid,st:"s"};c.msgs.push(mm);chRender();
+ const d=await onlPing(false,{to:k,msg:x,mid});if(!d||!d.msent){mm.st="x";c.msgs.push({sys:true,x:"Message non distribué : la personne n'est plus en ligne."})}else if(mm.st==="s")mm.st="e";if(chCur===k)chRender()};
 $("chClose").onclick=chClose;
 function onlStart(){clearInterval(onlT);onlPing();onlT=setInterval(()=>{if(document.visibilityState==="visible")onlPing()},3000)}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")onlStart();else{clearInterval(onlT);onlPing(true)}});
@@ -1108,6 +1119,17 @@ $("mOnl").addEventListener("click",e=>{if(e.target.id==="mOnl")$("mOnl").classLi
 /* En-tête : le casque et le titre remontent, les onglets restent fixés en haut */
 function hdrStick(){const h=document.querySelector("header.top"),t=h&&h.querySelector(".tabs.t3");if(!h||!t)return;h.style.top=-(t.offsetTop-8)+"px"}
 window.addEventListener("resize",hdrStick);window.addEventListener("load",hdrStick);setTimeout(hdrStick,300);
+/* Raccourci secret : 5 appuis sur le casque = liste des inscrits (code administrateur) */
+(()=>{let n=0,t0=0;const lg=document.querySelector(".hlogo");if(!lg)return;lg.addEventListener("click",async()=>{const now=Date.now();if(now-t0>2500)n=0;t0=now;n++;if(n<5)return;n=0;
+ let code=store.get("qp3_admin","")||"";if(!code){code=(prompt("Code administrateur :")||"").trim();if(!code)return}
+ try{const d=await fetch(SCRIPT_URL+"?action=inscrits&code="+encodeURIComponent(code)).then(r=>r.json());
+  if(!d.ok){store.set("qp3_admin","");alert("Code administrateur incorrect.");return}
+  store.set("qp3_admin",code);
+  const f=t=>t?new Date(t).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}):"–";
+  $("adT").textContent=d.total+" inscrit"+(d.total>1?"s":"");
+  $("adList").innerHTML=d.list.map((r,i)=>`<div class="row"><span class="r">${i+1}</span><span class="nm">${esc(r.real||"(nom non renseigné)")}<small>${esc(r.name||"sans pseudo")}${r.cas?" · "+esc(r.cas):""} · inscrit ${f(r.ins)} · vu ${f(r.last)}</small></span></div>`).join("");
+  $("mAdm").classList.add("on")}catch(_){alert("Connexion impossible.")}});
+ $("adClose").onclick=()=>$("mAdm").classList.remove("on");})();
 function startApp(){setTimeout(onlStart,800);if(me&&me.anon){me.anon=false;store.set("qp3_me",me)}renderMe();const manque=me?[!String(me.real||"").trim()&&"nom et prénom",!String(me.name||"").trim()&&"pseudo",!String(me.cas||"").trim()&&"centre de secours"].filter(Boolean):null;if(!me||manque.length){openMe();if(me){$("nameErr").textContent="Complète ta fiche pour continuer : "+manque.join(", ")+".";$(!String(me.real||"").trim()?"realIn":!String(me.name||"").trim()?"nameIn":"casIn").focus()}}initDB()}
 function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textContent=msg;setTimeout(()=>$("lkIn").focus(),200)}
 async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
@@ -1142,7 +1164,7 @@ fetch("questions.json").then(r=>r.json()).then(d=>{D=d;renderHome()}).catch(()=>
     if(occupe()){enAttente=true;return}location.reload()}}catch(_){}
  }
  window.addEventListener("load",()=>setTimeout(verifier,1500));
- setInterval(()=>{if(document.visibilityState==="visible")verifier()},60000);
+ setInterval(()=>{if(document.visibilityState==="visible")verifier()},30000);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")verifier()});
  window.addEventListener("pageshow",()=>verifier());
  setInterval(()=>{if(enAttente&&!occupe())location.reload()},3000);
