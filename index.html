@@ -131,6 +131,14 @@ body.chnew #onlBtn{animation:chblink 1s ease-in-out infinite;background:#d71920}
 #chToast{animation:chblink 1s ease-in-out 4}
 #mAdm .row .nm small{white-space:normal}
 .dispo{color:#16a34a;font-weight:700}
+/* Fenêtres : la liste défile, pas la page derrière */
+.modal{overscroll-behavior:contain}
+.modal .mbox{overscroll-behavior:contain}
+#mAdm .mbox{max-height:86vh;display:flex;flex-direction:column}
+#adList,#onlList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#mOnl .mbox{max-height:86vh;display:flex;flex-direction:column}
+html.mlock,html.mlock body{overflow:hidden!important;overscroll-behavior:none}
+html.mlock body{position:fixed;left:0;right:0;width:100%}
 </style>
 </head>
 <body>
@@ -172,7 +180,7 @@ body.chnew #onlBtn{animation:chblink 1s ease-in-out infinite;background:#d71920}
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top tf"><div class="wrap">
-<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 71</small></span>
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 72</small></span>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span><b class="chun" id="chUnT" hidden>0</b></button></div>
 <div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
 </div></header>
@@ -1131,6 +1139,10 @@ window.addEventListener("resize",hdrStick);window.addEventListener("load",hdrSti
   $("adList").innerHTML=d.list.map((r,i)=>`<div class="row"><span class="r">${i+1}</span><span class="nm">${esc(r.real||"(nom non renseigné)")}<small>${esc(r.name||"sans pseudo")}${r.cas?" · "+esc(r.cas):""} · inscrit ${f(r.ins)} · vu ${f(r.last)}</small></span></div>`).join("");
   $("mAdm").classList.add("on")}catch(_){alert("Connexion impossible.")}});
  $("adClose").onclick=()=>$("mAdm").classList.remove("on");$("mAdm").addEventListener("click",e=>{if(e.target.id==="mAdm")$("mAdm").classList.remove("on")});})();
+/* Bloque le défilement de la page quand une fenêtre est ouverte */
+(()=>{let y=0,on=false;const maj=()=>{const o=!!document.querySelector(".modal.on");if(o===on)return;on=o;const b=document.body;
+ if(o){y=window.scrollY;b.style.top=-y+"px";document.documentElement.classList.add("mlock")}else{document.documentElement.classList.remove("mlock");b.style.top="";window.scrollTo(0,y)}};
+ new MutationObserver(maj).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});})();
 function startApp(){setTimeout(onlStart,800);if(me&&me.anon){me.anon=false;store.set("qp3_me",me)}renderMe();const manque=me?[!String(me.real||"").trim()&&"nom et prénom",!String(me.name||"").trim()&&"pseudo",!String(me.cas||"").trim()&&"centre de secours"].filter(Boolean):null;if(!me||manque.length){openMe();if(me){$("nameErr").textContent="Complète ta fiche pour continuer : "+manque.join(", ")+".";$(!String(me.real||"").trim()?"realIn":!String(me.name||"").trim()?"nameIn":"casIn").focus()}}initDB()}
 function askCode(msg){const l=$("lock");l.hidden=false;if(msg)$("lkMsg").textContent=msg;setTimeout(()=>$("lkIn").focus(),200)}
 async function checkCode(c){const r=await fetch(SCRIPT_URL+"?action=check&code="+encodeURIComponent(c)).then(r=>r.json());return !!r.ok}
