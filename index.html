@@ -62,6 +62,45 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 .dgo{position:relative;flex:none;display:inline-flex}
 .dbadge{position:absolute;top:-9px;right:-9px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#22c55e;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;border:2px solid #0b2a4a;font-variant-numeric:tabular-nums}
 .dbadge[hidden]{display:none}
+
+/* ---------- Lueur de feu (V63) ---------- */
+.top.tf{background:radial-gradient(ellipse 70% 60% at 50% 18%,rgba(255,120,30,.5),rgba(215,25,32,.22) 45%,transparent 72%),#121316}
+.top.tf::after{content:"";display:block;height:5px;background:linear-gradient(90deg,#d71920,#ff7a1a,#d71920)}
+.top.tf .wrap{padding-top:14px;padding-bottom:12px}
+.hc{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hlogo{width:76px;height:76px;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.htt{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;line-height:1.05;margin-top:8px;display:block}
+.htt small{display:block;font-family:inherit;font-size:12px;font-weight:600;opacity:.75;margin-top:3px;letter-spacing:.2px}
+.hc .onl{margin:8px 0 0;min-height:30px;font-size:12.5px;padding:0 12px}
+.tabs.t3{display:grid;grid-template-columns:1fr 1.15fr 1.2fr;gap:6px;margin-top:12px}
+.tabs.t3>button{min-height:40px;height:40px;font-size:14px;padding:0 6px;border-radius:10px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.tabs.t3 .tpr{background:linear-gradient(135deg,#b3131a,#d71920)!important;color:#fff;border:0;gap:6px;font-weight:700;margin:0}
+.tabs.t3 .tpr i{width:22px;height:22px;border-radius:50%;background:#fff;color:#d71920;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;flex:none}
+.gtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:132px;padding:10px 9px;border-radius:12px;color:#fff;text-align:left;border:0;margin:0;width:100%}
+.gt h3{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;line-height:1.02;margin:3px 0 0;color:#fff}
+.gt small{font-size:11.5px;line-height:1.25;opacity:.85;color:#fff}
+.gt .gtag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px;background:#ffd400;color:#16181c;white-space:nowrap}
+.gt .gtag.w{background:#fff;color:#c8102e}
+.gt .grec{margin-top:auto;font-size:12.5px;font-weight:800;color:#fff}
+.gchrono{background:#16181c}.gsurv{background:linear-gradient(160deg,#b3131a,#e4572e)}.gduel{background:linear-gradient(135deg,#0b2a4a,#0b4f8a)}
+.gonl{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#cbd5e1;margin-top:4px;line-height:1.2}
+.gonl i{flex:none;width:8px;height:8px;border-radius:50%;background:#94a3b8}
+.gonl.on{color:#86efac}.gonl.on i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.3)}
+#themes.grid2{grid-template-columns:repeat(3,1fr);gap:8px}
+#themes .tc2{background:linear-gradient(150deg,var(--tc),var(--tc2,var(--tc)));color:#fff;border:0;border-radius:12px;padding:10px 9px;min-height:118px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#themes .tc2::before{display:none}
+#themes .tc2 .ti{background:rgba(255,255,255,.2)!important;width:38px;height:38px;border-radius:10px}
+#themes .tc2 .ti svg{width:24px;height:24px}
+#themes .tc2 .tn{color:#fff;font-size:15px;line-height:1.1}
+#themes .tc2 .ts{color:rgba(255,255,255,.92);font-weight:700;font-size:12px;margin-top:auto}
+#themes .tc2 .pb{background:rgba(255,255,255,.3)}#themes .tc2 .pb i{background:#ffd400}
+@media (max-width:360px){.gt h3{font-size:18px}.tabs.t3>button{font-size:13px}}
+.rkl{display:flex;align-items:center;gap:10px;margin:4px 0 10px;padding:8px 12px;border-radius:12px;background:var(--rc);color:#fff}
+.rkl .rki{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.18)}
+.rkl b{display:block;font-size:16px}.rkl small{display:block;font-size:12px;opacity:.85}
+#themes [data-thm=inc]{--tc2:#e4572e}#themes [data-thm=sec]{--tc2:#1d74c2}#themes [data-thm=risk]{--tc2:#f0a020}#themes [data-thm=org]{--tc2:#3a4a70}#themes [data-thm=mat]{--tc2:#5e8a3f}#themes [data-man]{--tc2:#1d74c2}
+.onl.zero i{background:#94a3b8;box-shadow:none}
 </style>
 </head>
 <body>
@@ -102,12 +141,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 </div></div>
 <div id="gArrow" hidden><div class="ga-txt" id="gaTxt"></div><div class="ga-arr" id="gaArr">↓</div></div>
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
-<header class="top"><div class="wrap">
-<div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 62</small></span></div>
-<button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><b id="onlN">0</b></button><button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
-</div>
-<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button></div>
+<header class="top tf"><div class="wrap">
+<div class="hc"><img src="icon-192.png" alt="" class="hlogo" width="76" height="76"><span class="lt htt">Quiz Pompiers<small>Fait par Auto · Version 63</small></span>
+<button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><span id="onlN">0 personne en ligne</span></button></div>
+<div class="tabs t3" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button><button class="me tpr" id="meBtn" aria-label="Mon profil"><i id="meAv">?</i><span>Mon profil</span><span id="meName" hidden>Joueur</span></button></div>
 </div></header>
 
 <style>
@@ -306,7 +343,17 @@ html,body{overscroll-behavior-y:contain}
 </style>
 <main class="wrap">
 <section class="view on" id="v-home">
-<div class="hh2"><img src="icon-512.png" alt="Casque de sapeur-pompier"><div class="hx"><h1>Quiz Pompiers</h1><p>Entraîne-toi et grimpe au classement de ta caserne.</p><div class="xp2"><span><b id="xpPts">0</b> points</span><span><b id="xpStars">0</b> / 75 étoiles</span></div><div class="bar2"><i id="xpBar"></i></div></div></div>
+<div hidden><b id="xpPts">0</b><b id="xpStars">0</b><i id="xpBar"></i></div>
+
+
+
+<section class="zone zj"><button type="button" class="zback" data-zback="1">← Accueil</button><div class="zh" data-zone="jeux" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg><div><h2>Jeux</h2><p>Avec classement entre joueurs</p></div><span class="zgo" aria-hidden="true">›</span></div>
+<div class="gtiles"><button class="gt gchrono" id="concBtn"><span class="gtag">20 questions</span><h3>Défi Chrono</h3><small>20 s par question</small><span class="beat" id="topConc" hidden></span><b class="grec" id="bestConc"></b><b class="go" hidden>Jouer</b></button><button class="gt gsurv" id="survBtn"><span class="gtag w">1 erreur = fini</span><h3>Mort subite</h3><small>De plus en plus dur</small><span class="beat" id="topSurv" hidden></span><b class="grec" id="survRec"></b></button><button class="gt gduel" id="duelBtn"><span class="gtag">À deux</span><h3>Duel</h3><small>1 contre 1</small><span class="gonl" id="duelOnl"><i></i><span>Personne en ligne</span></span><b class="grec">⚔ <span class="go">Défier</span></b></button></div>
+</section>
+<section class="zone zr"><button type="button" class="zback" data-zback="1">← Accueil</button><div class="zh" data-zone="rev" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg><div><h2>Révision</h2><p>À ton rythme · points pour ta caserne</p></div><span class="zgo" aria-hidden="true">›</span></div>
+<p class="zrot">Nouvelles questions dans <b data-cd="fn"></b></p>
+<div class="grid2" id="themes"><p class="load">Chargement des questions…</p></div>
+</section>
 
 
 <details class="how2" id="how"><summary>ⓘ Comment ça marche ?</summary>
@@ -328,16 +375,6 @@ html,body{overscroll-behavior-y:contain}
 <li><b>Ne comptent pas</b> : le Duel, les séries bonus, et la Mort subite dans les points (elle a son propre classement). Les thèmes n'ont pas de classement entre joueurs : chacun suit sa progression dans « Ma progression », visible par lui seul.</li>
 <li><b>Ce qui s'affiche</b> : ton pseudo et ta caserne. Ton nom et ton prénom ne sont jamais affichés : seul Auto les voit. Touche ton nom en haut à droite pour modifier.</li>
 </ul></details>
-<section class="zone zj"><button type="button" class="zback" data-zback="1">← Accueil</button><div class="zh" data-zone="jeux" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9 18h6"/></svg><div><h2>Jeux</h2><p>Affronte les autres joueurs · avec classement</p></div><span class="zgo" aria-hidden="true">›</span></div>
-<div class="duo"><button class="conc" id="concBtn"><small class="tag2">20 questions</small><h3>Défi Chrono</h3><small>Au hasard, niveaux 3 à 5, tous thèmes</small><small>20 secondes par question</small><span class="beat" id="topConc"></span><small id="bestConc"></small><b class="go"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="22" cy="25" r="15"/><path d="M18 5h8M22 5v5M22 25V16"/><path d="M22 25l6 4" stroke="#d71920"/></svg>Jouer</b></button><button class="surv2" id="survBtn"><small class="tag2">Une erreur = fini</small><h3>Mort subite</h3><small>Questions au hasard, de plus en plus dures</small><small>20 secondes par question</small><span class="beat" id="topSurv"></span><small id="survRec"></small><b class="go">Jouer</b></button></div>
-<button class="duelc" id="duelBtn"><span><small class="tag2">À deux</small><h3>Duel 1 contre 1</h3><small>Mêmes questions en même temps, la bonne réponse la plus rapide marque. 2 manches gagnantes.</small></span><span class="dgo"><b class="go">Défier</b><span class="dbadge" id="duelOnl" hidden></span></span></button>
-</section>
-<section class="zone zr"><button type="button" class="zback" data-zback="1">← Accueil</button><div class="zh" data-zone="rev" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z"/></svg><div><h2>Révision par thème</h2><p>À ton rythme · 5 niveaux par thème · tes points comptent pour ta caserne</p></div><span class="zgo" aria-hidden="true">›</span></div>
-<p class="zrot">Nouvelles questions dans <b data-cd="fn"></b></p>
-<div class="grid2" id="themes"><p class="load">Chargement des questions…</p></div>
-</section>
-
-
 <div class="foot">Questions de révision rédigées à partir des notions de base (PSC/PSE, GDO/GTO, organisation des SDIS). En cas de doute, le référentiel de ton SDIS fait foi.</div>
 </section>
 
@@ -594,11 +631,11 @@ function renderHome(){
  if(!D)return;
  const t=totals();$("xpPts").textContent=t.p.toLocaleString("fr-FR");$("xpStars").textContent=t.s;$("xpBar").style.width=(t.s/75*100)+"%";
  $("themes").innerHTML=Object.keys(TH).map(id=>{let s=0;for(let l=1;l<=5;l++)s+=prog[k(id,l)]?.stars||0;
-  const nv=[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length;return `<button class="tc2" data-thm="${id}" style="--tc:${TC[id]}"><span class="ti">${ICO(id,28)}</span><span class="tn">${TH[id]}</span><span class="ts">${s}/15 étoiles · ${nv}/5 niveaux</span><span class="pb"><i style="width:${s/15*100}%"></i></span>`}).join("")+(()=>{const pm=prog["inc-man"];const st=pm?.stars||0;return `<button class="tc2" data-man="1" style="--tc:#0b4f8a"><span class="ti" style="background:#0b4f8a"><svg viewBox="0 0 64 48" width="34" height="26" fill="none" stroke-width="2.2"><rect x="2" y="24" width="22" height="14" rx="1" stroke="#fff"/><path d="M24 31h12" stroke="#60a5fa" stroke-width="3.5"/><rect x="36" y="27" width="8" height="8" stroke="#fff"/><path d="M44 29c8-4 10-14 16-22M44 33c8 0 12 2 18 2" stroke="#ef4444"/></svg></span><span class="tn">Manœuvres incendie</span><span class="ts">${st}/3 étoiles · ${D.man?D.man.length:0} questions</span><span class="pb"><i style="width:${st/3*100}%"></i></span></button>`})();
+  const nv=[1,2,3,4,5].filter(l=>prog[k(id,l)]?.stars).length;return `<button class="tc2" data-thm="${id}" style="--tc:${TC[id]}"><span class="ti">${ICO(id,28)}</span><span class="tn">${({inc:"Incendie",sec:"Secourisme",risk:"Risques",org:"Organisation",mat:"Matériel"})[id]||TH[id]}</span><span class="ts">${s}/15 ★</span><span class="pb"><i style="width:${s/15*100}%"></i></span>`}).join("")+(()=>{const pm=prog["inc-man"];const st=pm?.stars||0;return `<button class="tc2" data-man="1" style="--tc:#0b4f8a"><span class="ti" style="background:#0b4f8a"><svg viewBox="0 0 64 48" width="34" height="26" fill="none" stroke-width="2.2"><rect x="2" y="24" width="22" height="14" rx="1" stroke="#fff"/><path d="M24 31h12" stroke="#60a5fa" stroke-width="3.5"/><rect x="36" y="27" width="8" height="8" stroke="#fff"/><path d="M44 29c8-4 10-14 16-22M44 33c8 0 12 2 18 2" stroke="#ef4444"/></svg></span><span class="tn">Manœuvres</span><span class="ts">${st}/3 ★</span><span class="pb"><i style="width:${st/3*100}%"></i></span></button>`})();
  $("howRot").textContent="Prochain renouvellement : "+fnNext.toLocaleDateString("fr-FR",{day:"numeric",month:"long"})+".";
- $("survRec").textContent=prog.surv?`Ton record : ${prog.surv.best} d'affilée (${prog.surv.t} s)`:"Pas encore de record";
+ $("survRec").textContent=prog.surv?`♥ ${prog.surv.best} d'affilée`:"Pas de record";
  updTop();
- const c=prog.conc?.best;$("bestConc").textContent=c?"Ton record : "+c.toLocaleString("fr-FR")+" pts":"Pas encore de record";
+ const c=prog.conc?.best;$("bestConc").textContent=c?"⏱ "+c.toLocaleString("fr-FR")+" pts":"Pas de record";
  tickCd();
 }
 function renderTheme(id){
@@ -816,6 +853,7 @@ const ckey=c=>{let k=String(c||"").toLowerCase().normalize("NFD").replace(/[\u03
 const LP=t=>{t=+t||0;if(!t)return"";const d=new Date(t);return"dernière partie le "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")};
 const LPs=t=>{const x=LP(t);return x?" · "+x:""};
 function casernes(){const m=new Map();for(const r of rows){const c=String(r.cas||"").trim();if(!c)continue;const kk=ckey(c);if(!kk)continue;const g=m.get(kk)||{name:c,pts:0,n:0,me:false,v:{}};g.pts+=+r.pts||0;g.n++;g.last=Math.max(g.last||0,+r.last||0);if(r.mine)g.me=true;g.v[c]=(g.v[c]||0)+1;m.set(kk,g)}return[...m.values()].map(g=>{g.name=Object.entries(g.v).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length)[0][0];return g})}
+function rkLabel(v){const x=RKI[v]||{},n=(RF.find(r=>r[0]===v)||[,""])[1];return n?`<div class="rkl" style="--rc:${x.c||"#555"}"><span class="rki">${x.i||""}</span><span><b>Classement ${n}</b><small>${x.s||""}</small></span></div>`:""}
 function renderRank(){
  $("rkFilter").innerHTML=RF.map(([v,n])=>{const x=RKI[v]||{};return `<button data-rf="${v}" aria-pressed="${v===rankFilter}" style="--rc:${x.c||"#555"}"><span class="rki">${x.i||""}</span><span class="rkt"><b>${n}</b><small>${x.s||""}</small></span></button>`}).join("");
  if(rankState==="off"){$("rkBody").innerHTML=`<p class="empty">Le classement n'est pas encore configuré. Ta progression reste enregistrée sur cet appareil.</p>`;return}
@@ -827,14 +865,14 @@ function renderRank(){
   $("rkInfo").textContent=list.length+" caserne"+(list.length>1?"s":"");
   if(!list.length){$("rkBody").innerHTML=`<p class="empty">Aucune caserne renseignée pour l'instant. Ajoute la tienne en touchant ton nom en haut à droite.</p>`;return}
   const nm=g=>esc(g.name),pt=g=>g.pts.toLocaleString("fr-FR");
-  $("rkBody").innerHTML=podium(list,nm,pt)+`<div class="rk">`+list.map((g,i)=>`<div class="row${g.me?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(g)}<small>${g.n} joueur${g.n>1?"s":""}${LPs(g.last)}</small></span><span class="pt">${pt(g)}</span></div>`).join("")+`</div>`;return}
+  $("rkBody").innerHTML=podium(list,nm,pt)+rkLabel("cas")+`<div class="rk">`+list.map((g,i)=>`<div class="row${g.me?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(g)}<small>${g.n} joueur${g.n>1?"s":""}${LPs(g.last)}</small></span><span class="pt">${pt(g)}</span></div>`).join("")+`</div>`;return}
  if(rankFilter==="surv"){
   const list=rows.filter(r=>(+r.surv||0)>0).sort((a,b)=>(+b.surv||0)-(+a.surv||0)||(+a.survT||0)-(+b.survT||0));
   $("rkInfo").textContent=list.length+" joueur"+(list.length>1?"s":"")+" · départage au temps";
   if(!list.length){$("rkBody").innerHTML=`<p class="empty">Personne n'a encore joué à la Mort subite. Lance-toi !</p>`;return}
   const nm=r=>r.anon||!r.name?"Pompier anonyme":esc(r.name);
   const t3=list.slice(0,3),o=[t3[1],t3[0],t3[2]];
-  let h=`<div class="podium">${o.map((r,i)=>r?`<div class="pd p${[2,1,3][i]}"><div class="md">${[2,1,3][i]}</div><div class="nm">${nm(r)}</div><div class="pt">${r.surv} d'affilée</div></div>`:"<div></div>").join("")}</div><div class="rk">`;
+  let h=`<div class="podium">${o.map((r,i)=>r?`<div class="pd p${[2,1,3][i]}"><div class="md">${[2,1,3][i]}</div><div class="nm">${nm(r)}</div><div class="pt">${r.surv} d'affilée</div></div>`:"<div></div>").join("")}</div>`+rkLabel("surv")+`<div class="rk">`;
   h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${+r.survT||0} s${LPs(r.last)}</small></span><span class="pt">${r.surv}</span></div>`).join("");
   $("rkBody").innerHTML=h+"</div>";fillCasList();return}
  if(rankFilter==="moi"){
@@ -858,7 +896,7 @@ function renderRank(){
  if(!list.length){$("rkBody").innerHTML=`<p class="empty">Personne n'a encore de score ici. Joue une partie pour ouvrir le classement !</p>`;return}
  const nm=r=>r.anon||!r.name?"Pompier anonyme":esc(r.name);
  const pts=r=>(+r[f]||0).toLocaleString("fr-FR");
- let h=podium(list,nm,pts)+`<div class="rk">`;
+ let h=podium(list,nm,pts)+rkLabel(f)+`<div class="rk">`;
  h+=list.slice(0,100).map((r,i)=>`<div class="row${r.mine?" mine":""}"><span class="r">${i+1}</span><span class="nm">${nm(r)}${r.mine?" (toi)":""}<small>${r.cas?esc(r.cas)+" · ":""}${f==="conc"?"meilleur score":(+r.stars||0)+" étoiles"}${LPs(r.last)}</small></span><span class="pt">${pts(r)}</span></div>`).join("");
  $("rkBody").innerHTML=h+"</div>";
  fillCasList();
@@ -950,7 +988,7 @@ function onlPing(off,extra){
  if(!SCRIPT_URL||!CODE||!UID||!me)return Promise.resolve(null);
  const q=new URLSearchParams({code:CODE,action:"ping",id:UID,name:String(me.name||"").slice(0,20),cas:String(me.cas||"").slice(0,40),...(extra||{})});if(off)q.set("off","1");
  if(off){try{fetch(SCRIPT_URL+"?"+q,{keepalive:true}).catch(()=>{})}catch(e){}return Promise.resolve(null)}
- return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;{const o=(d.list||[]).filter(r=>!r.me).length,bd=$("duelOnl");$("onlN").textContent=o;bd.hidden=!o;bd.textContent=o;bd.title=o+" joueur"+(o>1?"s":"")+" à défier";}$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
+ return fetch(SCRIPT_URL+"?"+q).then(r=>r.json()).then(d=>{if(typeof d.n!=="number")return d;onlData=d;{const o=(d.list||[]).filter(r=>!r.me).length,tx=o?o+" personne"+(o>1?"s":"")+" en ligne":"Personne en ligne";$("onlN").textContent=o+" personne"+(o>1?"s":"")+" en ligne";const bd=$("duelOnl");bd.querySelector("span").textContent=tx;bd.classList.toggle("on",o>0);$("onlBtn").classList.toggle("zero",!o);}$("onlBtn").hidden=false;if($("mOnl").classList.contains("on"))onlRender();if(d.rep)onlRep=d.rep;invRecue(d.inv||null);dOnlRender();return d}).catch(()=>null);
 }
 function onlRender(){
  const ls=(onlData.list||[]).filter(r=>!r.me);$("onlT").textContent=ls.length?ls.length+" autre"+(ls.length>1?"s":"")+" joueur"+(ls.length>1?"s":"")+" en ligne":"Personne d'autre en ligne";
