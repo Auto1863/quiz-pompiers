@@ -101,7 +101,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--vis);outline-of
 <div id="ptr" aria-hidden="true"><span class="ptr-ic">↻</span><span class="ptr-tx" id="ptrTx">Tire pour actualiser</span></div>
 <header class="top"><div class="wrap">
 <div class="tb">
-<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 58</small></span></div>
+<div class="logo"><img src="icon-192.png" alt="" width="42" height="42" style="border-radius:10px;flex:none"><span class="lt">Quiz Pompiers<small>Fait par Auto · Version 59</small></span></div>
 <button class="onl" id="onlBtn" aria-label="Joueurs en ligne" hidden><i></i><b id="onlN">0</b></button><button class="me" id="meBtn" aria-label="Changer de pseudo"><i id="meAv">?</i><span id="meName">Joueur</span></button>
 </div>
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="play"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Accueil</button><button role="tab" aria-selected="false" data-tab="rank"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Classement</button></div>
@@ -995,7 +995,7 @@ async function invRepondre(ok){
   duelStart(inv.room,d.seed,2,d.p1)}catch(_){$("dErr").textContent="Connexion impossible. Réessaie."}
 }
 $("invOk").onclick=()=>invRepondre(true);$("invNo").onclick=()=>invRepondre(false);
-function onlStart(){clearInterval(onlT);onlPing();onlT=setInterval(()=>{if(document.visibilityState==="visible")onlPing()},5000)}
+function onlStart(){clearInterval(onlT);onlPing();onlT=setInterval(()=>{if(document.visibilityState==="visible")onlPing()},3000)}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")onlStart();else{clearInterval(onlT);onlPing(true)}});
 window.addEventListener("pagehide",()=>onlPing(true));
 $("onlBtn").onclick=()=>{onlRender();$("mOnl").classList.add("on");onlPing()};
