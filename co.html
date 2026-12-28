@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mémo intox CO</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ec,#101113);--card:light-dark(#fff,#1b1c1f);--ink:light-dark(#16181b,#f2f2f2);--mut:light-dark(#6b6f76,#9b9fa6);--line:light-dark(#e6e1d9,#2b2d31)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:0 0 40px}
+.hd{background:var(--card);padding:16px 16px 16px;border-radius:0 0 24px 24px;border-top:6px solid #dc2626;box-shadow:0 2px 0 var(--line)}
+.hd .t{display:flex;justify-content:space-between;align-items:center}.hd h1{margin:0;font-size:19px}.hd .tag{font-size:11px;font-weight:800;color:#fff;background:#dc2626;border-radius:999px;padding:3px 9px}
+.rd{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:8px 12px}
+.rd:focus-within{border-color:#f59e0b}
+.rd label{font-size:12px;font-weight:800;color:var(--mut);line-height:1.2;width:76px}
+.rd input{flex:1;min-width:0;border:0;background:transparent;color:#dc2626;font-size:46px;font-weight:900;text-align:right;outline:none;font-variant-numeric:tabular-nums}
+.rd input::placeholder{color:var(--line)}.rd span{font-size:18px;font-weight:800;color:var(--mut)}
+.qk{display:flex;gap:6px;margin-top:10px}.qk button{flex:1;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:8px 0;font-weight:800;font-size:13.5px;min-width:0}
+.sec{padding:14px 14px 0}
+/* tuiles résumé */
+.tl{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+.tl div{background:var(--card);border-radius:16px;padding:10px;min-height:86px;display:flex;flex-direction:column;justify-content:space-between}
+.tl small{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px}
+.tl b{font-size:26px;font-weight:900;line-height:1.05}.tl em{font-style:normal;font-size:13px;font-weight:800;line-height:1.2}
+.tl .ok{color:#16a34a}.tl .ko{color:#dc2626}
+/* thermomètre */
+.th{background:var(--card);border-radius:20px;padding:14px 12px 14px 8px;margin-top:10px}
+.th h2{margin:0 0 4px 6px;font-size:15px}.th p.s{margin:0 0 10px 6px;color:var(--mut);font-size:12.5px}
+.sc{position:relative;padding-left:44px;margin-left:4px}
+.ar{position:absolute;left:0;top:18px;bottom:4px;width:26px;border-radius:0 0 13px 13px;background:linear-gradient(to top,#22c55e 0%,#facc15 25%,#fb923c 45%,#ef4444 65%,#991b1b 100%)}
+.ar:before{content:"";position:absolute;left:-9px;top:-18px;border:22px solid transparent;border-bottom:18px solid #991b1b;border-top:0}
+.lb{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 10px;border-radius:12px;font-size:15px;position:relative}
+.lb b{width:98px;flex:none;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb.on{background:light-dark(#fff1c2,#3a3115);font-weight:800}.lb.on b{color:#dc2626}
+.lb .pl{margin-left:auto;background:var(--ink);color:var(--card);font-weight:900;font-size:12.5px;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.zn{font-size:10.5px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--mut);padding:8px 10px 4px;border-top:2px dashed var(--line);margin-top:4px}
+.mk{position:absolute;left:-10px;width:0;height:0;border:9px solid transparent;border-left:14px solid var(--ink);transform:translateY(-50%);transition:top .25s}
+.cm{background:var(--card);border-radius:20px;padding:14px;margin-top:10px}.cm h2{margin:0;font-size:15px}.s2{margin:2px 0 10px;color:var(--mut);font-size:12.5px}
+.lad{position:relative;padding-left:22px}.lad:before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:4px;border-radius:2px;background:linear-gradient(to bottom,#22c55e,#facc15,#ef4444)}
+.st{position:relative;display:flex;align-items:center;gap:10px;padding:7px 10px;margin:5px 0;border-radius:12px;background:var(--bg);font-size:14px}
+.st:before{content:"";position:absolute;left:-19px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--mut)}
+.st .ic{font-size:19px;width:26px;text-align:center;flex:none!important}.st span{flex:1;text-align:left}.st b{font-weight:900;white-space:nowrap}
+.st.me{background:#dc2626;color:#fff;box-shadow:0 4px 12px rgba(220,38,38,.3)}.st.me:before{border-color:#dc2626;background:#fff}
+.st.me small{display:block;font-size:12px;font-weight:700;opacity:.9}
+.lad .hint{color:var(--mut);font-size:13px;padding:6px 10px}
+details{background:var(--card);border-radius:16px;padding:12px 14px;margin:10px 14px 0}summary{font-weight:900;cursor:pointer}
+details p,details li{font-size:14px;line-height:1.45}details ul{padding-left:18px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}td,th{padding:7px 4px;border-top:1px solid var(--line);text-align:left}th{font-size:11px;color:var(--mut);text-transform:uppercase;border-top:0}
+.lb>span:not(.pl){flex:1;min-width:0}.lb .pl{flex:none}
+.app .hd .t{display:none}.app .hd{border-top:0;border-radius:16px;box-shadow:none;padding-top:4px}.app main{padding-bottom:8px}@media(max-width:420px){.lb .pl{display:none}}@media(max-width:360px){.lb b{width:84px}.tl b{font-size:21px}}.app .tl b{font-size:21px}.app .tl{padding:10px 8px}
+.src{color:var(--mut);font-size:12px;line-height:1.45;margin:14px 18px 0}
+</style></head><body><script>if(/[?&]app/.test(location.search))document.documentElement.classList.add("app")</script><main>
+<div class="hd"><div class="t"><h1>🫁 Mémo intox CO</h1><span class="tag">VSAV</span></div>
+<div class="rd"><label for="v">Lecture du détecteur</label><input id="v" type="tel" inputmode="numeric" autocomplete="off" pattern="[0-9]*" maxlength="5" placeholder="0"><span>ppm</span></div>
+</div>
+
+<div class="sec"><div class="tl">
+<div><small>CO dans le sang</small><b id="tH">—</b><em id="tHs">HbCO estimée</em></div>
+<div><small>Comparé à</small><b id="tC" style="font-size:24px">—</b><em id="tCs"></em></div>
+<div><small>ARI</small><b id="tA">—</b><em id="tAs">VME 50 ppm</em></div>
+</div>
+
+<div class="th"><h2>Signes selon le CO dans l'air</h2><p class="s">D'après le schéma du livret VSAV</p><div class="sc" id="sc"><div class="ar"></div></div></div>
+
+<div class="cm"><h2>Où se situe ta lecture ?</h2><p class="s2">CO dans le sang, du plus faible au plus fort</p><div id="lad" class="lad"></div></div></div>
+
+<details><summary>Quand parler d'intoxication ?</summary><table><tr><th></th><th>Avec signes</th><th>Sans signe</th></tr><tr><td><b>Non-fumeur</b></td><td>plus de 3 %</td><td>plus de 6 %</td></tr><tr><td><b>Fumeur</b></td><td>plus de 6 %</td><td>plus de 10 %</td></tr></table><p style="color:var(--mut);font-size:12.5px">Valeurs de sang mesurées à l'hôpital (ARS Île-de-France) ; le % calculé depuis le détecteur reste une estimation.</p></details>
+<details><summary>Consignes VSAV</summary><ul><li>Déposer avant le départ les appareils non ATEX (téléphone, appel sélectif…).</li><li>Ne pas stationner l'engin à l'adresse.</li><li>Détecteur CO en marche avant d'entrer ; ne pas sonner, ne pas utiliser l'interphone, ne pas allumer la lumière.</li><li>Évacuer dès que le détecteur sonne, regrouper les occupants (PRV).</li><li>Aérer, limiter l'engagement au strict nécessaire ; ARI impératif pour l'engin pompe (VME du CO : 50 ppm).</li><li>Soustraire la victime de l'atmosphère toxique, bilan et gestes à distance, transmettre le bilan.</li><li>Identifier la source pour les renforts adaptés (VIRT, CU RCH) ; si elle n'est pas trouvée, refermer les ouvrants après évacuation pour l'équipe RCH.</li><li>Faire contrôler les SP intervenants avant le retour au CIS.</li><li>Fiche de signalement remplie par le CDG, transmise au CODIS pour l'ARS.</li></ul></details>
+<details><summary>C'est quoi, ppm et HbCO ?</summary><p><b>ppm</b> : la quantité de CO dans l'air affichée par le détecteur (100 ppm = 100 litres de CO pour 1 million de litres d'air).</p><p><b>HbCO</b> : la part du sang qui transporte du CO au lieu de l'oxygène.</p><p><b>Calcul</b> : formule du SDIS 63, 0,15 × ppm = % HbCO, jusqu'à 100 ppm ; au-delà, lecture de la courbe du livret (plus juste à forte dose).</p></details>
+<p class="src">Sources : Livret opérationnel VSAV en intervention, SDIS 63, v2 (2020), p. 38-39 ; fiches PSE 07AC08 et 07PR12 ; INRS Biotox (non-fumeur) ; EMC (fumeur) ; ARS Île-de-France (seuils d'intoxication). Valeurs au-delà de 100 ppm lues sur la courbe du livret (approchées).</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const L=[[10000,"Décès"],[1000,"Coma en 1 heure"],[500,"Vomissements, syncope"],[200,"Fatigue, nausée"],[100,"Mal de tête"],[30,"Perception lumineuse"]];
+const AB=[[0,0],[50,7.5],[100,14.5],[150,20.5],[200,26],[250,31.5],[300,36.5],[350,40.5],[400,44.5],[450,47.5],[500,50]];
+const hb=p=>{if(p<=100)return .15*p;for(let i=1;i<AB.length;i++)if(p<=AB[i][0]){const a=AB[i-1],b=AB[i];return a[1]+(b[1]-a[1])*(p-a[0])/(b[0]-a[0])}return null};
+const fr=(x,d=0)=>x.toLocaleString("fr-FR",{maximumFractionDigits:d});
+const sc=$("sc"),ROWS=[...L,[0,"Pas de signe"]];
+let h0="";ROWS.forEach((r,i)=>{if(i===0)h0+=`<div class="zn" style="border-top:0;margin-top:0">Intoxication aiguë · incapacité à se déplacer</div>`;if(i===3)h0+=`<div class="zn">Intoxication chronique · ne pas confondre avec une indigestion</div>`;if(i===6)h0+=`<div class="zn">En dessous de 30 ppm</div>`;h0+=`<div class="lb" data-i="${i}"><b>${r[0]?(r[0]>=1000?fr(r[0]):r[0])+" ppm":"< 30 ppm"}</b><span>${r[1]}</span></div>`});
+sc.insertAdjacentHTML("beforeend",h0);
+const mk=document.createElement("div");mk.className="mk";mk.hidden=true;sc.appendChild(mk);
+const cy=i=>{const e=sc.querySelector(`.lb[data-i="${i}"]`);return e.offsetTop+e.offsetHeight/2};
+function ypos(p){const v=[10000,1000,500,200,100,30,10];const P=Math.max(10,Math.min(10000,p));for(let i=0;i<v.length-1;i++)if(P<=v[i]&&P>=v[i+1]){const t=(Math.log10(v[i])-Math.log10(P))/(Math.log10(v[i])-Math.log10(v[i+1]));const y1=cy(i),y2=i+1<=6?cy(Math.min(i+1,6)):y1;return y1+(y2-y1)*t}return cy(6)}
+function draw(){const s=$("v").value.replace(/\D/g,"").slice(0,5);$("v").value=s;const p=+s||0;
+ sc.querySelectorAll(".lb").forEach(e=>{e.classList.remove("on");const q=e.querySelector(".pl");if(q)q.remove()});
+ if(!s){mk.hidden=true;["tH","tC","tA"].forEach(i=>{$(i).textContent="—";$(i).className=""});$("tCs").textContent="";lad(null,0);return}
+ let k=L.findIndex(r=>p>=r[0]);if(k<0)k=6;const row=sc.querySelector(`.lb[data-i="${k}"]`);row.classList.add("on");row.insertAdjacentHTML("beforeend",`<span class="pl">◀ ${fr(p)} ppm</span>`);
+ mk.hidden=false;mk.style.top=ypos(p)+"px";
+ const h=hb(p);$("tH").textContent=h==null?"> 50 %":"≈ "+fr(h,h<10?1:0)+" %";
+ const c=h==null||h>10?["Plus","qu'un fumeur"]:h>=5?["Fumeur","5 à 10 %"]:h>=1.5?["Entre","non-fumeur et fumeur"]:["Non-fumeur","moins de 1,5 %"];
+ $("tC").textContent=c[0];$("tCs").textContent=c[1];
+ const ari=p>=50;$("tA").textContent=ari?"OUI":"non";$("tA").className=ari?"ko":"ok";$("tAs").textContent=ari?"au-dessus de 50 ppm":"sous 50 ppm";
+lad(h,p)}
+function lad(h,p){const R=[[0.75,"🫁","Non-fumeur","< 1,5 %"],[7.5,"🚬","Fumeur","5 à 10 %"]];
+ const row=r=>`<div class="st"><span class="ic">${r[1]}</span><span>${r[2]}</span><b>${r[3]}</b></div>`;
+ if(!p){$("lad").innerHTML=R.map(row).join("")+`<div class="hint">Tape une valeur pour te placer sur l'échelle.</div>`;return}
+ const v=h==null?99:h,big=v>10;let H="",done=false;const me=`<div class="st me"><span class="ic">📟</span><span>Ta lecture<small>${fr(p)} ppm dans l'air${big?" · plus qu'un fumeur : intoxication certaine":""}</small></span><b>${h==null?"> 50 %":"≈ "+fr(h,h<10?1:0)+" %"}</b></div>`;
+ R.forEach(r=>{if(!done&&v<r[0]){H+=me;done=true}H+=row(r)});if(!done)H+=me;$("lad").innerHTML=H}
+$("v").addEventListener("input",draw);document.querySelector(".rd").addEventListener("click",()=>$("v").focus());draw();
+</script></body></html>
