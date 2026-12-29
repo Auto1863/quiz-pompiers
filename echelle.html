@@ -207,7 +207,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 </g></g>
 </svg></div>
 <div class="qp"><span class="qtag" id="qtag">Monte l'échelle · Étage 0/10</span><p class="qt" id="qt">Prêt ?</p><div id="qc"></div></div>
-<div class="ov" id="ovS"><div class="card"><h1>🪜 Monte l'échelle !</h1><p>Sauve le plus de victimes possible avant la fin du chrono. Chaque immeuble fait de 5 à 10 étages.</p>
+<div class="ov" id="ovS"><div class="card"><h1>🪜 Monte l'échelle !</h1><p>Sauve le plus de victimes possible avant la fin du chrono. La victime peut être à n'importe quel étage, du 4ᵉ au 10ᵉ.</p>
 <ul><li><span>✅</span><em>Bonne réponse : tu montes d'un barreau</em></li><li><span>❌</span><em>Mauvaise réponse : tu redescends de 2</em></li><li><span>⏱️</span><em>90 secondes au départ</em></li><li><span>🙋</span><em>Victime sauvée : <b>+15 secondes</b> et une nouvelle victime t'attend</em></li></ul>
 <p class="rec" id="recS"></p><button class="go" id="bS">C'est parti !</button></div></div>
 <div class="ov" id="ovE" hidden><div class="card"><h2 id="eT"></h2><div class="big" id="eS"></div><p id="eD"></p><p class="rec" id="eR"></p><div id="eE"></div><button class="go" id="bA">Rejouer</button></div></div>
@@ -219,17 +219,17 @@ function layout(){pos()}
 let LH=336,LA=10.29,BI=0;
 (function(){const sv=$("sv");sv.querySelectorAll("g.wl,g.wd").forEach(g=>{const y=+g.querySelector("rect").getAttribute("y");g.dataset.r=Math.round((370-y)/36)});
 sv.querySelectorAll('rect[x="186"][height="2"]').forEach(r=>{r.dataset.k=Math.round((364-+r.getAttribute("y"))/36)});
+sv.querySelectorAll('g[data-r="8"]').forEach(g=>{const c=g.cloneNode(true);delete c.dataset.r;c.dataset.x=1;c.setAttribute("transform","translate(0 -36)");g.parentNode.insertBefore(c,g.nextSibling)});
 sv.querySelectorAll("g.wvic,g.wfire,g.smk,g.fire,circle.halo,#vic,g.bub").forEach(el=>{const w=document.createElementNS("http://www.w3.org/2000/svg","g");w.setAttribute("class","top");el.parentNode.insertBefore(w,el);w.appendChild(el)})})();
-function setH(K){N=K;const d=(10-K)*36,sv=$("sv");sv.querySelectorAll(".top").forEach(g=>g.setAttribute("transform","translate(0 "+d+")"));
- $("fac").setAttribute("y",26+d);$("fac").setAttribute("height",374-d);$("fac2").setAttribute("y",28+d);$("fac2").setAttribute("height",372-d);
- sv.querySelectorAll("g[data-r]").forEach(g=>g.style.display=+g.dataset.r>=K-1?"none":"");
- sv.querySelectorAll("rect[data-k]").forEach(r=>r.style.display=+r.dataset.k>K-2?"none":"");
+function setH(K){N=K;const d=(10-K)*36,sv=$("sv");sv.querySelectorAll("g.top").forEach(g=>g.setAttribute("transform","translate(0 "+d+")"));
+ sv.querySelectorAll("g[data-r]").forEach(g=>g.style.display=+g.dataset.r===K-1?"none":"");
+ sv.querySelectorAll("g[data-x]").forEach(g=>g.style.display=K<10?"":"none");
  LH=336-d;const L=Math.hypot(61,LH);LA=Math.atan2(61,LH)*180/Math.PI;const lad=$("lad");lad.setAttribute("transform",`translate(124 400) rotate(${LA.toFixed(2)})`);
  lad.querySelectorAll('rect[height="341.5"]').forEach(r=>{r.dataset.len=1});lad.querySelectorAll("rect[data-len]").forEach(r=>{r.setAttribute("y",-L);r.setAttribute("height",L)});
  lad.querySelectorAll('rect[y="-341.5"][height="5"]').forEach(r=>r.dataset.cap=1);lad.querySelectorAll("rect[data-cap]").forEach(r=>r.setAttribute("y",-L));
  lad.querySelectorAll(".rg").forEach(r=>r.remove());const ref=lad.querySelector(".rl");
  for(let n=1;n<=K;n++){const r=document.createElementNS("http://www.w3.org/2000/svg","rect");r.setAttribute("class","rg");r.dataset.n=n;r.setAttribute("x",-1);r.setAttribute("y",(-(0.06+0.9*n/K)*L-2.2).toFixed(1));r.setAttribute("width",13);r.setAttribute("height",4.4);r.setAttribute("rx",1.2);lad.insertBefore(r,ref)}}
-function newB(){let K;do{K=5+Math.floor(Math.random()*6)}while(K===BI);BI=K;setH(K)}
+function newB(){let K;do{K=4+Math.floor(Math.random()*7)}while(K===BI);BI=K;setH(K)}
 function pos(){const f=0.06+0.9*(S.e||0)/N,x=124.0+61.0*f,y=400.0-LH*f;$("ff").style.transform=`translate(${x+2}px,${y+3}px) rotate(${LA}deg)`;document.querySelectorAll(".rg").forEach(r=>r.classList.toggle("on",+r.dataset.n<=S.e));$("hE").textContent=(S.e||0)+"/"+N}
 addEventListener("resize",layout);
 const recV=()=>{try{return+localStorage.getItem("echelle_recv")||0}catch(e){return 0}},setRecV=v=>{try{localStorage.setItem("echelle_recv",v)}catch(e){}};
