@@ -31,11 +31,16 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 .vic .arm{transform-box:view-box;transform-origin:302px 60px;animation:wv .5s ease-in-out infinite alternate}
 @keyframes wv{to{transform:rotate(-18deg)}}
 .gyro{animation:gy .5s steps(1) infinite}.gyro.g2{animation-delay:.25s}@keyframes gy{50%{fill:#93c5fd;filter:drop-shadow(0 0 4px #60a5fa)}}
-.qp{min-height:330px;background:#fff;color:#1b1e26;border-radius:20px 20px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));margin-top:8px}
-.qt{font-weight:800;font-size:16px;line-height:1.3;min-height:42px;margin:0 0 8px}
-.ch{display:block;width:100%;margin:6px 0 0;padding:11px 12px;border:2px solid #e5e7eb;border-radius:12px;background:#f8fafc;font:inherit;font-size:14.5px;font-weight:700;color:#1b1e26;text-align:left;cursor:pointer}
-.ch.ok{background:#dcfce7;border-color:#16a34a}.ch.ko{background:#fee2e2;border-color:#dc2626}
-.ex{font-size:13px;color:#7c2d12;background:#fff7ed;border-radius:10px;padding:7px 10px;margin-top:8px;display:none}
+.qp{min-height:330px;background:#fff;color:#16181c;border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));margin-top:8px}
+.qtag{display:inline-block;font-size:13px;font-weight:700;background:#16181c;color:#fff;border-left:3px solid #d71920;border-radius:4px;padding:3px 9px;margin-bottom:8px}
+.qt{font-weight:800;font-size:20px;line-height:1.22;margin:0 0 12px;letter-spacing:-.01em}
+#qc{display:grid;gap:8px}
+.ch{text-align:left;min-height:50px;padding:8px 12px;border-radius:10px;border:2px solid #dde1e6;background:#e8eaed;font:inherit;font-size:15.5px;font-weight:500;color:#16181c;display:flex;gap:12px;align-items:center;cursor:pointer;transition:border-color .12s}
+.ch b{flex:none;width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:#fff;border:2px solid #dde1e6;font-size:14px;font-weight:800}
+.ch.ok{border-color:#18a058;background:color-mix(in srgb,#18a058 15%,#e8eaed)}.ch.ok b{border-color:#18a058;color:#18a058}
+.ch.ko{border-color:#d71920;background:color-mix(in srgb,#d71920 13%,#e8eaed);animation:shk .35s}.ch.ko b{border-color:#d71920;color:#d71920}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ex{margin-top:10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,#ffd400 22%,#fff);font-size:14px;line-height:1.35;display:none}
 .pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:24px;font-weight:900;text-shadow:0 3px 10px #000;pointer-events:none;z-index:9;animation:pop 1s ease-out forwards;white-space:nowrap}
 @keyframes pop{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}100%{opacity:0;transform:translate(-50%,-80%)}}
 .ov{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b1020cc;backdrop-filter:blur(4px)}.ov[hidden]{display:none}
@@ -197,7 +202,7 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-syst
 <rect x="10" y="5.8" width="17.6" height="1.4" rx=".6" fill="#6b7280"/>
 </g></g>
 </svg></div>
-<div class="qp"><p class="qt" id="qt">Prêt ?</p><div id="qc"></div><div class="ex" id="ex"></div></div>
+<div class="qp"><span class="qtag" id="qtag">Monte l'échelle · Étage 0/10</span><p class="qt" id="qt">Prêt ?</p><div id="qc"></div><div class="ex" id="ex"></div></div>
 <div class="ov" id="ovS"><div class="card"><h1>🪜 Monte l'échelle !</h1><p>Une victime t'attend au 10ᵉ étage. Monte avant la fin du temps.</p>
 <ul><li><span>✅</span><em>Bonne réponse : tu montes d'un barreau</em></li><li><span>❌</span><em>Mauvaise réponse : tu redescends de 2</em></li><li><span>⏱️</span><em>90 secondes pour atteindre la victime</em></li><li><span>🙋</span><em>Victime sauvée : le temps restant devient des points</em></li></ul>
 <p class="rec" id="recS"></p><button class="go" id="bS">C'est parti !</button></div></div>
@@ -215,7 +220,7 @@ function pop(t){const p=document.createElement("div");p.className="pop";p.textCo
 function start(){S={e:0,t:TT,sc:0,ok:0,ko:0,run:true,lock:false};if(!qi.length)qi=[...Q.keys()].sort(()=>Math.random()-.5);$("ovS").hidden=$("ovE").hidden=true;layout();hud();next();clearInterval(tm);tm=setInterval(()=>{if(!S.run)return;S.t-=.25;if(S.t<=0){S.t=0;hud();end(false)}else hud()},250)}
 function hud(){$("hT").textContent=Math.ceil(S.t);$("hS").textContent=S.sc;$("tb").style.width=(S.t/TT*100)+"%";$("tb").style.backgroundPosition=(100-S.t/TT*100)+"% 0"}
 function next(){if(!qi.length)qi=[...Q.keys()].sort(()=>Math.random()-.5);const q0=Q[qi.pop()],o=q0[1].map((_,i)=>i).sort(()=>Math.random()-.5);S.q={t:q0[0],c:o.map(i=>q0[1][i]),a:o.indexOf(q0[2]),x:q0[3]};
- $("qt").textContent=S.q.t;$("ex").style.display="none";$("qc").innerHTML=S.q.c.map((c,j)=>`<button class="ch" data-j="${j}">${c}</button>`).join("");S.lock=false}
+ $("qt").textContent=S.q.t;$("ex").style.display="none";$("qtag").textContent="Monte l'échelle · Étage "+(S.e||0)+"/"+N;$("qc").innerHTML=S.q.c.map((c,j)=>`<button class="ch" data-j="${j}"><b>${"ABCD"[j]}</b><span>${c}</span></button>`).join("");S.lock=false}
 $("qc").onclick=e=>{const b=e.target.closest(".ch");if(!b||S.lock||!S.run)return;S.lock=true;const j=+b.dataset.j,ok=j===S.q.a;
  [...$("qc").children].forEach((x,k)=>{if(k===S.q.a)x.classList.add("ok");else if(k===j)x.classList.add("ko")});
  if(ok){S.ok++;S.e++;S.sc+=10;pop("⬆️ +1 étage")}else{S.ko++;S.e=Math.max(0,S.e-2);$("ff").classList.remove("fall");void $("ff").getBoundingClientRect();$("ff").classList.add("fall");pop("⬇️ −2 étages");$("ex").textContent="💡 "+S.q.x;$("ex").style.display="block";try{navigator.vibrate&&navigator.vibrate(100)}catch(_){}}
