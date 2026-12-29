@@ -1,5 +1,5 @@
-const C = 'quiz-pompiers-v200';
-const FICHIERS = ['./', 'index.html', 'co.html', 'questions.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const C = 'quiz-pompiers-v201';
+const FICHIERS = ['./', 'index.html', 'co.html','echelle.html', 'questions.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(FICHIERS.map(f => new Request(f + '?v=' + Date.now(), { cache: 'no-store' }))).catch(() => c.addAll(FICHIERS)))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 // Pages et données : toujours la dernière version (on contourne aussi le cache du serveur GitHub)
