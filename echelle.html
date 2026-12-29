@@ -244,7 +244,7 @@ $("qc").onclick=e=>{const b=e.target.closest(".ch");if(!b||S.lock||!S.run)return
  [...$("qc").children].forEach((x,k)=>{if(k===S.q.a)x.classList.add("ok");else if(k===j)x.classList.add("ko")});
  if(ok){S.ok++;S.e++;S.sc+=10;pop("⬆️ +1 étage")}else{S.ko++;S.e=Math.max(0,S.e-2);$("ff").classList.remove("fall");void $("ff").getBoundingClientRect();$("ff").classList.add("fall");pop("⬇️ −2 étages");S.err.push({t:S.q.t,m:S.q.c[j],b:S.q.c[S.q.a],x:S.q.x});try{navigator.vibrate&&navigator.vibrate(100)}catch(_){}}
  pos();hud();if(S.e>=N){S.v++;S.sc+=50;S.t+=15;hud();setTimeout(()=>{pop("🙋 Victime sauvée ! +15 s");const vi=$("vic");if(vi){vi.style.transition="opacity .3s";vi.style.opacity="0"}},350);setTimeout(()=>{if(!S.run)return;S.e=0;newB();pos();const vi=$("vic");if(vi)vi.style.opacity="1";pop("🔥 Nouvelle victime !");next()},1600);return}setTimeout(next,ok?650:1100)};
-function end(){if(!S.run)return;S.run=false;clearInterval(tm);
+function end(){if(!S.run)return;S.run=false;clearInterval(tm);try{if(parent!==window)parent.postMessage({ech:{v:S.v,sc:S.sc,ok:S.ok,ko:S.ko}},"*")}catch(_e){}
  const rv=recV(),rp=rec(),nr=S.v>rv||(S.v===rv&&S.sc>rp);if(nr){setRecV(S.v);setRec(S.sc)}
  $("eT").textContent="⏱️ Temps écoulé !";$("eS").textContent="🙋 "+S.v+" victime"+(S.v>1?"s":"")+" sauvée"+(S.v>1?"s":"");
  $("eD").textContent=`${S.sc} pts · ${S.ok} bonne${S.ok>1?"s":""} réponse${S.ok>1?"s":""} · ${S.ko} erreur${S.ko>1?"s":""}`;
